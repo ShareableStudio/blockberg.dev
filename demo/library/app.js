@@ -3993,12 +3993,12 @@ pv = /*@__PURE__*/ sc({
 	}
 }), 
 // src/app/components/DetailsPanel.vue?vue&type=script&setup=true&lang.ts
-mv = ["aria-label"], hv = { class: "details-head" }, gv = ["aria-label"], _v = ["src"], ey = ["src"], ty = {
+mv = ["aria-label"], hv = { class: "details-head" }, gv = ["title"], _v = ["aria-label"], ey = ["src"], ty = ["src"], ny = {
 	key: 3,
 	class: "field"
-}, ny = ["placeholder", "readonly"], ry = { class: "field" }, iy = ["readonly"], ay = { class: "details-actions" }, 
+}, ry = ["placeholder", "readonly"], iy = { class: "field" }, ay = ["readonly"], oy = { class: "details-actions" }, 
 // src/app/components/DetailsPanel.vue
-oy = /*@__PURE__*/ sc({
+sy = /*@__PURE__*/ sc({
 	__name: "DetailsPanel",
 	props: {
 		file: {},
@@ -4032,23 +4032,23 @@ oy = /*@__PURE__*/ sc({
 			tabindex: "-1",
 			"aria-label": e.file.name
 		}, [
-			J("div", hv, [J("h2", null, j(e.file.name), 1), J("button", {
+			J("div", hv, [J("h2", { title: e.file.name }, j(e.file.name), 9, gv), J("button", {
 				type: "button",
 				class: "button is-quiet is-square",
 				"aria-label": R(s)("close"),
 				onClick: n[0] ||= (e) => i("close")
-			}, [Y($, { name: "close" })], 8, gv)]),
+			}, [Y($, { name: "close" })], 8, _v)]),
 			e.file.type === "video" ? (G(), K("video", {
 				key: e.file.url,
 				src: e.file.url,
 				controls: "",
 				preload: "metadata"
-			}, null, 8, _v)) : e.file.type === "audio" ? (G(), K("audio", {
+			}, null, 8, ey)) : e.file.type === "audio" ? (G(), K("audio", {
 				key: e.file.url,
 				src: e.file.url,
 				controls: "",
 				preload: "metadata"
-			}, null, 8, ey)) : (G(), q(pv, {
+			}, null, 8, ty)) : (G(), q(pv, {
 				key: 2,
 				file: e.file,
 				size: 640
@@ -4066,21 +4066,21 @@ oy = /*@__PURE__*/ sc({
 				J("dt", null, j(R(s)("date")), 1),
 				J("dd", null, j(R(d0)(R(o), e.file.modified)), 1)
 			]),
-			e.file.type === "image" ? (G(), K("label", ty, [rm(j(R(s)("alt")) + " ", 1), ls(J("textarea", {
+			e.file.type === "image" ? (G(), K("label", ny, [rm(j(R(s)("alt")) + " ", 1), ls(J("textarea", {
 				"onUpdate:modelValue": n[1] ||= (e) => u.value = e,
 				class: "input",
 				rows: "2",
 				placeholder: R(s)("altHint"),
 				readonly: !R(a).may("EditDetails"),
 				onChange: m
-			}, null, 40, ny), [[l_, u.value]])])) : X("", !0),
-			J("label", ry, [rm(j(R(s)("caption")) + " ", 1), ls(J("input", {
+			}, null, 40, ry), [[l_, u.value]])])) : X("", !0),
+			J("label", iy, [rm(j(R(s)("caption")) + " ", 1), ls(J("input", {
 				"onUpdate:modelValue": n[2] ||= (e) => d.value = e,
 				class: "input",
 				readonly: !R(a).may("EditDetails"),
 				onChange: m
-			}, null, 40, iy), [[l_, d.value]])]),
-			J("div", ay, [(G(!0), K(W, null, V(e.actions, (e) => (G(), K(W, { key: e.text }, [e.text === "editImage" ? X("", !0) : (G(), q(sv, {
+			}, null, 40, ay), [[l_, d.value]])]),
+			J("div", oy, [(G(!0), K(W, null, V(e.actions, (e) => (G(), K(W, { key: e.text }, [e.text === "editImage" ? X("", !0) : (G(), q(sv, {
 				key: 0,
 				class: "button",
 				action: e,
@@ -4090,7 +4090,7 @@ oy = /*@__PURE__*/ sc({
 	}
 }), 
 // src/app/components/FileGrid.vue?vue&type=script&setup=true&lang.ts
-sy = ["aria-label"], cy = [
+cy = ["aria-label"], ly = [
 	"aria-selected",
 	"aria-label",
 	"tabindex",
@@ -4099,9 +4099,9 @@ sy = ["aria-label"], cy = [
 	"onContextmenu",
 	"onFocus",
 	"onKeydown"
-], ly = { class: "tile-box" }, uy = ["title"], dy = { class: "tile-facts" }, 
+], uy = { class: "tile-box" }, dy = ["title"], fy = { class: "tile-facts" }, 
 // src/app/components/FileGrid.vue
-fy = /*@__PURE__*/ sc({
+py = /*@__PURE__*/ sc({
 	__name: "FileGrid",
 	emits: [
 		"use",
@@ -4168,7 +4168,7 @@ fy = /*@__PURE__*/ sc({
 				}
 			}(e, t)
 		}, [
-			J("span", ly, [Y($, { name: "check" })]),
+			J("span", uy, [Y($, { name: "check" })]),
 			Y(pv, {
 				file: e,
 				size: 320
@@ -4176,19 +4176,19 @@ fy = /*@__PURE__*/ sc({
 			J("span", {
 				class: "tile-name",
 				title: e.name
-			}, j(e.name), 9, uy),
-			J("span", dy, [e.width && e.height ? (G(), K(W, { key: 0 }, [rm(j(e.width) + " × " + j(e.height) + " · ", 1)], 64)) : X("", !0), rm(j(R(u0)(R(a), e.size)), 1)])
-		], 40, cy))), 128))], 8, sy));
+			}, j(e.name), 9, dy),
+			J("span", fy, [e.width && e.height ? (G(), K(W, { key: 0 }, [rm(j(e.width) + " × " + j(e.height) + " · ", 1)], 64)) : X("", !0), rm(j(R(u0)(R(a), e.size)), 1)])
+		], 40, ly))), 128))], 8, cy));
 	}
 }), 
 // src/app/components/FolderCard.vue?vue&type=script&setup=true&lang.ts
-py = [
+my = [
 	"aria-label",
 	"aria-expanded",
 	"aria-controls"
-], my = ["id"], 
+], hy = ["id"], 
 // src/app/components/FolderCard.vue
-hy = /*@__PURE__*/ sc({
+gy = /*@__PURE__*/ sc({
 	__name: "FolderCard",
 	props: /*@__PURE__*/ ou({
 		folder: {},
@@ -4227,7 +4227,7 @@ hy = /*@__PURE__*/ sc({
 				"aria-expanded": r.value,
 				"aria-controls": R(o),
 				onClick: c[1] ||= (e) => r.value = !r.value
-			}, [Y($, { name: "more" })], 8, py)) : X("", !0),
+			}, [Y($, { name: "more" })], 8, my)) : X("", !0),
 			r.value ? (G(), K("div", {
 				key: 1,
 				id: R(o),
@@ -4238,14 +4238,14 @@ hy = /*@__PURE__*/ sc({
 				onClick: (t) => function(e) {
 					r.value = !1, e.run?.();
 				}(e)
-			}, null, 8, ["action", "onClick"]))), 128))], 8, my)) : X("", !0)
+			}, null, 8, ["action", "onClick"]))), 128))], 8, hy)) : X("", !0)
 		], 544));
 	}
 }), 
 // src/app/components/FolderNode.vue?vue&type=script&setup=true&lang.ts
-gy = ["aria-expanded", "aria-label"], _y = ["aria-current"], e2 = { key: 0 }, 
+_y = ["aria-expanded", "aria-label"], e2 = ["aria-current"], t2 = { key: 0 }, 
 // src/app/components/FolderNode.vue
-t2 = /*@__PURE__*/ sc({
+n2 = /*@__PURE__*/ sc({
 	__name: "FolderNode",
 	props: {
 		path: {},
@@ -4281,12 +4281,12 @@ t2 = /*@__PURE__*/ sc({
 				"aria-expanded": c.value,
 				"aria-label": R(a)("openFolder", { name: e.name }),
 				onClick: n[0] ||= (e) => c.value = !c.value
-			}, [Y($, { name: "arrow" })], 10, gy)) : X("", !0), J("button", {
+			}, [Y($, { name: "arrow" })], 10, _y)) : X("", !0), J("button", {
 				type: "button",
 				class: "node-name",
 				"aria-current": e.selected === e.path ? "true" : void 0,
 				onClick: n[1] ||= (t) => r("select", e.path)
-			}, [Y($, { name: s.value ? "image" : "folder" }, null, 8, ["name"]), J("span", null, j(e.name), 1)], 8, _y)], 34), c.value && d.value.length > 0 ? (G(), K("ul", e2, [(G(!0), K(W, null, V(d.value, (t) => (G(), q(i, {
+			}, [Y($, { name: s.value ? "image" : "folder" }, null, 8, ["name"]), J("span", null, j(e.name), 1)], 8, e2)], 34), c.value && d.value.length > 0 ? (G(), K("ul", t2, [(G(!0), K(W, null, V(d.value, (t) => (G(), q(i, {
 				key: t.id,
 				path: t.id,
 				name: t.name,
@@ -4307,8 +4307,8 @@ t2 = /*@__PURE__*/ sc({
 	}
 }), 
 // src/core/crop.ts
-n2 = 16;
-function r2(e, t) {
+r2 = 16;
+function i2(e, t) {
 	if (t === 0) return {
 		x: 0,
 		y: 0,
@@ -4322,15 +4322,15 @@ function r2(e, t) {
 		height: r
 	};
 }
-function i2(e, t, n, r) {
+function a2(e, t, n, r) {
 	return {
 		...e,
-		x: o2(e.x + t, 0, r.width - e.width),
-		y: o2(e.y + n, 0, r.height - e.height)
+		x: s2(e.x + t, 0, r.width - e.width),
+		y: s2(e.y + n, 0, r.height - e.height)
 	};
 }
-function a2(e, t, n, r, i, a) {
-	let o = t.endsWith("w"), s = t.startsWith("n"), c = e.x + e.width, l = e.y + e.height, u = o ? c : i.width - e.x, d = s ? l : i.height - e.y, f = o2(e.width + (o ? -n : n), Math.min(n2, u), u), p = o2(e.height + (s ? -r : r), Math.min(n2, d), d);
+function o2(e, t, n, r, i, a) {
+	let o = t.endsWith("w"), s = t.startsWith("n"), c = e.x + e.width, l = e.y + e.height, u = o ? c : i.width - e.x, d = s ? l : i.height - e.y, f = s2(e.width + (o ? -n : n), Math.min(r2, u), u), p = s2(e.height + (s ? -r : r), Math.min(r2, d), d);
 	if (a !== 0) {
 		let e = Math.abs(r) * a > Math.abs(n) ? p * a : f;
 		f = Math.min(e, u, d * a), p = f / a;
@@ -4342,29 +4342,29 @@ function a2(e, t, n, r, i, a) {
 		height: p
 	};
 }
-function o2(e, t, n) {
+function s2(e, t, n) {
 	return Math.max(t, Math.min(e, n));
 }
 // src/app/questions.ts
-var s2 = 500;
-function c2() {
+var c2 = 500;
+function l2() {
 	let e = /* @__PURE__ */ L([]), t = /* @__PURE__ */ L(!1), n = 0;
 	return {
 		questions: e,
 		isHeld: t,
-		ask: (r) => (e.value = r instanceof n0 ? r.questions : [], e.value.length !== 0 && (window.clearTimeout(n), t.value = !0, n = window.setTimeout(() => t.value = !1, s2), !0))
+		ask: (r) => (e.value = r instanceof n0 ? r.questions : [], e.value.length !== 0 && (window.clearTimeout(n), t.value = !0, n = window.setTimeout(() => t.value = !1, c2), !0))
 	};
 }
-function l2(e, t) {
+function u2(e, t) {
 	return (e.length === 1 ? e[0]?.button : null) ?? t("goOn");
 }
 // src/app/components/QuestionList.vue?vue&type=script&setup=true&lang.ts
-var u2 = {
+var d2 = {
 	role: "alert",
 	class: "questions"
-}, d2 = { key: 0 }, f2 = ["href"], 
+}, f2 = { key: 0 }, p2 = ["href"], 
 // src/app/components/QuestionList.vue
-p2 = /*@__PURE__*/ sc({
+m2 = /*@__PURE__*/ sc({
 	__name: "QuestionList",
 	props: { questions: {} },
 	setup(e) {
@@ -4372,30 +4372,30 @@ p2 = /*@__PURE__*/ sc({
 		function n({ text: e, code: n, count: r = 0 }) {
 			return n === "hidden_files" ? t(r === 1 ? "hiddenFile" : "hiddenFiles", { count: r }) : e;
 		}
-		return (t, r) => (G(), K("div", u2, [(G(!0), K(W, null, V(e.questions, (e, t) => (G(), K(W, { key: t }, [J("p", null, j(n(e)), 1), e.lines.length > 0 ? (G(), K("ul", d2, [(G(!0), K(W, null, V(e.lines, (e, t) => (G(), K("li", { key: t }, [e.url === null ? (G(), K(W, { key: 1 }, [rm(j(e.text), 1)], 64)) : (G(), K("a", {
+		return (t, r) => (G(), K("div", d2, [(G(!0), K(W, null, V(e.questions, (e, t) => (G(), K(W, { key: t }, [J("p", null, j(n(e)), 1), e.lines.length > 0 ? (G(), K("ul", f2, [(G(!0), K(W, null, V(e.lines, (e, t) => (G(), K("li", { key: t }, [e.url === null ? (G(), K(W, { key: 1 }, [rm(j(e.text), 1)], 64)) : (G(), K("a", {
 			key: 0,
 			href: e.url,
 			target: "_blank",
 			rel: "noopener"
-		}, j(e.text), 9, f2))]))), 128))])) : X("", !0)], 64))), 128))]));
+		}, j(e.text), 9, p2))]))), 128))])) : X("", !0)], 64))), 128))]));
 	}
 }), 
 // src/app/components/ImageEditor.vue?vue&type=script&setup=true&lang.ts
-m2 = ["aria-label"], h2 = { class: "editor-bar is-top" }, g2 = ["disabled"], _2 = ["disabled"], e4 = ["disabled"], t4 = {
+h2 = ["aria-label"], g2 = { class: "editor-bar is-top" }, _2 = ["disabled"], e4 = ["disabled"], t4 = ["disabled"], n4 = {
 	key: 2,
 	role: "alert",
 	class: "problem"
-}, n4 = { class: "editor-stage" }, r4 = ["aria-label"], i4 = ["data-corner"], a4 = { class: "editor-bar" }, o4 = ["aria-label", "title"], s4 = ["aria-label", "title"], c4 = [
+}, r4 = { class: "editor-stage" }, i4 = ["aria-label"], a4 = ["data-corner"], o4 = { class: "editor-bar" }, s4 = ["aria-label", "title"], c4 = ["aria-label", "title"], l4 = [
 	"aria-label",
 	"title",
 	"aria-pressed"
-], l4 = [
+], u4 = [
 	"aria-label",
 	"title",
 	"aria-pressed"
-], u4 = ["aria-label"], d4 = ["aria-pressed", "onClick"], f4 = { class: "select" }, p4 = ["aria-label"], m4 = { value: 0 }, h4 = ["value"], 
+], d4 = ["aria-label"], f4 = ["aria-pressed", "onClick"], p4 = { class: "select" }, m4 = ["aria-label"], h4 = { value: 0 }, g4 = ["value"], 
 // src/app/components/ImageEditor.vue
-g4 = /*@__PURE__*/ sc({
+_4 = /*@__PURE__*/ sc({
 	__name: "ImageEditor",
 	props: { file: {} },
 	emits: ["close"],
@@ -4429,14 +4429,14 @@ g4 = /*@__PURE__*/ sc({
 		], { library: s, t: c, explain: l } = iv(), u = /* @__PURE__ */ L(), d = /* @__PURE__ */ L(), f = /* @__PURE__ */ L({
 			width: 1,
 			height: 1
-		}), p = /* @__PURE__ */ L(0), m = /* @__PURE__ */ L(!1), h = /* @__PURE__ */ L(!1), g = /* @__PURE__ */ L(0), _ = /* @__PURE__ */ L(0), v = /* @__PURE__ */ L(!1), y = /* @__PURE__ */ L(), { questions: b, isHeld: x, ask: S } = c2(), C = Q(() => v.value && b.value.length > 0), w = /* @__PURE__ */ L(""), ee = `${n.file.url}${n.file.url.includes("?") ? "&" : "?"}v=${n.file.modified}-${n.file.size}`, te = {
+		}), p = /* @__PURE__ */ L(0), m = /* @__PURE__ */ L(!1), h = /* @__PURE__ */ L(!1), g = /* @__PURE__ */ L(0), _ = /* @__PURE__ */ L(0), v = /* @__PURE__ */ L(!1), y = /* @__PURE__ */ L(), { questions: b, isHeld: x, ask: S } = l2(), C = Q(() => v.value && b.value.length > 0), w = /* @__PURE__ */ L(""), ee = `${n.file.url}${n.file.url.includes("?") ? "&" : "?"}v=${n.file.modified}-${n.file.size}`, te = {
 			width: n.file.width ?? 1,
 			height: n.file.height ?? 1
 		}, T = Q(() => p.value % 180 != 0), E = Q(() => T.value ? {
 			width: te.height,
 			height: te.width
-		} : te), D = /* @__PURE__ */ L(r2(te, 0)), ne = Q(() => Math.min(f.value.width / E.value.width, f.value.height / E.value.height)), O = Q(() => function(e, t) {
-			let n = o2(Math.round(e.x), 0, t.width - 1), r = o2(Math.round(e.y), 0, t.height - 1), i = o2(Math.round(e.width), 1, t.width - n), a = o2(Math.round(e.height), 1, t.height - r);
+		} : te), D = /* @__PURE__ */ L(i2(te, 0)), ne = Q(() => Math.min(f.value.width / E.value.width, f.value.height / E.value.height)), O = Q(() => function(e, t) {
+			let n = s2(Math.round(e.x), 0, t.width - 1), r = s2(Math.round(e.y), 0, t.height - 1), i = s2(Math.round(e.width), 1, t.width - n), a = s2(Math.round(e.height), 1, t.height - r);
 			return i === t.width && a === t.height ? null : {
 				x: n,
 				y: r,
@@ -4476,7 +4476,7 @@ g4 = /*@__PURE__*/ sc({
 			p.value = (p.value + e + 360) % 360, de(g.value);
 		}
 		function de(e) {
-			g.value = e, D.value = r2(E.value, e);
+			g.value = e, D.value = i2(E.value, e);
 		}
 		function fe(e) {
 			let t = e.currentTarget, n = e.target.dataset.corner, r = D.value, i = {
@@ -4484,7 +4484,7 @@ g4 = /*@__PURE__*/ sc({
 				y: e.clientY
 			}, a = (e) => {
 				let t = (e.clientX - i.x) / ne.value, a = (e.clientY - i.y) / ne.value;
-				D.value = n ? a2(r, n, t, a, E.value, g.value) : i2(r, t, a, E.value);
+				D.value = n ? o2(r, n, t, a, E.value, g.value) : a2(r, t, a, E.value);
 			}, o = () => {
 				t.removeEventListener("pointermove", a), t.removeEventListener("pointerup", o), t.removeEventListener("pointercancel", o);
 			};
@@ -4500,7 +4500,7 @@ g4 = /*@__PURE__*/ sc({
 			if (t === void 0) return;
 			e.preventDefault();
 			let n = Math.max(1, Math.round(Math.max(E.value.width, E.value.height) / 100)), [r = 0, i = 0] = t.map((e) => e * n);
-			D.value = e.shiftKey ? a2(D.value, "se", r, i, E.value, g.value) : i2(D.value, r, i, E.value);
+			D.value = e.shiftKey ? o2(D.value, "se", r, i, E.value, g.value) : a2(D.value, r, i, E.value);
 		}
 		async function me(e) {
 			v.value = !0, w.value = "";
@@ -4536,7 +4536,7 @@ g4 = /*@__PURE__*/ sc({
 			onCancel: he,
 			onClose: n[7] ||= (e) => r("close")
 		}, [
-			J("div", h2, [
+			J("div", g2, [
 				J("strong", null, j(e.file.name), 1),
 				J("button", {
 					ref_key: "cancelButton",
@@ -4545,27 +4545,27 @@ g4 = /*@__PURE__*/ sc({
 					class: "button",
 					disabled: C.value,
 					onClick: he
-				}, j(R(c)("cancel")), 9, g2),
+				}, j(R(c)("cancel")), 9, _2),
 				R(s).may("Copy") ? (G(), K("button", {
 					key: 0,
 					type: "button",
 					class: "button",
 					disabled: !A.value || v.value || R(x),
 					onClick: n[0] ||= (e) => me(!0)
-				}, j(R(c)("saveCopy")), 9, _2)) : X("", !0),
+				}, j(R(c)("saveCopy")), 9, e4)) : X("", !0),
 				J("button", {
 					type: "button",
 					class: "button is-main",
 					disabled: !A.value || v.value || R(x),
 					onClick: n[1] ||= (e) => me(!1)
-				}, j(R(b).length > 0 ? R(l2)(R(b), R(c)) : R(c)("save")), 9, e4),
-				R(b).length > 0 ? (G(), q(p2, {
+				}, j(R(b).length > 0 ? R(u2)(R(b), R(c)) : R(c)("save")), 9, t4),
+				R(b).length > 0 ? (G(), q(m2, {
 					key: 1,
 					questions: R(b)
 				}, null, 8, ["questions"])) : X("", !0),
-				w.value ? (G(), K("p", t4, j(w.value), 1)) : X("", !0)
+				w.value ? (G(), K("p", n4, j(w.value), 1)) : X("", !0)
 			]),
-			J("div", n4, [J("div", {
+			J("div", r4, [J("div", {
 				ref_key: "stage",
 				ref: d,
 				class: "editor-room"
@@ -4588,22 +4588,22 @@ g4 = /*@__PURE__*/ sc({
 			}, [(G(), K(W, null, V(i, (e) => J("i", {
 				key: e,
 				"data-corner": e
-			}, null, 8, i4)), 64))], 44, r4)], 4)], 512)]),
-			J("div", a4, [
+			}, null, 8, a4)), 64))], 44, i4)], 4)], 512)]),
+			J("div", o4, [
 				J("button", {
 					type: "button",
 					class: "button is-square",
 					"aria-label": R(c)("turnLeft"),
 					title: R(c)("turnLeft"),
 					onClick: n[2] ||= (e) => ue(-90)
-				}, [Y($, { name: "turnLeft" })], 8, o4),
+				}, [Y($, { name: "turnLeft" })], 8, s4),
 				J("button", {
 					type: "button",
 					class: "button is-square",
 					"aria-label": R(c)("turnRight"),
 					title: R(c)("turnRight"),
 					onClick: n[3] ||= (e) => ue(90)
-				}, [Y($, { name: "turnRight" })], 8, s4),
+				}, [Y($, { name: "turnRight" })], 8, c4),
 				J("button", {
 					type: "button",
 					class: "button is-square",
@@ -4611,7 +4611,7 @@ g4 = /*@__PURE__*/ sc({
 					title: R(c)("mirror"),
 					"aria-pressed": m.value,
 					onClick: n[4] ||= (e) => m.value = !m.value
-				}, [Y($, { name: "mirror" })], 8, c4),
+				}, [Y($, { name: "mirror" })], 8, l4),
 				J("button", {
 					type: "button",
 					class: "button is-square",
@@ -4619,7 +4619,7 @@ g4 = /*@__PURE__*/ sc({
 					title: R(c)("flip"),
 					"aria-pressed": h.value,
 					onClick: n[5] ||= (e) => h.value = !h.value
-				}, [Y($, { name: "flip" })], 8, l4),
+				}, [Y($, { name: "flip" })], 8, u4),
 				J("span", {
 					class: "editor-shapes",
 					role: "group",
@@ -4630,15 +4630,15 @@ g4 = /*@__PURE__*/ sc({
 					class: "button",
 					"aria-pressed": g.value === e,
 					onClick: (t) => de(e)
-				}, j(t || R(c)("free")), 9, d4)), 64))], 8, u4),
-				J("span", f4, [ls(J("select", {
+				}, j(t || R(c)("free")), 9, f4)), 64))], 8, d4),
+				J("span", p4, [ls(J("select", {
 					"onUpdate:modelValue": n[6] ||= (e) => _.value = e,
 					class: "input",
 					"aria-label": R(c)("largest")
-				}, [J("option", m4, j(R(c)("keepSize")), 1), (G(), K(W, null, V(o, (e) => J("option", {
+				}, [J("option", h4, j(R(c)("keepSize")), 1), (G(), K(W, null, V(o, (e) => J("option", {
 					key: e,
 					value: e
-				}, j(e) + " px", 9, h4)), 64))], 8, p4), [[
+				}, j(e) + " px", 9, g4)), 64))], 8, m4), [[
 					p_,
 					_.value,
 					void 0,
@@ -4646,13 +4646,13 @@ g4 = /*@__PURE__*/ sc({
 				]]), Y($, { name: "down" })]),
 				J("output", null, j(re.value), 1)
 			])
-		], 40, m2));
+		], 40, h2));
 	}
 }), 
 // src/app/components/AppDialog.vue?vue&type=script&setup=true&lang.ts
-_4 = ["aria-labelledby"], e3 = ["id"], t3 = { class: "dialog-buttons" }, n3 = ["disabled"], r3 = ["disabled"], 
+e3 = ["aria-labelledby"], t3 = ["id"], n3 = { class: "dialog-buttons" }, r3 = ["disabled"], i3 = ["disabled"], 
 // src/app/components/AppDialog.vue
-i3 = /*@__PURE__*/ sc({
+a3 = /*@__PURE__*/ sc({
 	__name: "AppDialog",
 	props: {
 		title: {},
@@ -4689,7 +4689,7 @@ i3 = /*@__PURE__*/ sc({
 			onCancel: l,
 			onClose: n[2] ||= (e) => i("close")
 		}, [J("form", { onSubmit: n[1] ||= r1((e) => i("confirm"), ["prevent"]) }, [
-			J("h2", { id: R(c) }, j(e.title), 9, e3),
+			J("h2", { id: R(c) }, j(e.title), 9, t3),
 			function(e, t, n, r, i, a) {
 				if (n ??= {}, B.ce || B.parent && mc(B.parent) && B.parent.ce) {
 					let e = n, t = Object.keys(e).length > 0;
@@ -4710,40 +4710,40 @@ i3 = /*@__PURE__*/ sc({
 				}
 				return c.scopeId && (c.slotScopeIds = [c.scopeId + "-s"]), c;
 			}(t.$slots, "default"),
-			J("div", t3, [J("button", {
+			J("div", n3, [J("button", {
 				ref_key: "cancel",
 				ref: s,
 				type: "button",
 				class: "button",
 				disabled: e.locked,
 				onClick: n[0] ||= (e) => o.value?.close()
-			}, j(R(a)("cancel")), 9, n3), J("button", {
+			}, j(R(a)("cancel")), 9, r3), J("button", {
 				type: "submit",
 				class: "button is-main",
 				disabled: e.busy || e.disabled
-			}, j(e.action), 9, r3)])
-		], 32)], 40, _4));
+			}, j(e.action), 9, i3)])
+		], 32)], 40, e3));
 	}
 }), 
 // src/app/components/ItemDialogs.vue?vue&type=script&setup=true&lang.ts
-a3 = {
+o3 = {
 	key: 0,
 	class: "tree dialog-tree"
-}, o3 = { key: 1 }, s3 = {
+}, s3 = { key: 1 }, c3 = {
 	key: 2,
 	class: "field"
-}, c3 = ["type"], l3 = {
+}, l3 = ["type"], u3 = {
 	key: 4,
 	role: "alert",
 	class: "problem"
 }, 
 // src/app/components/ItemDialogs.vue
-u3 = /*@__PURE__*/ sc({
+d3 = /*@__PURE__*/ sc({
 	__name: "ItemDialogs",
 	props: { task: {} },
 	emits: ["close"],
 	setup(e, { emit: t }) {
-		let n = t, { library: r, t: i, explain: a } = iv(), o = e.task, s = /* @__PURE__ */ L(o.type === "rename" ? o.file.name : o.type === "renameFolder" ? o.folder.name : ""), c = o.type === "move" ? d1(o.paths[0] ?? "") : "", l = /* @__PURE__ */ L(c), u = /* @__PURE__ */ L(), d = /* @__PURE__ */ L(!1), f = /* @__PURE__ */ L(!1), p = /* @__PURE__ */ L(""), { questions: m, isHeld: h, ask: g } = c2(), _ = 0;
+		let n = t, { library: r, t: i, explain: a } = iv(), o = e.task, s = /* @__PURE__ */ L(o.type === "rename" ? o.file.name : o.type === "renameFolder" ? o.folder.name : ""), c = o.type === "move" ? d1(o.paths[0] ?? "") : "", l = /* @__PURE__ */ L(c), u = /* @__PURE__ */ L(), d = /* @__PURE__ */ L(!1), f = /* @__PURE__ */ L(!1), p = /* @__PURE__ */ L(""), { questions: m, isHeld: h, ask: g } = l2(), _ = 0;
 		hs([s, l], () => {
 			_++, m.value = [];
 		}, { flush: "sync" });
@@ -4795,11 +4795,11 @@ u3 = /*@__PURE__*/ sc({
 			}
 			m.value.length > 0 && (await go(), u.value?.focusCancel());
 		}
-		return (e, t) => (G(), q(i3, {
+		return (e, t) => (G(), q(a3, {
 			ref_key: "dialog",
 			ref: u,
 			title: v.value.title,
-			action: R(m).length > 0 ? R(l2)(R(m), R(i)) : v.value.action,
+			action: R(m).length > 0 ? R(u2)(R(m), R(i)) : v.value.action,
 			busy: d.value,
 			locked: f.value,
 			disabled: R(h) || R(o).type === "move" && l.value === R(c),
@@ -4807,7 +4807,7 @@ u3 = /*@__PURE__*/ sc({
 			onClose: t[2] ||= (e) => n("close")
 		}, {
 			default: cs(() => [
-				R(o).type === "move" ? (G(), K("ul", a3, [Y(t2, {
+				R(o).type === "move" ? (G(), K("ul", o3, [Y(n2, {
 					path: "",
 					name: R(i)("library"),
 					selected: l.value,
@@ -4817,18 +4817,18 @@ u3 = /*@__PURE__*/ sc({
 					"name",
 					"selected",
 					"without"
-				])])) : R(o).type === "delete" ? (G(), K("p", o3, j(R(o).isFolder ? R(i)("deleteFolderText") : R(i)("deleteText")), 1)) : (G(), K("label", s3, [rm(j(R(o).type === "address" ? R(i)("address") : R(i)("name")) + " ", 1), ls(J("input", {
+				])])) : R(o).type === "delete" ? (G(), K("p", s3, j(R(o).isFolder ? R(i)("deleteFolderText") : R(i)("deleteText")), 1)) : (G(), K("label", c3, [rm(j(R(o).type === "address" ? R(i)("address") : R(i)("name")) + " ", 1), ls(J("input", {
 					"onUpdate:modelValue": t[1] ||= (e) => s.value = e,
 					class: "input",
 					type: R(o).type === "address" ? "url" : "text",
 					required: "",
 					autocomplete: "off"
-				}, null, 8, c3), [[__, s.value]])])),
-				R(m).length > 0 ? (G(), q(p2, {
+				}, null, 8, l3), [[__, s.value]])])),
+				R(m).length > 0 ? (G(), q(m2, {
 					key: 3,
 					questions: R(m)
 				}, null, 8, ["questions"])) : X("", !0),
-				p.value ? (G(), K("p", l3, j(p.value), 1)) : X("", !0)
+				p.value ? (G(), K("p", u3, j(p.value), 1)) : X("", !0)
 			]),
 			_: 1
 		}, 8, [
@@ -4841,19 +4841,19 @@ u3 = /*@__PURE__*/ sc({
 	}
 }), 
 // src/app/components/UploadStatus.vue?vue&type=script&setup=true&lang.ts
-d3 = {
+f3 = {
 	key: 0,
 	class: "uploads"
-}, f3 = {
+}, p3 = {
 	key: 0,
 	role: "status"
-}, p3 = ["value"], m3 = {
+}, m3 = ["value"], h3 = {
 	key: 1,
 	role: "alert",
 	class: "uploads-failed"
-}, h3 = ["aria-label"], 
+}, g3 = ["aria-label"], 
 // src/app/components/UploadStatus.vue
-g3 = /*@__PURE__*/ sc({
+_3 = /*@__PURE__*/ sc({
 	__name: "UploadStatus",
 	setup(e) {
 		let { uploads: t, t: n, explain: r, tell: i } = iv();
@@ -4863,58 +4863,58 @@ g3 = /*@__PURE__*/ sc({
 		let a = (e) => {
 			t.active && e.preventDefault();
 		};
-		return window.addEventListener("beforeunload", a), cl(() => window.removeEventListener("beforeunload", a)), (e, i) => R(t).active || R(t).failed.length > 0 ? (G(), K("div", d3, [R(t).active ? (G(), K("div", f3, [rm(j(R(t).waiting > 0 ? R(n)("uploadingMany", {
+		return window.addEventListener("beforeunload", a), cl(() => window.removeEventListener("beforeunload", a)), (e, i) => R(t).active || R(t).failed.length > 0 ? (G(), K("div", f3, [R(t).active ? (G(), K("div", p3, [rm(j(R(t).waiting > 0 ? R(n)("uploadingMany", {
 			name: R(t).current,
 			left: R(t).waiting
 		}) : R(n)("uploading", { name: R(t).current })) + " ", 1), J("progress", {
 			value: R(t).percent,
 			max: "100"
-		}, null, 8, p3)])) : X("", !0), R(t).failed.length > 0 ? (G(), K("div", m3, [J("ul", null, [(G(!0), K(W, null, V(R(t).failed, (e, t) => (G(), K("li", { key: t }, [J("strong", null, j(R(n)("uploadFailed", { name: e.name })), 1), rm(" " + j(typeof e.reason == "string" ? e.reason : R(r)(e.reason)), 1)]))), 128))]), R(t).active ? X("", !0) : (G(), K("button", {
+		}, null, 8, m3)])) : X("", !0), R(t).failed.length > 0 ? (G(), K("div", h3, [J("ul", null, [(G(!0), K(W, null, V(R(t).failed, (e, t) => (G(), K("li", { key: t }, [J("strong", null, j(R(n)("uploadFailed", { name: e.name })), 1), rm(" " + j(typeof e.reason == "string" ? e.reason : R(r)(e.reason)), 1)]))), 128))]), R(t).active ? X("", !0) : (G(), K("button", {
 			key: 0,
 			type: "button",
 			class: "button is-square",
 			"aria-label": R(n)("close"),
 			onClick: i[0] ||= (e) => R(t).dismiss()
-		}, [Y($, { name: "close" })], 8, h3))])) : X("", !0)])) : X("", !0);
+		}, [Y($, { name: "close" })], 8, g3))])) : X("", !0)])) : X("", !0);
 	}
 }), 
 // src/app/App.vue?vue&type=script&setup=true&lang.ts
-_3 = { class: "head" }, e6 = ["aria-label", "aria-expanded"], t6 = { key: 0 }, n6 = ["src"], r6 = { class: "search" }, i6 = ["placeholder", "aria-label"], a6 = ["aria-label"], o6 = { class: "only-large" }, s6 = ["aria-label", "title"], c6 = ["accept"], l6 = ["aria-label"], u6 = ["aria-label"], d6 = {
+e6 = { class: "head" }, t6 = ["aria-label", "aria-expanded"], n6 = { key: 0 }, r6 = ["src"], i6 = { class: "search" }, a6 = ["placeholder", "aria-label"], o6 = ["aria-label"], s6 = { class: "only-large" }, c6 = ["aria-label", "title"], l6 = ["accept"], u6 = ["aria-label"], d6 = ["aria-label"], f6 = {
 	key: 0,
 	class: "tree"
-}, f6 = ["aria-busy"], p6 = { class: "bar" }, m6 = { class: "crumbs" }, h6 = { key: 1 }, g6 = { key: 0 }, _6 = ["onClick"], eb = {
+}, p6 = ["aria-busy"], m6 = { class: "bar" }, h6 = { class: "crumbs" }, g6 = { key: 1 }, _6 = { key: 0 }, eb = ["onClick"], tb = {
 	key: 0,
 	class: "select"
-}, tb = ["aria-label"], nb = { value: "" }, rb = ["value"], ib = { class: "select" }, ab = ["aria-label"], ob = ["value"], sb = ["aria-label", "aria-pressed"], cb = ["aria-label", "aria-pressed"], lb = {
+}, nb = ["aria-label"], rb = { value: "" }, ib = ["value"], ab = { class: "select" }, ob = ["aria-label"], sb = ["value"], cb = ["aria-label", "aria-pressed"], lb = ["aria-label", "aria-pressed"], ub = {
 	key: 0,
 	class: "empty",
 	role: "alert"
-}, ub = { class: "folders" }, db = ["disabled"], fb = {
+}, db = { class: "folders" }, fb = ["disabled"], pb = {
 	key: 2,
 	class: "quiet",
 	role: "status"
-}, pb = {
+}, mb = {
 	key: 3,
 	class: "empty"
-}, mb = {
+}, hb = {
 	key: 4,
 	class: "empty"
-}, hb = { key: 0 }, gb = {
+}, gb = { key: 0 }, _b = {
 	key: 2,
 	class: "details-place"
-}, _b = { class: "foot" }, e8 = [
+}, e8 = { class: "foot" }, t8 = [
 	"aria-label",
 	"title",
 	"onClick"
-], t8 = ["disabled"], n8 = {
+], n8 = ["disabled"], r8 = {
 	class: "notice-place",
 	"aria-live": "polite"
-}, r8 = {
+}, i8 = {
 	key: 3,
 	class: "drop"
 }, 
 // src/app/App.vue
-i8 = /*@__PURE__*/ sc({
+a8 = /*@__PURE__*/ sc({
 	__name: "App",
 	props: {
 		address: {},
@@ -5141,39 +5141,39 @@ i8 = /*@__PURE__*/ sc({
 		}
 		function mt(e) {
 			let t = e.target instanceof Element && e.target.closest(".tile-box") !== null;
-			y.value = t && pt();
+			y.value = t && (y.value || pt());
 		}
 		return (t, C) => (G(), K("div", {
 			class: "media",
 			onDragenter: et,
-			onDragover: C[19] ||= r1(() => {}, ["prevent"]),
-			onDragleave: C[20] ||= (e) => S.value = Math.max(0, S.value - 1),
+			onDragover: C[20] ||= r1(() => {}, ["prevent"]),
+			onDragleave: C[21] ||= (e) => S.value = Math.max(0, S.value - 1),
 			onDrop: r1(tt, ["prevent"])
 		}, [
-			J("header", _3, [
+			J("header", e6, [
 				J("button", {
 					type: "button",
 					class: "button is-quiet is-square only-small",
 					"aria-label": R(o)("showFolders"),
 					"aria-expanded": v.value,
 					onClick: C[0] ||= (e) => v.value = !0
-				}, [Y($, { name: "menu" })], 8, e6),
-				e.look.title === null && e.look.logo === null ? (G(), K("h1", t6, "Blockberg Media")) : (G(), K("h1", {
+				}, [Y($, { name: "menu" })], 8, t6),
+				e.look.title === null && e.look.logo === null ? (G(), K("h1", n6, "Blockberg Media")) : (G(), K("h1", {
 					key: 1,
 					class: me(["is-own", { "is-empty": e.look.title === "" && e.look.logo === null }])
 				}, [e.look.logo === null ? X("", !0) : (G(), K("img", {
 					key: 0,
 					src: e.look.logo,
 					alt: ""
-				}, null, 8, n6)), J("span", { class: me({ offscreen: e.look.title === "" }) }, j(te.value), 3)], 2)),
-				J("label", r6, [Y($, { name: "search" }), ls(J("input", {
+				}, null, 8, r6)), J("span", { class: me({ offscreen: e.look.title === "" }) }, j(te.value), 3)], 2)),
+				J("label", i6, [Y($, { name: "search" }), ls(J("input", {
 					"onUpdate:modelValue": C[1] ||= (e) => R(r).search = e,
 					type: "search",
 					class: "input",
 					placeholder: R(o)("search", { name: ee.value }),
 					"aria-label": R(o)("search", { name: ee.value }),
 					onInput: de
-				}, null, 40, i6), [[l_, R(r).search]])]),
+				}, null, 40, a6), [[l_, R(r).search]])]),
 				e.picker === null && !e.look.hasFixedLocale ? (G(), K("button", {
 					key: 2,
 					type: "button",
@@ -5186,7 +5186,7 @@ i8 = /*@__PURE__*/ sc({
 					class: "button",
 					"aria-label": R(o)("newFolder"),
 					onClick: C[3] ||= (e) => A({ type: "create" })
-				}, [Y($, { name: "plus" }), J("span", o6, j(R(o)("newFolder")), 1)], 8, a6)) : X("", !0),
+				}, [Y($, { name: "plus" }), J("span", s6, j(R(o)("newFolder")), 1)], 8, o6)) : X("", !0),
 				R(r).may("Upload") ? (G(), K(W, { key: 4 }, [
 					R(r).settings?.uploadFromUrl ? (G(), K("button", {
 						key: 0,
@@ -5195,7 +5195,7 @@ i8 = /*@__PURE__*/ sc({
 						"aria-label": R(o)("uploadUrl"),
 						title: R(o)("uploadUrl"),
 						onClick: C[4] ||= (e) => A({ type: "address" })
-					}, [Y($, { name: "link" })], 8, s6)) : X("", !0),
+					}, [Y($, { name: "link" })], 8, c6)) : X("", !0),
 					J("button", {
 						type: "button",
 						class: "button is-main",
@@ -5209,7 +5209,7 @@ i8 = /*@__PURE__*/ sc({
 						hidden: "",
 						accept: k.value,
 						onChange: _e
-					}, null, 40, c6)
+					}, null, 40, l6)
 				], 64)) : X("", !0),
 				e.picker !== null && !e.picker.hasFrame ? (G(), K("button", {
 					key: 5,
@@ -5217,22 +5217,27 @@ i8 = /*@__PURE__*/ sc({
 					class: "button is-quiet is-square",
 					"aria-label": R(o)("close"),
 					onClick: C[6] ||= (e) => R(n).leave()
-				}, [Y($, { name: "close" })], 8, l6)) : X("", !0)
+				}, [Y($, { name: "close" })], 8, u6)) : X("", !0)
 			]),
 			J("nav", {
 				class: me(["side", { "is-open": v.value }]),
 				"aria-label": R(o)("folders")
-			}, [R(r).settings === null ? X("", !0) : (G(), K("ul", d6, [Y(t2, {
+			}, [R(r).settings === null ? X("", !0) : (G(), K("ul", f6, [Y(n2, {
 				path: "",
 				name: R(o)("library"),
 				selected: R(r).folder,
 				onSelect: ue,
 				onMenu: ct
-			}, null, 8, ["name", "selected"])]))], 10, u6),
+			}, null, 8, ["name", "selected"])])), e.picker === null && !e.look.hasFixedLocale ? (G(), K("button", {
+				key: 1,
+				type: "button",
+				class: "button only-small",
+				onClick: C[7] ||= (e) => R(n).setLocale(R(i) === "vi" ? "en" : "vi")
+			}, j(R(o)("switchLanguage")), 1)) : X("", !0)], 10, d6),
 			v.value ? (G(), K("div", {
 				key: 0,
 				class: "shade",
-				onClick: C[7] ||= (e) => v.value = !1
+				onClick: C[8] ||= (e) => v.value = !1
 			})) : X("", !0),
 			J("main", {
 				class: me(["main", {
@@ -5242,49 +5247,49 @@ i8 = /*@__PURE__*/ sc({
 				"aria-busy": R(r).loading,
 				onPointerdown: N,
 				onContextmenu: ut
-			}, [J("div", p6, [
-				J("nav", m6, [R(r).folder === "" ? (G(), K("strong", h6, j(R(o)("library")), 1)) : (G(), K("button", {
+			}, [J("div", m6, [
+				J("nav", h6, [R(r).folder === "" ? (G(), K("strong", g6, j(R(o)("library")), 1)) : (G(), K("button", {
 					key: 0,
 					type: "button",
-					onClick: C[8] ||= (e) => ue("")
-				}, j(R(o)("library")), 1)), (G(!0), K(W, null, V(R(m1)(R(r).folder), (e) => (G(), K(W, { key: e }, [C[21] ||= J("span", { "aria-hidden": "true" }, "/", -1), e === R(r).folder ? (G(), K("strong", g6, j(R(f1)(e)), 1)) : (G(), K("button", {
+					onClick: C[9] ||= (e) => ue("")
+				}, j(R(o)("library")), 1)), (G(!0), K(W, null, V(R(m1)(R(r).folder), (e) => (G(), K(W, { key: e }, [C[22] ||= J("span", { "aria-hidden": "true" }, "/", -1), e === R(r).folder ? (G(), K("strong", _6, j(R(f1)(e)), 1)) : (G(), K("button", {
 					key: 1,
 					type: "button",
 					onClick: (t) => ue(e)
-				}, j(R(f1)(e)), 9, _6))], 64))), 128))]),
-				O.value.length > 1 ? (G(), K("span", eb, [ls(J("select", {
-					"onUpdate:modelValue": C[9] ||= (e) => R(r).kind = e,
+				}, j(R(f1)(e)), 9, eb))], 64))), 128))]),
+				O.value.length > 1 ? (G(), K("span", tb, [ls(J("select", {
+					"onUpdate:modelValue": C[10] ||= (e) => R(r).kind = e,
 					class: "input",
 					"aria-label": R(o)("type"),
-					onChange: C[10] ||= (e) => R(r).load()
-				}, [J("option", nb, j(R(o)("typeAll")), 1), (G(!0), K(W, null, V(O.value, (e) => (G(), K("option", {
+					onChange: C[11] ||= (e) => R(r).load()
+				}, [J("option", rb, j(R(o)("typeAll")), 1), (G(!0), K(W, null, V(O.value, (e) => (G(), K("option", {
 					key: e,
 					value: e
-				}, j(R(o)(c[e])), 9, rb))), 128))], 40, tb), [[p_, R(r).kind]]), Y($, { name: "down" })])) : X("", !0),
-				J("span", ib, [ls(J("select", {
-					"onUpdate:modelValue": C[11] ||= (e) => R(r).sort = e,
+				}, j(R(o)(c[e])), 9, ib))), 128))], 40, nb), [[p_, R(r).kind]]), Y($, { name: "down" })])) : X("", !0),
+				J("span", ab, [ls(J("select", {
+					"onUpdate:modelValue": C[12] ||= (e) => R(r).sort = e,
 					class: "input",
 					"aria-label": R(o)("sort"),
 					onChange: fe
 				}, [(G(), K(W, null, V(l, (e, t) => J("option", {
 					key: t,
 					value: t
-				}, j(R(o)(e)), 9, ob)), 64))], 40, ab), [[p_, R(r).sort]]), Y($, { name: "down" })]),
+				}, j(R(o)(e)), 9, sb)), 64))], 40, ob), [[p_, R(r).sort]]), Y($, { name: "down" })]),
 				J("button", {
 					type: "button",
 					class: "button is-square",
 					"aria-label": R(o)("grid"),
 					"aria-pressed": u.value === "grid",
-					onClick: C[12] ||= (e) => pe("grid")
-				}, [Y($, { name: "grid" })], 8, sb),
+					onClick: C[13] ||= (e) => pe("grid")
+				}, [Y($, { name: "grid" })], 8, cb),
 				J("button", {
 					type: "button",
 					class: "button is-square",
 					"aria-label": R(o)("list"),
 					"aria-pressed": u.value === "list",
-					onClick: C[13] ||= (e) => pe("list")
-				}, [Y($, { name: "list" })], 8, cb)
-			]), R(r).failure === null ? (G(), K(W, { key: 1 }, [R(r).folders.length > 0 ? (G(), K(W, { key: 0 }, [J("h2", null, j(R(o)("folders")), 1), J("div", ub, [(G(!0), K(W, null, V(R(r).folders, (e) => (G(), q(hy, {
+					onClick: C[14] ||= (e) => pe("list")
+				}, [Y($, { name: "list" })], 8, lb)
+			]), R(r).failure === null ? (G(), K(W, { key: 1 }, [R(r).folders.length > 0 ? (G(), K(W, { key: 0 }, [J("h2", null, j(R(o)("folders")), 1), J("div", db, [(G(!0), K(W, null, V(R(r).folders, (e) => (G(), q(gy, {
 				key: e.id,
 				folder: e,
 				actions: R(h).ofFolder(e),
@@ -5301,7 +5306,7 @@ i8 = /*@__PURE__*/ sc({
 				"onMenu"
 			]))), 128))])], 64)) : X("", !0), R(r).files.length > 0 ? (G(), K(W, { key: 1 }, [
 				J("h2", null, j(R(o)("files")), 1),
-				Y(fy, {
+				Y(py, {
 					ref_key: "grid",
 					ref: b,
 					onUse: he,
@@ -5314,28 +5319,28 @@ i8 = /*@__PURE__*/ sc({
 					type: "button",
 					class: "button more",
 					disabled: R(r).loading,
-					onClick: C[15] ||= (e) => R(r).load(R(r).page + 1)
-				}, j(R(o)("loadMore")), 9, db)) : X("", !0)
-			], 64)) : R(r).loading ? (G(), K("p", fb, j(R(o)("loading")) + "…", 1)) : R(r).search !== "" || R(r).kind !== "" ? (G(), K("div", pb, [J("p", null, j(R(o)("nothingFound")), 1)])) : R(r).folders.length === 0 ? (G(), K("div", mb, [
+					onClick: C[16] ||= (e) => R(r).load(R(r).page + 1)
+				}, j(R(o)("loadMore")), 9, fb)) : X("", !0)
+			], 64)) : R(r).loading ? (G(), K("p", pb, j(R(o)("loading")) + "…", 1)) : R(r).search !== "" || R(r).kind !== "" ? (G(), K("div", mb, [J("p", null, j(R(o)("nothingFound")), 1)])) : R(r).folders.length === 0 ? (G(), K("div", hb, [
 				Y($, { name: "upload" }),
 				J("strong", null, j(R(o)("empty")), 1),
-				R(r).may("Upload") ? (G(), K("p", hb, j(R(o)("emptyHint")), 1)) : X("", !0)
-			])) : X("", !0)], 64)) : (G(), K("div", lb, [J("p", null, j(R(s)(R(r).failure)), 1), J("button", {
+				R(r).may("Upload") ? (G(), K("p", gb, j(R(o)("emptyHint")), 1)) : X("", !0)
+			])) : X("", !0)], 64)) : (G(), K("div", ub, [J("p", null, j(R(s)(R(r).failure)), 1), J("button", {
 				type: "button",
 				class: "button",
-				onClick: C[14] ||= (e) => R(r).settings === null ? R(r).start(R(r).folder) : R(r).load()
-			}, j(R(o)("retry")), 1)]))], 42, f6),
-			E.value && !y.value ? (G(), q(oy, {
+				onClick: C[15] ||= (e) => R(r).settings === null ? R(r).start(R(r).folder) : R(r).load()
+			}, j(R(o)("retry")), 1)]))], 42, p6),
+			E.value && !y.value ? (G(), q(sy, {
 				ref_key: "details",
 				ref: D,
 				key: E.value.id,
 				file: E.value,
 				actions: R(h).ofFile(E.value),
-				onClose: C[16] ||= (e) => function(e) {
+				onClose: C[17] ||= (e) => function(e) {
 					y.value = !0, r.asked = "", b.value?.focusFile(e);
 				}(E.value)
-			}, null, 8, ["file", "actions"])) : y.value ? X("", !0) : (G(), K("p", gb, j(R(o)("detailsHint")), 1)),
-			J("footer", _b, [
+			}, null, 8, ["file", "actions"])) : y.value ? X("", !0) : (G(), K("p", _b, j(R(o)("detailsHint")), 1)),
+			J("footer", e8, [
 				J("span", null, j(R(r).chosen.length > 0 ? R(o)("chosen", { count: R(r).chosen.length }) : R(o)("nothingChosen")), 1),
 				R(r).chosen.length > 1 ? (G(!0), K(W, { key: 0 }, V(R(h).ofFiles(R(r).chosen), (e) => (G(), K("button", {
 					key: e.text,
@@ -5344,38 +5349,38 @@ i8 = /*@__PURE__*/ sc({
 					"aria-label": R(o)(e.text),
 					title: R(o)(e.text),
 					onClick: (t) => e.run?.()
-				}, [Y($, { name: e.icon }, null, 8, ["name"])], 8, e8))), 128)) : X("", !0),
+				}, [Y($, { name: e.icon }, null, 8, ["name"])], 8, t8))), 128)) : X("", !0),
 				R(r).chosen.length > 0 ? (G(), K("button", {
 					key: 1,
 					type: "button",
 					class: "button",
-					onClick: C[17] ||= (e) => R(r).clear()
+					onClick: C[18] ||= (e) => R(r).clear()
 				}, [Y($, { name: "close" }), rm(j(R(o)("clear")), 1)])) : X("", !0),
 				e.picker === null ? X("", !0) : (G(), K("button", {
 					key: 2,
 					type: "button",
 					class: "button is-main",
 					disabled: !ne.value,
-					onClick: C[18] ||= (e) => R(n).insert(R(r).chosen)
-				}, j(R(r).chosen.length > 1 && e.picker.multiple ? R(o)("insertMany", { count: R(r).chosen.length }) : R(o)("insert")), 9, t8))
+					onClick: C[19] ||= (e) => R(n).insert(R(r).chosen)
+				}, j(R(r).chosen.length > 1 && e.picker.multiple ? R(o)("insertMany", { count: R(r).chosen.length }) : R(o)("insert")), 9, n8))
 			]),
-			Y(g3),
-			J("div", n8, [R(a) ? (G(), K("p", {
+			Y(_3),
+			J("div", r8, [R(a) ? (G(), K("p", {
 				key: 0,
 				class: me(["notice", { "is-error": R(a).isError }])
 			}, j(R(a).text), 3)) : X("", !0)]),
-			S.value > 0 && R(r).may("Upload") ? (G(), K("div", r8, j(R(o)("dropHere", { name: ee.value })), 1)) : X("", !0),
+			S.value > 0 && R(r).may("Upload") ? (G(), K("div", i8, j(R(o)("dropHere", { name: ee.value })), 1)) : X("", !0),
 			g.value === null ? X("", !0) : (G(), q(lv, {
 				key: g.value.key,
 				menu: g.value,
 				onClose: M
 			}, null, 8, ["menu"])),
-			d.value === null ? X("", !0) : (G(), q(u3, {
+			d.value === null ? X("", !0) : (G(), q(d3, {
 				key: p.value,
 				task: d.value,
 				onClose: ae
 			}, null, 8, ["task"])),
-			f.value === null ? X("", !0) : (G(), q(g4, {
+			f.value === null ? X("", !0) : (G(), q(_4, {
 				key: m.value,
 				file: f.value,
 				onClose: oe
@@ -5384,7 +5389,7 @@ i8 = /*@__PURE__*/ sc({
 	}
 }), 
 // src/app/main.ts
-a8 = (
+o8 = (
 // src/app/look.ts
 function(e) {
 	return {
@@ -5392,29 +5397,29 @@ function(e) {
 		logo: e.logo ?? null,
 		hasFixedLocale: e.fixedLocale !== void 0
 	};
-})(document.querySelector("#app")?.dataset ?? {}), o8 = new URL(window.location.href);
-function s8(e) {
-	let t = e?.folder ?? o8.searchParams.get("folder") ?? "";
+})(document.querySelector("#app")?.dataset ?? {}), s8 = new URL(window.location.href);
+function c8(e) {
+	let t = e?.folder ?? s8.searchParams.get("folder") ?? "";
 	for (let e of [
 		"r",
 		"picker",
 		"locale",
 		"folder"
-	]) o8.searchParams.delete(e);
-	o8.hash = "", c1(i8, {
-		address: o8.href,
+	]) s8.searchParams.delete(e);
+	s8.hash = "", c1(a8, {
+		address: s8.href,
 		folder: t,
 		picker: e,
-		look: a8
+		look: o8
 	}).mount("#app");
 }
-if (o8.searchParams.has("picker") && window.parent !== window) {
+if (s8.searchParams.has("picker") && window.parent !== window) {
 	let e = (t) => {
 		let n = function(e, t) {
 			let n = e.data;
 			return e.origin !== window.location.origin || t === null || e.source !== t ? null : typeof n == "object" && n && n.source === l1 ? n : null;
 		}(t, window.parent);
-		n?.type === "open" && (window.removeEventListener("message", e), s8(n.request));
+		n?.type === "open" && (window.removeEventListener("message", e), c8(n.request));
 	};
 	window.addEventListener("message", e), u1(window.parent, { type: "ready" });
-} else s8(null);
+} else c8(null);

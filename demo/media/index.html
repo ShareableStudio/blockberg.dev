@@ -15,6 +15,7 @@ header a,button{display:inline-flex;align-items:center;min-height:36px}
 button{padding:0 14px;border:1.5px solid #fff;border-radius:8px;background:none;color:#fff;font:600 13px system-ui,sans-serif;cursor:pointer}
 button:hover{background:#fff;color:#111}
 :focus-visible{outline:3px solid #ffc857;outline-offset:2px}
+@media (max-width:600px){header{flex-wrap:nowrap;padding:3px 12px}header a:first-child{margin-right:auto}#note:not(.is-problem){display:none}#note.is-problem{order:-1}}
 iframe{flex:1;min-height:0;width:100%;border:0;background:#fff}
 </style>
 </head>
@@ -33,6 +34,7 @@ window.demoServer.then((isRunning) => {
 	if (isRunning) {
 		frame.src = '../media.php?r=app';
 	} else {
+		document.getElementById('note').className = 'is-problem';
 		document.getElementById('note').textContent = 'The demo needs service workers, which this browser or private window does not allow.';
 	}
 });
