@@ -28,9 +28,9 @@ const FW = [
     install: 'composer require blockberg/yii3',
     form: 'use Blockberg\\Yii3\\Widget\\BlockbergInput;\n\n<?= BlockbergInput::widget()\n    ->name(\'Post[content]\')\n    ->id(\'content\')\n    ->value($post->content) ?>',
     show: 'use Blockberg\\Yii3\\Widget\\BlockbergContent;\n\n<?= BlockbergContent::widget()\n    ->content($post->content) ?>' },
-  { name: 'Plain PHP', needs: 'PHP 8.4 to 8.6, editor files from the npm package @blockberg/editor',
+  { name: 'Plain PHP', needs: 'PHP 8.4 to 8.6, the editor from npm or a CDN',
     install: 'composer require blockberg/core',
-    form: '<link rel="stylesheet" href="dist/blockberg.css">\n<script src="dist/blockberg.min.js">' + S + '\n\n<textarea id="content" name="content"></textarea>\n<script>\n  Blockberg.init(document.getElementById(\'content\'));\n' + S,
+    form: '<link rel="stylesheet"\n    href="https://cdn.jsdelivr.net/npm/@blockberg/editor@1.0.0/dist/blockberg.css">\n<script\n    src="https://cdn.jsdelivr.net/npm/@blockberg/editor@1.0.0/dist/blockberg.min.js">' + S + '\n\n<textarea id="content" name="content"></textarea>\n<script>\n  Blockberg.init(document.getElementById(\'content\'));\n' + S,
     show: 'use Blockberg\\Core\\Blockberg;\n\necho Blockberg::render($post->content);' },
 ];
 const FILES = [
