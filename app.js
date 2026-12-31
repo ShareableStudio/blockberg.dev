@@ -63,11 +63,17 @@ const FILES = [
 const $ = (selector, root = document) => root.querySelector(selector);
 const all = (selector, root = document) => [...root.querySelectorAll(selector)];
 
+// Gentle motion, none for people who ask their system for less.
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const EASE = 'cubic-bezier(.2, .7, .2, 1)';
+const move = (el, frames, duration = 260) => (calm.matches ? null : el.animate(frames, { duration, easing: EASE }));
+const appear = (el) => move(el, [{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }]);
+
 // Demo editor: each [data-block] holds one textarea.
 const blocks = $('#blocks');
 const blank = $('[data-block]', blocks).cloneNode(true);
 function save() {
-  $('#saved').textContent = all('textarea', blocks).map((t) => SAVE[t.dataset.type](t.value)).join('\n\n') || '(empty)';
+  $('#saved').textContent = all('[data-block]:not([inert]) textarea', blocks).map((t) => SAVE[t.dataset.type](t.value)).join('\n\n') || '(empty)';
 }
 function fit(area) {
   const { per } = KIND[area.dataset.type];
@@ -84,16 +90,38 @@ function add(type) {
   Object.assign(area.style, { fontSize: kind.size, fontWeight: kind.weight, fontStyle: kind.slant });
   fit(area);
   blocks.append(block);
-  area.focus();
   save();
+  appear(block);
+  area.focus({ preventScroll: true });
+  block.scrollIntoView({ block: 'nearest', behavior: calm.matches ? 'auto' : 'smooth' });
+}
+function remove(block) {
+  block.inert = true; // out of the saved HTML at once, while it still fades
+  block.style.overflow = 'hidden';
+  move(block, [
+    { opacity: 1, height: block.offsetHeight + 'px', marginBottom: '0' },
+    { opacity: 0, height: '0', marginBottom: '-10px' }, // the gap between blocks
+  ], 240);
+  setTimeout(() => block.remove(), calm.matches ? 0 : 220);
+}
+function raise(block, button) {
+  let above = block.previousElementSibling;
+  while (above && above.inert) above = above.previousElementSibling;
+  if (!above) return;
+  const top = (el) => el.getBoundingClientRect().top;
+  const before = [block, above].map(top);
+  above.before(block);
+  button.focus({ preventScroll: true });
+  const after = [block, above].map(top);
+  [block, above].forEach((el, i) => move(el, [{ transform: `translateY(${before[i] - after[i]}px)` }, { transform: 'none' }]));
 }
 blocks.addEventListener('input', (event) => { fit(event.target); save(); });
 blocks.addEventListener('click', (event) => {
   const button = event.target.closest('button');
   if (!button) return;
   const block = button.closest('[data-block]');
-  if (button.matches('[data-remove]')) block.remove();
-  else if (block.previousElementSibling) { block.previousElementSibling.before(block); button.focus(); }
+  if (button.matches('[data-remove]')) remove(block);
+  else raise(block, button);
   save();
 });
 for (const button of all('[data-add]')) button.addEventListener('click', () => add(button.dataset.add));
@@ -107,7 +135,11 @@ tabs.forEach((tab, i) => tab.addEventListener('click', () => {
     Object.assign(other.style, { background: on ? '#fff' : '#0b2844', color: on ? '#111' : '#fff', borderColor: on ? '#fff' : '#6f94b3' });
   });
   $('#fw-needs').textContent = '(' + FW[i].needs + ')';
-  for (const part of ['install', 'form', 'show']) $('#fw-' + part).textContent = FW[i][part];
+  for (const part of ['needs', 'install', 'form', 'show']) {
+    const el = $('#fw-' + part);
+    if (part !== 'needs') el.textContent = FW[i][part];
+    move(el, [{ opacity: .25 }, { opacity: 1 }], 320);
+  }
 }));
 
 const files = all('[data-file]');
@@ -118,4 +150,6 @@ files.forEach((file, i) => file.addEventListener('click', () => {
   });
   $('#file-name').textContent = FILES[i].name;
   $('#file-alt').textContent = FILES[i].alt;
+  appear($('#file-name'));
+  appear($('#file-alt'));
 }));
