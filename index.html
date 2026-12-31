@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blockberg: the block editor for any PHP app</title>
+<meta name="description" content="Blockberg puts the Gutenberg block editor on a plain textarea, for Laravel, Symfony, Yii3 or plain PHP. Free and open source.">
+<link rel="canonical" href="https://blockberg.dev/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://blockberg.dev/">
+<meta property="og:title" content="Blockberg: the block editor for any PHP app">
+<meta property="og:description" content="Blockberg puts the Gutenberg block editor on a plain textarea, for Laravel, Symfony, Yii3 or plain PHP. Free and open source.">
+<meta property="og:image" content="https://blockberg.dev/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#a9d3ea">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Rubik:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0;background:#081a2c}
+a{color:inherit}a:hover{text-decoration-thickness:3px}
+h1,h2,h3{text-wrap:balance}
+.k,.w{transition:background-color .15s,color .15s;cursor:pointer}
+.k,.w:hover{background:#111;color:#fff}
+.w,.k:hover{background:#fff;color:#111}
+textarea{field-sizing:content}pre{font-variant-ligatures:none!important}
+:focus-visible{outline:3px solid #ffc857;outline-offset:3px}
+@media (max-width:480px){header a:first-child{flex-basis:100%}}
+@media (prefers-reduced-motion:reduce){.k,.w{transition:none}}
+</style>
+<script src="app.js" defer></script>
+</head>
+<body>
+<div style="font-family: Rubik, system-ui, sans-serif; font-size: 18px; line-height: 1.55; color: #ffffff; background: #0f3d63; overflow-x: clip">
+
+<header style="background: #a9d3ea; color: #0b2239">
+<nav aria-label="Main" style="max-width: 1240px; margin: 0 auto; padding: 18px clamp(20px, 5vw, 72px); display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px; font-size: 16px; font-weight: 500">
+<a href="#top" style="display: flex; align-items: center; gap: 12px; min-height: 48px; margin-right: auto; font-size: 21px; font-weight: 700; text-decoration: none">
+<svg width="44" height="44" viewBox="-7 -7 44 44" aria-hidden="true"><path fill="#0b2239" d="M-7-7h44v44H-7z"></path><path fill="#fff" d="M12 3h6v6h-6zM8 10h6v5H8z"></path><path fill="#ff6b4a" d="M15 10h7v5h-7z"></path><path fill="#5fb0dd" d="M4 17h10v5H4zM15 17h11v5H15zM9 23h12v4H9z"></path></svg>
+Blockberg</a>
+<a href="#try" style="padding: 10px 0">Try it</a>
+<a href="#install" style="padding: 10px 0">Install</a>
+<a href="#media" style="padding: 10px 0">Media</a>
+<a href="https://github.com/ShareableStudio/blockberg" style="padding: 10px 0">GitHub</a>
+</nav>
+</header>
+
+<main id="top">
+<section style="background: #a9d3ea; color: #0b2239; border-bottom: 4px solid #ffffff">
+<div style="max-width: 1240px; margin: 0 auto; padding: 32px clamp(20px, 5vw, 72px) 0; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 48px 64px">
+<div style="flex: 1 1 440px; min-width: 0; padding-bottom: 56px">
+<h1 style="margin: 0; font-size: clamp(44px, 5.6vw, 76px); line-height: 1.02; letter-spacing: -0.035em; font-weight: 700">The block editor for any PHP app</h1>
+<p style="margin: 24px 0 0; max-width: 30em; font-size: 20px">Blockberg puts the Gutenberg block editor on a plain textarea. For Laravel, Symfony, Yii3, or PHP with no framework at all.</p>
+<div style="margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px">
+<a class="k" href="#install" style="padding: 14px 26px; border: 1.5px solid #111; border-radius: 10px; font-weight: 600; text-decoration: none">Install the alpha</a>
+<a class="w" href="#try" style="padding: 14px 26px; border: 1.5px solid #111; border-radius: 10px; font-weight: 600; text-decoration: none">Try it here</a>
+</div>
+</div>
+<div style="flex: 1 1 520px; min-width: 0; display: flex; justify-content: center">
+<div style="position: relative; box-sizing: border-box; width: 58%; min-width: 240px; height: 190px; padding: 24px 26px; border-radius: 8px 8px 0 0; background: #ffffff; font-family: 'JetBrains Mono', monospace; font-size: clamp(20px, 2vw, 27px); font-weight: 600">&lt;textarea&gt;
+<svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true" style="position: absolute; right: 12px; bottom: 12px"><path d="M24 4 4 24M24 14 14 24" stroke="#0b2239" stroke-width="2.5" stroke-linecap="round"></path></svg>
+</div>
+</div>
+</div>
+</section>
+
+<section style="background: #0f3d63">
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 72px) 112px; display: flex; flex-wrap: wrap-reverse; align-items: flex-end; gap: 48px 64px">
+<div style="flex: 1 1 440px; min-width: 0; padding-top: 72px; box-sizing: border-box">
+<h2 style="margin: 0; font-size: clamp(32px, 3.6vw, 48px); line-height: 1.08; letter-spacing: -0.025em">One form field above. Eighteen blocks below.</h2>
+<p style="margin: 22px 0 0; max-width: 32em; color: #d8e9f5">Your form keeps its field and your database keeps its text column. The editor sits on top and writes the result back, so a normal submit saves the page.</p>
+<p style="margin: 16px 0 0; max-width: 32em; color: #d8e9f5">The built editor ships inside each PHP package. You never need Node.</p>
+</div>
+<div role="img" aria-label="An iceberg built from the 18 blocks of the editor" style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 5px; padding-top: 5px">
+<div style="display: flex; gap: 5px; width: 88%; transform: translateX(0%)">
+<div style="flex: 9 1 auto; min-width: 0; height: clamp(58px, 6vw, 80px); padding: 0 3px; border-radius: 6px; display: flex; align-items: center; justify-content: center; text-align: center; background: #5fb0dd; color: #0b2239; font-size: clamp(12.5px, 1.25vw, 17px); line-height: 1.15; font-weight: 500">Paragraph</div>
+<div style="flex: 7 1 auto; min-width: 0; height: clamp(58px, 6vw, 80px); padding: 0 3px; border-radius: 6px; display: flex; align-items: center; justify-content: center; text-align: center; background: #2b6fa3; color: #fff; font-size: clamp(12.5px, 1.25vw, 17px); line-height: 1.15; font-weight: 500">Heading</div>
+<div style="flex: 5 1 auto; min-width: 0; height: clamp(58px, 6vw, 80px); padding: 0 3px; border-radius: 6px; display: flex; align-items: center; justify-content: center; text-align: center; background: #4f9fd0; color: #0b2239; font-size: clamp(12.5px, 1.25vw, 17px); line-height: 1.15; font-weight: 500">Image</div>
+<div style="flex: 5 1 auto; min-width: 0; height: clamp(58px, 6vw, 80px); padding: 0 3px; border-radius: 6px; display: flex; align-items: center; justify-content: center; text-align: center; background: #22608f; color: #fff; font-size: clamp(12.5px, 1.25vw, 17px); line-height: 1.15; font-weight: 500">List</div>
+</div>
+<div style="display: flex; gap: 5px; width: 100%; transform: translateX(0%)">
+<div style="flex: 5 1 auto; min-width: 0; height: clamp(58px, 6vw, 80px); padding: 0 3px; border-radius: 6px; display: flex; align-items: center; justify-content: center; text-align: center; background: #ffc857; color: #0b2239; font-size: clamp(12.5px, 1.25vw, 17px); line-height: 1.15; font-weight: 500">Quote</div>
+<div style="flex: 7 1 auto; min-width: 0; height: clamp(58px, 6vw, 80px); padding: 0 3px; border-radius: 6px; display: flex; align-items: center; justify-content: center; text-align: center; background: #22608f; color: #fff; font-size: clamp(12.5px, 1.25vw, 17px); line-height: 1.15; font-weight: 500">Gallery</div>
+<div style="flex: 7 1 auto; min-width: 0; height: clamp(58px, 6vw, 80px); padding: 0 3px; border-radius: 6px; display: flex; align-items: center; justify-content: center; text-align: center; background: #5fb0dd; color: #0b2239; font-size: clamp(12.5px, 1.25vw, 17px); line-height: 1.15; font-weight: 500">Columns</div>
+<div style="flex: 5 1 auto; min-width: 0; height: clamp(58px, 6vw, 80px); padding: 0 3px; border-radius: 6px; display: flex; align-items: center; justify-content: center; text-align: center; background: #2b6fa3; color: #fff; font-size: clamp(12.5px, 1.25vw, 17px); line-height: 1.15; font-weight: 500">Table</div>
+</div>
+<div style="display: flex; gap: 5px; width: 94%; transform: translateX(1%)">
+<div style="flex: 7 1 auto; min-width: 0; height: clamp(58px, 6vw, 80px); padding: 0 3px; border-radius: 6px; display: flex; align-items: center; justify-content: center; text-align: center; background: #2b6fa3; color: #fff; font-size: clamp(12.5px, 1.25vw, 17px); line-height: 1.15; font-weight: 500">Buttons</div>
+<div style="flex: 5 1 auto; min-width: 0; height: clamp(58px, 6vw, 80px); padding: 0 3px; border-radius: 6px; display: flex; align-items: center; justify-content: center; text-align: center; background: #5fb0dd; color: #0b2239; font-size: clamp(12.5px, 1.25vw, 17px); line-height: 1.15; font-weight: 500">Code</div>
+<div style="flex: 11 1 auto; min-width: 0; height: clamp(58px, 6vw, 80px); padding: 0 3px; border-radius: 6px; display: flex; align-items: center; justify-content: center; text-align: center; background: #22608f; color: #fff; font-size: clamp(12.5px, 1.25vw, 17px); line-height: 1.15; font-weight: 500">Custom HTML</div>
+<div style="flex: 5 1 auto; min-width: 0; height: clamp(58px, 6vw, 80px); padding: 0 3px; border-radius: 6px; display: flex; align-items: center; justify-content: center; text-align: center; background: #4f9fd0; color: #0b2239; font-size: clamp(12.5px, 1.25vw, 17px); line-height: 1.15; font-weight: 500">Group</div>
+</div>
+<div style="display: flex; gap: 5px; width: 74%; transform: translateX(-3%)">
+<div style="flex: 12 1 auto; min-width: 0; height: clamp(58px, 6vw, 80px); padding: 0 3px; border-radius: 6px; display: flex; align-items: center; justify-content: center; text-align: center; background: #4f9fd0; color: #0b2239; font-size: clamp(12.5px, 1.25vw, 17px); line-height: 1.15; font-weight: 500">Preformatted</div>
+<div style="flex: 9 1 auto; min-width: 0; height: clamp(58px, 6vw, 80px); padding: 0 3px; border-radius: 6px; display: flex; align-items: center; justify-content: center; text-align: center; background: #ff6b4a; color: #0b2239; font-size: clamp(12.5px, 1.25vw, 17px); line-height: 1.15; font-weight: 500">List item</div>
+<div style="flex: 6 1 auto; min-width: 0; height: clamp(58px, 6vw, 80px); padding: 0 3px; border-radius: 6px; display: flex; align-items: center; justify-content: center; text-align: center; background: #22608f; color: #fff; font-size: clamp(12.5px, 1.25vw, 17px); line-height: 1.15; font-weight: 500">Column</div>
+</div>
+<div style="display: flex; gap: 5px; width: 48%; transform: translateX(2%)">
+<div style="flex: 9 1 auto; min-width: 0; height: clamp(58px, 6vw, 80px); padding: 0 3px; border-radius: 6px; display: flex; align-items: center; justify-content: center; text-align: center; background: #22608f; color: #fff; font-size: clamp(12.5px, 1.25vw, 17px); line-height: 1.15; font-weight: 500">Separator</div>
+<div style="flex: 6 1 auto; min-width: 0; height: clamp(58px, 6vw, 80px); padding: 0 3px; border-radius: 6px; display: flex; align-items: center; justify-content: center; text-align: center; background: #5fb0dd; color: #0b2239; font-size: clamp(12.5px, 1.25vw, 17px); line-height: 1.15; font-weight: 500">Button</div>
+</div>
+<div style="display: flex; gap: 5px; width: 24%; transform: translateX(0%)">
+<div style="flex: 6 1 auto; min-width: 0; height: clamp(58px, 6vw, 80px); padding: 0 3px; border-radius: 6px; display: flex; align-items: center; justify-content: center; text-align: center; background: #4f9fd0; color: #0b2239; font-size: clamp(12.5px, 1.25vw, 17px); line-height: 1.15; font-weight: 500">Spacer</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="try" style="background: #0c3254">
+<div style="max-width: 1240px; margin: 0 auto; padding: 96px clamp(20px, 5vw, 72px)">
+<h2 style="margin: 0; font-size: clamp(32px, 3.6vw, 48px); line-height: 1.08; letter-spacing: -0.025em">Write on one side, see what is saved on the other</h2>
+<p style="margin: 18px 0 36px; max-width: 38em; color: #d8e9f5">Pages are stored as block HTML, the same format WordPress uses, in a normal text column. Change something and watch it. This is a small demo with four blocks; the real editor has eighteen.</p>
+<div style="display: flex; flex-wrap: wrap; border-radius: 14px; overflow: hidden">
+<div style="flex: 1 1 460px; min-width: 0; background: #ffffff; color: #0b2239">
+<div role="group" aria-label="Add a block" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 14px 20px; border-bottom: 1.5px solid #d3e0ea">
+<span style="margin-right: 4px; font-size: 15px; font-weight: 500">Add</span>
+<button class="w" type="button" data-add="heading" style="min-height: 44px; padding: 0 14px; border: 1.5px solid #111; border-radius: 8px; font: 600 15px Rubik, sans-serif">Heading</button>
+<button class="w" type="button" data-add="paragraph" style="min-height: 44px; padding: 0 14px; border: 1.5px solid #111; border-radius: 8px; font: 600 15px Rubik, sans-serif">Paragraph</button>
+<button class="w" type="button" data-add="list" style="min-height: 44px; padding: 0 14px; border: 1.5px solid #111; border-radius: 8px; font: 600 15px Rubik, sans-serif">List</button>
+<button class="w" type="button" data-add="quote" style="min-height: 44px; padding: 0 14px; border: 1.5px solid #111; border-radius: 8px; font: 600 15px Rubik, sans-serif">Quote</button>
+</div>
+<div id="blocks" style="padding: 20px; display: flex; flex-direction: column; gap: 10px">
+<div data-block style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 4px 8px">
+<textarea aria-label="Heading" rows="2" data-type="heading" placeholder="Heading" style="flex: 1 1 240px; min-width: 0; box-sizing: border-box; padding: 9px 12px; border: 1.5px solid #d3e0ea; border-radius: 8px; resize: none; background: #ffffff; color: #0b2239; font-family: Rubik, sans-serif; font-size: 28px; font-weight: 700; font-style: normal; line-height: 1.4">Hello from below the surface</textarea>
+<div style="display: flex">
+<button type="button" data-up aria-label="Move up" style="width: 44px; height: 44px; border: 0; background: none; color: #0b2239; cursor: pointer"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l5-5 5 5"></path></svg></button>
+<button type="button" data-remove aria-label="Remove block" style="width: 44px; height: 44px; border: 0; background: none; color: #0b2239; cursor: pointer"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4.5 4.5l9 9M13.5 4.5l-9 9"></path></svg></button>
+</div>
+</div>
+<div data-block style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 4px 8px">
+<textarea aria-label="Paragraph" rows="1" data-type="paragraph" placeholder="Paragraph" style="flex: 1 1 240px; min-width: 0; box-sizing: border-box; padding: 9px 12px; border: 1.5px solid #d3e0ea; border-radius: 8px; resize: none; background: #ffffff; color: #0b2239; font-family: Rubik, sans-serif; font-size: 17px; font-weight: 400; font-style: normal; line-height: 1.4">Change this text, or add a block above.</textarea>
+<div style="display: flex">
+<button type="button" data-up aria-label="Move up" style="width: 44px; height: 44px; border: 0; background: none; color: #0b2239; cursor: pointer"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l5-5 5 5"></path></svg></button>
+<button type="button" data-remove aria-label="Remove block" style="width: 44px; height: 44px; border: 0; background: none; color: #0b2239; cursor: pointer"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4.5 4.5l9 9M13.5 4.5l-9 9"></path></svg></button>
+</div>
+</div>
+<div data-block style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 4px 8px">
+<textarea aria-label="List" rows="2" data-type="list" placeholder="One item on each line" style="flex: 1 1 240px; min-width: 0; box-sizing: border-box; padding: 9px 12px; border: 1.5px solid #d3e0ea; border-radius: 8px; resize: none; background: #ffffff; color: #0b2239; font-family: Rubik, sans-serif; font-size: 17px; font-weight: 400; font-style: normal; line-height: 1.4">Saved as HTML
+Readable without the editor</textarea>
+<div style="display: flex">
+<button type="button" data-up aria-label="Move up" style="width: 44px; height: 44px; border: 0; background: none; color: #0b2239; cursor: pointer"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l5-5 5 5"></path></svg></button>
+<button type="button" data-remove aria-label="Remove block" style="width: 44px; height: 44px; border: 0; background: none; color: #0b2239; cursor: pointer"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4.5 4.5l9 9M13.5 4.5l-9 9"></path></svg></button>
+</div>
+</div>
+</div>
+</div>
+<pre id="saved" tabindex="0" aria-label="Saved block HTML" style="flex: 1 1 460px; min-width: 0; max-height: 640px; box-sizing: border-box; margin: 0; padding: 26px; overflow: auto; background: #081a2c; color: #d8e9f5; font: 14.5px/1.65 'JetBrains Mono', monospace; white-space: pre-wrap; overflow-wrap: anywhere">&lt;!-- wp:heading --&gt;
+&lt;h2 class=&quot;wp-block-heading&quot;&gt;Hello from below the surface&lt;/h2&gt;
+&lt;!-- /wp:heading --&gt;
+
+&lt;!-- wp:paragraph --&gt;
+&lt;p&gt;Change this text, or add a block above.&lt;/p&gt;
+&lt;!-- /wp:paragraph --&gt;
+
+&lt;!-- wp:list --&gt;
+&lt;ul class=&quot;wp-block-list&quot;&gt;&lt;!-- wp:list-item --&gt;
+&lt;li&gt;Saved as HTML&lt;/li&gt;
+&lt;!-- /wp:list-item --&gt;
+
+&lt;!-- wp:list-item --&gt;
+&lt;li&gt;Readable without the editor&lt;/li&gt;
+&lt;!-- /wp:list-item --&gt;&lt;/ul&gt;
+&lt;!-- /wp:list --&gt;</pre>
+</div>
+</div>
+</section>
+
+<section id="install" style="background: #0b2844">
+<div style="max-width: 1240px; margin: 0 auto; padding: 96px clamp(20px, 5vw, 72px)">
+<h2 style="margin: 0; font-size: clamp(32px, 3.6vw, 48px); line-height: 1.08; letter-spacing: -0.025em">Use it with a framework, or with none</h2>
+<p style="margin: 18px 0 32px; max-width: 38em; color: #d8e9f5">Each package adds a form field, an upload route and a way to show the content, in the style its framework expects. Blockberg is in alpha: it works and is tested, but options and file names may still change before 1.0.</p>
+<div role="group" aria-label="Framework" style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" data-fw="0" aria-pressed="true" style="min-height: 48px; padding: 0 20px; border: 1.5px solid #ffffff; border-radius: 10px; background: #ffffff; color: #111111; font: 600 16px Rubik, sans-serif; cursor: pointer">Laravel</button>
+<button type="button" data-fw="1" aria-pressed="false" style="min-height: 48px; padding: 0 20px; border: 1.5px solid #6f94b3; border-radius: 10px; background: #0b2844; color: #ffffff; font: 600 16px Rubik, sans-serif; cursor: pointer">Symfony</button>
+<button type="button" data-fw="2" aria-pressed="false" style="min-height: 48px; padding: 0 20px; border: 1.5px solid #6f94b3; border-radius: 10px; background: #0b2844; color: #ffffff; font: 600 16px Rubik, sans-serif; cursor: pointer">Yii3</button>
+<button type="button" data-fw="3" aria-pressed="false" style="min-height: 48px; padding: 0 20px; border: 1.5px solid #6f94b3; border-radius: 10px; background: #0b2844; color: #ffffff; font: 600 16px Rubik, sans-serif; cursor: pointer">Plain PHP</button>
+</div>
+<div style="margin-top: 20px; padding: 22px 26px; border-radius: 14px; background: #ffc857; color: #0b2239">
+<h3 style="margin: 0 0 8px; font-size: 17px">Install <span style="font-weight: 400" id="fw-needs">(Laravel 13, PHP 8.4 to 8.6)</span></h3>
+<pre id="fw-install" tabindex="0" style="margin: 0; overflow-x: auto; font: 600 15px/1.7 'JetBrains Mono', monospace">composer require blockberg/laravel:^0.1@alpha blockberg/core:^0.1@alpha
+php artisan vendor:publish --tag=blockberg-assets
+php artisan storage:link</pre>
+</div>
+<div style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 16px">
+<div style="flex: 1 1 460px; min-width: 0; box-sizing: border-box; padding: 24px 26px; border-radius: 14px; background: #081a2c">
+<h3 style="margin: 0 0 12px; font-size: 19px">In your form</h3>
+<pre id="fw-form" tabindex="0" style="margin: 0; overflow-x: auto; color: #d8e9f5; font: 14.5px/1.7 'JetBrains Mono', monospace">&lt;form method=&quot;post&quot; action=&quot;{{ route('posts.update', $post) }}&quot;&gt;
+    @csrf
+    &lt;x-blockberg::editor name=&quot;content&quot;
+        :value=&quot;old('content', $post-&gt;content)&quot; /&gt;
+    &lt;button&gt;Save&lt;/button&gt;
+&lt;/form&gt;</pre>
+</div>
+<div style="flex: 1 1 460px; min-width: 0; box-sizing: border-box; padding: 24px 26px; border-radius: 14px; background: #081a2c">
+<h3 style="margin: 0 0 12px; font-size: 19px">On your page</h3>
+<pre id="fw-show" tabindex="0" style="margin: 0; overflow-x: auto; color: #d8e9f5; font: 14.5px/1.7 'JetBrains Mono', monospace">&lt;link rel=&quot;stylesheet&quot;
+    href=&quot;{{ asset('vendor/blockberg/frontend.css') }}&quot;&gt;
+
+@blockberg($html)</pre>
+</div>
+</div>
+</div>
+</section>
+
+<section id="media" style="background: #0b2239">
+<div style="max-width: 1240px; margin: 0 auto; padding: 96px clamp(20px, 5vw, 72px)">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 20px 64px">
+<h2 style="flex: 1 1 440px; min-width: 0; margin: 0; font-size: clamp(32px, 3.6vw, 48px); line-height: 1.08; letter-spacing: -0.025em">Blockberg Media keeps the pictures</h2>
+<p style="flex: 1 1 440px; min-width: 0; margin: 0; color: #d8e9f5">A free file manager and picker for any PHP app. It works with Blockberg, TinyMCE, CKEditor and Tiptap, or with no editor. No database, no framework, no Node.</p>
+</div>
+<div style="margin-top: 36px; border-radius: 14px; overflow: hidden; background: #ffffff; color: #0b2239; font-size: 16px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; padding: 14px 22px; border-bottom: 1.5px solid #d3e0ea"><strong style="margin-right: auto; font-size: 18px">Library</strong><span>Newest</span><span>All types</span><span style="padding: 8px 18px; border-radius: 8px; background: #111; color: #fff; font-weight: 600">Upload</span></div>
+<div style="display: flex; flex-wrap: wrap">
+<div style="flex: 999 1 520px; min-width: 0; box-sizing: border-box; padding: 22px; display: grid; grid-template-columns: repeat(auto-fill, minmax(max(120px, 29%), 1fr)); gap: 16px; align-content: start">
+<button type="button" data-file="0" aria-pressed="true" style="min-width: 0; padding: 6px; border: 3px solid #ff6b4a; border-radius: 12px; background: #ffffff; color: #0b2239; font: 500 14px Rubik, sans-serif; text-align: left; cursor: pointer">
+<svg viewBox="0 0 160 110" aria-hidden="true" style="display: block; width: 100%; border-radius: 7px"><path fill="#a9d3ea" d="M0 0h160v110H0z"></path><circle cx="126" cy="34" r="15" fill="#ffffff"></circle><path fill="#ffffff" d="M38 74 62 30 80 44 104 74z"></path><path fill="#0f3d63" d="M0 72H160V110H0z"></path></svg>
+<span style="display: block; padding: 8px 4px 2px; overflow-wrap: anywhere">iceberg.jpg</span>
+</button>
+<button type="button" data-file="1" aria-pressed="false" style="min-width: 0; padding: 6px; border: 3px solid #ffffff; border-radius: 12px; background: #ffffff; color: #0b2239; font: 500 14px Rubik, sans-serif; text-align: left; cursor: pointer">
+<svg viewBox="0 0 160 110" aria-hidden="true" style="display: block; width: 100%; border-radius: 7px"><path fill="#ff9a7d" d="M0 0h160v110H0z"></path><circle cx="80" cy="34" r="15" fill="#ffc857"></circle><path fill="#22608f" d="M0 66H160V110H0z"></path><path fill="#0b2239" d="M0 88H160V110H0z"></path></svg>
+<span style="display: block; padding: 8px 4px 2px; overflow-wrap: anywhere">evening-sea.jpg</span>
+</button>
+<button type="button" data-file="2" aria-pressed="false" style="min-width: 0; padding: 6px; border: 3px solid #ffffff; border-radius: 12px; background: #ffffff; color: #0b2239; font: 500 14px Rubik, sans-serif; text-align: left; cursor: pointer">
+<svg viewBox="0 0 160 110" aria-hidden="true" style="display: block; width: 100%; border-radius: 7px"><path fill="#e4f1fa" d="M0 0h160v110H0z"></path><circle cx="34" cy="34" r="15" fill="#ffc857"></circle><path fill="#5fb0dd" d="M0 78 45 42 82 74 118 50 160 80V110H0z"></path><path fill="#22608f" d="M0 74Q50 48 96 72T160 62V110H0z"></path></svg>
+<span style="display: block; padding: 8px 4px 2px; overflow-wrap: anywhere">mountains.jpg</span>
+</button>
+<button type="button" data-file="3" aria-pressed="false" style="min-width: 0; padding: 6px; border: 3px solid #ffffff; border-radius: 12px; background: #ffffff; color: #0b2239; font: 500 14px Rubik, sans-serif; text-align: left; cursor: pointer">
+<svg viewBox="0 0 160 110" aria-hidden="true" style="display: block; width: 100%; border-radius: 7px"><path fill="#5fb0dd" d="M0 0h160v110H0z"></path><circle cx="118" cy="34" r="15" fill="#ffffff"></circle><path fill="#ffc857" d="M0 74Q50 48 96 72T160 62V110H0z"></path><path fill="#e09a35" d="M0 96Q60 66 160 92V110H0z"></path></svg>
+<span style="display: block; padding: 8px 4px 2px; overflow-wrap: anywhere">dunes.jpg</span>
+</button>
+<button type="button" data-file="4" aria-pressed="false" style="min-width: 0; padding: 6px; border: 3px solid #ffffff; border-radius: 12px; background: #ffffff; color: #0b2239; font: 500 14px Rubik, sans-serif; text-align: left; cursor: pointer">
+<svg viewBox="0 0 160 110" aria-hidden="true" style="display: block; width: 100%; border-radius: 7px"><path fill="#0b2239" d="M0 0h160v110H0z"></path><circle cx="112" cy="34" r="15" fill="#e4f1fa"></circle><path fill="#2b6fa3" d="M0 78 45 42 82 74 118 50 160 80V110H0z"></path><path fill="#0f3d63" d="M0 74Q50 48 96 72T160 62V110H0z"></path></svg>
+<span style="display: block; padding: 8px 4px 2px; overflow-wrap: anywhere">night-ridge.jpg</span>
+</button>
+<button type="button" data-file="5" aria-pressed="false" style="min-width: 0; padding: 6px; border: 3px solid #ffffff; border-radius: 12px; background: #ffffff; color: #0b2239; font: 500 14px Rubik, sans-serif; text-align: left; cursor: pointer">
+<svg viewBox="0 0 160 110" aria-hidden="true" style="display: block; width: 100%; border-radius: 7px"><path fill="#d3e8f6" d="M0 0h160v110H0z"></path><circle cx="46" cy="34" r="15" fill="#ffc857"></circle><path fill="#ff6b4a" d="M70 80 92 46H160V84z"></path><path fill="#2b6fa3" d="M0 78H160V110H0z"></path></svg>
+<span style="display: block; padding: 8px 4px 2px; overflow-wrap: anywhere">red-coast.jpg</span>
+</button>
+</div>
+<div style="flex: 1 1 290px; min-width: 0; box-sizing: border-box; padding: 24px; background: #e4f1fa">
+<h3 id="file-name" style="margin: 0; font-size: 20px; overflow-wrap: anywhere">iceberg.jpg</h3>
+<p style="margin: 14px 0 4px; font-size: 15px; font-weight: 500">Description (alt text)</p>
+<p id="file-alt" style="margin: 0; padding: 10px 12px; border-radius: 8px; background: #ffffff">An iceberg in calm water</p>
+<p style="margin: 20px 0 8px; font-size: 15px; font-weight: 500">Edit picture</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; font-size: 15px; font-weight: 500"><span style="padding: 7px 12px; border-radius: 8px; background: #ffffff">Crop</span><span style="padding: 7px 12px; border-radius: 8px; background: #ffffff">Turn</span><span style="padding: 7px 12px; border-radius: 8px; background: #ffffff">Mirror</span><span style="padding: 7px 12px; border-radius: 8px; background: #ffffff">Make smaller</span></div>
+</div>
+</div>
+</div>
+<div style="margin-top: 40px; display: flex; flex-wrap: wrap; gap: 32px 64px">
+<div style="flex: 1 1 440px; min-width: 0">
+<h3 style="margin: 0; font-size: 24px">Closed until you open it</h3>
+<p style="margin: 10px 0 0; color: #d8e9f5">Everything is refused until you say who may use the library. Uploads are checked by content as well as by name, and location data is removed from JPEG photos.</p>
+<p style="margin: 16px 0 0; color: #d8e9f5">Packages connect it to the sign-in and permissions of Laravel, Symfony and Yii3. The library is in English and Vietnamese, and works on a phone.</p>
+<a class="w" href="https://github.com/ShareableStudio/blockberg-media" style="display: inline-block; margin-top: 24px; padding: 13px 24px; border: 1.5px solid #111; border-radius: 10px; font-weight: 600; text-decoration: none">Blockberg Media on GitHub</a>
+</div>
+<div style="flex: 1 1 440px; min-width: 0; box-sizing: border-box; padding: 24px 26px; border-radius: 14px; background: #081a2c">
+<pre tabindex="0" style="margin: 0; overflow-x: auto; color: #d8e9f5; font: 14.5px/1.7 'JetBrains Mono', monospace">composer require blockberg/media:^1.0@alpha
+
+// media.php
+session_start();
+require 'vendor/autoload.php';
+
+use Blockberg\Media\{Config, MediaLibrary};
+
+(new MediaLibrary(new Config(
+    folder: __DIR__ . '/uploads',
+    url: '/uploads',
+    access: fn (): bool =&gt; isset($_SESSION['user_id']),
+)))-&gt;run();</pre>
+</div>
+</div>
+</div>
+</section>
+
+<section id="facts" style="background: #091e33">
+<div style="max-width: 1240px; margin: 0 auto; padding: 96px clamp(20px, 5vw, 72px)">
+<h2 style="margin: 0 0 32px; font-size: clamp(32px, 3.6vw, 48px); line-height: 1.08; letter-spacing: -0.025em">Before you install</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 40px 64px">
+<div><h3 style="margin: 0; font-size: 24px">Your content stays yours</h3><p style="margin: 10px 0 0; color: #d8e9f5">It is HTML in your own database. Blocks the editor doesn't know are kept as they were.</p></div>
+<div><h3 style="margin: 0; font-size: 24px">Trust your authors, or add a sanitizer</h3><p style="margin: 10px 0 0; color: #d8e9f5">Saved HTML is printed as it is stored. If people you don't know can write, turn on a sanitizer first. <a href="https://github.com/ShareableStudio/blockberg/blob/main/docs/output-safety.md">Read about output safety</a></p></div>
+<div><h3 style="margin: 0; font-size: 24px">Current PHP versions</h3><p style="margin: 10px 0 0; color: #d8e9f5">Blockberg needs PHP 8.4 to 8.6, with Laravel 13, Symfony 8 or Yii3 (Yii3 up to PHP 8.5). Blockberg Media on its own runs on PHP 8.2 to 8.6.</p></div>
+<div><h3 style="margin: 0; font-size: 24px">Free and open source</h3><p style="margin: 10px 0 0; color: #d8e9f5">Our code is MIT. The built editor files contain the Gutenberg packages, so they are GPL-2.0-or-later.</p></div>
+</div>
+</div>
+</section>
+</main>
+
+<footer style="background: #081a2c">
+<div aria-hidden="true" style="display: flex; align-items: flex-end; gap: 5px; padding-top: 24px">
+<div style="flex: 1 1 0; min-width: 0; height: 26px; border-radius: 6px 6px 0 0; background: #ffc857"></div>
+<div style="flex: 1 1 0; min-width: 0; height: 48px; border-radius: 6px 6px 0 0; background: #ffc857"></div>
+<div style="flex: 1 1 0; min-width: 0; height: 30px; border-radius: 6px 6px 0 0; background: #ffc857"></div>
+<div style="flex: 1 1 0; min-width: 0; height: 92px; border-radius: 6px 6px 0 0; background: #ff6b4a"></div>
+<div style="flex: 1 1 0; min-width: 0; height: 64px; border-radius: 6px 6px 0 0; background: #ff6b4a"></div>
+<div style="flex: 1 1 0; min-width: 0; height: 30px; border-radius: 6px 6px 0 0; background: #ffc857"></div>
+<div style="flex: 1 1 0; min-width: 0; height: 18px; border-radius: 6px 6px 0 0; background: #ffc857"></div>
+<div style="flex: 1 1 0; min-width: 0; height: 40px; border-radius: 6px 6px 0 0; background: #ffc857"></div>
+<div style="flex: 1 1 0; min-width: 0; height: 22px; border-radius: 6px 6px 0 0; background: #ffc857"></div>
+<div style="flex: 1 1 0; min-width: 0; height: 18px; border-radius: 6px 6px 0 0; background: #ffc857"></div>
+<div style="flex: 1 1 0; min-width: 0; height: 56px; border-radius: 6px 6px 0 0; background: #5fb0dd"></div>
+<div style="flex: 1 1 0; min-width: 0; height: 34px; border-radius: 6px 6px 0 0; background: #ffc857"></div>
+<div style="flex: 1 1 0; min-width: 0; height: 20px; border-radius: 6px 6px 0 0; background: #ffc857"></div>
+<div style="flex: 1 1 0; min-width: 0; height: 44px; border-radius: 6px 6px 0 0; background: #ffc857"></div>
+<div style="flex: 1 1 0; min-width: 0; height: 120px; border-radius: 6px 6px 0 0; background: #ff6b4a"></div>
+<div style="flex: 1 1 0; min-width: 0; height: 78px; border-radius: 6px 6px 0 0; background: #ff6b4a"></div>
+<div style="flex: 1 1 0; min-width: 0; height: 52px; border-radius: 6px 6px 0 0; background: #ffc857"></div>
+<div style="flex: 1 1 0; min-width: 0; height: 28px; border-radius: 6px 6px 0 0; background: #ffc857"></div>
+</div>
+<div style="background: #ffc857; color: #0b2239">
+<div style="max-width: 1240px; margin: 0 auto; padding: 44px clamp(20px, 5vw, 72px) 52px; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 24px 40px">
+<div style="flex: 1 1 380px; min-width: 0"><p style="margin: 0; font-size: 30px; line-height: 1.15; font-weight: 700; letter-spacing: -0.02em">Blockberg</p><p style="margin: 8px 0 0">Made with &lt;3 from Shareable.Studio</p></div>
+<nav aria-label="Footer" style="display: flex; flex-wrap: wrap; gap: 4px 28px; font-weight: 500"><a href="https://github.com/ShareableStudio/blockberg" style="padding: 10px 0; color: #0b2239">Blockberg</a><a href="https://github.com/ShareableStudio/blockberg-media" style="padding: 10px 0; color: #0b2239">Blockberg Media</a><a href="https://github.com/ShareableStudio/blockberg/blob/main/SECURITY.md" style="padding: 10px 0; color: #0b2239">Report a vulnerability</a></nav>
+</div>
+</div>
+</footer>
+</div>
+</body>
+</html>

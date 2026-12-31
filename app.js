@@ -1,0 +1,121 @@
+// The small demo editor, the framework tabs and the sample library. The page reads fine without this file.
+const S = '<' + '/script>';
+const KIND = {
+  heading: { label: 'Heading', size: '28px', weight: 700, slant: 'normal', per: 26 },
+  paragraph: { label: 'Paragraph', size: '17px', weight: 400, slant: 'normal', per: 44 },
+  list: { label: 'List', size: '17px', weight: 400, slant: 'normal', per: 44, hint: 'One item on each line' },
+  quote: { label: 'Quote', size: '19px', weight: 500, slant: 'italic', per: 38 },
+};
+const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const br = (t) => esc(t).replace(/\n/g, '<br>');
+const wrap = (n, h) => '<!-- wp:' + n + ' -->\n' + h + '\n<!-- /wp:' + n + ' -->';
+const SAVE = {
+  heading: (t) => wrap('heading', '<h2 class="wp-block-heading">' + br(t) + '</h2>'),
+  paragraph: (t) => wrap('paragraph', '<p>' + br(t) + '</p>'),
+  list: (t) => wrap('list', '<ul class="wp-block-list">' + t.split('\n').map((i) => wrap('list-item', '<li>' + esc(i) + '</li>')).join('\n\n') + '</ul>'),
+  quote: (t) => wrap('quote', '<blockquote class="wp-block-quote">' + wrap('paragraph', '<p>' + br(t) + '</p>') + '</blockquote>'),
+};
+const FW = [
+  { name: 'Laravel', needs: 'Laravel 13, PHP 8.4 to 8.6',
+    install: 'composer require blockberg/laravel:^0.1@alpha blockberg/core:^0.1@alpha\nphp artisan vendor:publish --tag=blockberg-assets\nphp artisan storage:link',
+    form: '<form method="post" action="{{ route(\'posts.update\', $post) }}">\n    @csrf\n    <x-blockberg::editor name="content"\n        :value="old(\'content\', $post->content)" />\n    <button>Save</button>\n</form>',
+    show: '<link rel="stylesheet"\n    href="{{ asset(\'vendor/blockberg/frontend.css\') }}">\n\n@blockberg($html)' },
+  { name: 'Symfony', needs: 'Symfony 8, PHP 8.4 to 8.6',
+    install: 'composer require blockberg/symfony:^0.1@alpha blockberg/core:^0.1@alpha\nphp bin/console assets:install public',
+    form: 'use Blockberg\\Symfony\\Form\\BlockbergType;\n\n$builder->add(\'content\', BlockbergType::class);',
+    show: '<link rel="stylesheet"\n    href="{{ asset(\'bundles/blockberg/frontend.css\') }}">\n\n{{ post.content|blockberg_render }}' },
+  { name: 'Yii3', needs: 'PHP 8.4 to 8.5',
+    install: 'composer require blockberg/yii3:^0.1@alpha blockberg/core:^0.1@alpha',
+    form: 'use Blockberg\\Yii3\\Widget\\BlockbergInput;\n\n<?= BlockbergInput::widget()\n    ->name(\'Post[content]\')\n    ->id(\'content\')\n    ->value($post->content) ?>',
+    show: 'use Blockberg\\Yii3\\Widget\\BlockbergContent;\n\n<?= BlockbergContent::widget()\n    ->content($post->content) ?>' },
+  { name: 'Plain PHP', needs: 'PHP 8.4 to 8.6, editor files from the npm package @blockberg/editor',
+    install: 'composer require blockberg/core:^0.1@alpha',
+    form: '<link rel="stylesheet" href="dist/blockberg.css">\n<script src="dist/blockberg.min.js">' + S + '\n\n<textarea id="content" name="content"></textarea>\n<script>\n  Blockberg.init(document.getElementById(\'content\'));\n' + S,
+    show: 'use Blockberg\\Core\\Blockberg;\n\necho Blockberg::render($post->content);' },
+];
+const FILES = [
+  {
+    "name": "iceberg.jpg",
+    "alt": "An iceberg in calm water"
+  },
+  {
+    "name": "evening-sea.jpg",
+    "alt": "The sun going down over the sea"
+  },
+  {
+    "name": "mountains.jpg",
+    "alt": "Blue mountains in the morning"
+  },
+  {
+    "name": "dunes.jpg",
+    "alt": "Sand dunes under a clear sky"
+  },
+  {
+    "name": "night-ridge.jpg",
+    "alt": "A ridge at night with a full moon"
+  },
+  {
+    "name": "red-coast.jpg",
+    "alt": "A red coast beside the sea"
+  }
+];
+
+const $ = (selector, root = document) => root.querySelector(selector);
+const all = (selector, root = document) => [...root.querySelectorAll(selector)];
+
+// Demo editor: each [data-block] holds one textarea.
+const blocks = $('#blocks');
+const blank = $('[data-block]', blocks).cloneNode(true);
+function save() {
+  $('#saved').textContent = all('textarea', blocks).map((t) => SAVE[t.dataset.type](t.value)).join('\n\n') || '(empty)';
+}
+function fit(area) {
+  const { per } = KIND[area.dataset.type];
+  area.rows = area.value.split('\n').reduce((n, line) => n + Math.max(1, Math.ceil(line.length / per)), 0);
+}
+function add(type) {
+  const block = blank.cloneNode(true);
+  const area = $('textarea', block);
+  const kind = KIND[type];
+  area.dataset.type = type;
+  area.value = '';
+  area.placeholder = kind.hint || kind.label;
+  area.setAttribute('aria-label', kind.label);
+  Object.assign(area.style, { fontSize: kind.size, fontWeight: kind.weight, fontStyle: kind.slant });
+  fit(area);
+  blocks.append(block);
+  area.focus();
+  save();
+}
+blocks.addEventListener('input', (event) => { fit(event.target); save(); });
+blocks.addEventListener('click', (event) => {
+  const button = event.target.closest('button');
+  if (!button) return;
+  const block = button.closest('[data-block]');
+  if (button.matches('[data-remove]')) block.remove();
+  else if (block.previousElementSibling) { block.previousElementSibling.before(block); button.focus(); }
+  save();
+});
+for (const button of all('[data-add]')) button.addEventListener('click', () => add(button.dataset.add));
+save(); // a browser may restore typed text on reload
+
+const tabs = all('[data-fw]');
+tabs.forEach((tab, i) => tab.addEventListener('click', () => {
+  tabs.forEach((other) => {
+    const on = other === tab;
+    other.setAttribute('aria-pressed', on);
+    Object.assign(other.style, { background: on ? '#fff' : '#0b2844', color: on ? '#111' : '#fff', borderColor: on ? '#fff' : '#6f94b3' });
+  });
+  $('#fw-needs').textContent = '(' + FW[i].needs + ')';
+  for (const part of ['install', 'form', 'show']) $('#fw-' + part).textContent = FW[i][part];
+}));
+
+const files = all('[data-file]');
+files.forEach((file, i) => file.addEventListener('click', () => {
+  files.forEach((other) => {
+    other.setAttribute('aria-pressed', other === file);
+    other.style.borderColor = other === file ? '#ff6b4a' : '#fff';
+  });
+  $('#file-name').textContent = FILES[i].name;
+  $('#file-alt').textContent = FILES[i].alt;
+}));
