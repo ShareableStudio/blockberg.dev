@@ -1,0 +1,246 @@
+<!doctype html>
+<!--
+This file is part of Blockberg.
+
+@copyright 2026 Shareable.Studio
+@author    Yang <yang@shareable.studio>
+@link      https://blockberg.dev
+@license   MIT (see LICENSE)
+
+The demo of the editor: a page about Blockberg, opened in Blockberg. sw.js plays the server for uploads.
+-->
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Try Blockberg: the block editor for any PHP app</title>
+	<meta name="description" content="Try the Blockberg block editor in your browser. Nothing is sent or saved.">
+	<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+	<link rel="stylesheet" href="editor/blockberg.css">
+	<style>
+		body { margin: 0; font: 14px/1.5 system-ui, sans-serif; color: #0b2239; }
+
+		/* One top bar: the page's own controls lie over the free space of the editor's toolbar. */
+		.landing-bar { position: fixed; inset: 0 0 auto; z-index: 30; height: 56px; display: flex; align-items: center; gap: 8px; padding-right: 12px; pointer-events: none; }
+		.landing-bar > * { pointer-events: auto; }
+		.landing-logo { width: 56px; height: 56px; display: grid; place-items: center; background: #0b2239; }
+		.landing-title { position: absolute; left: 50%; transform: translateX(-50%); padding: 5px 20px; border-radius: 4px; background: #eef3f7; font-size: 13px; white-space: nowrap; }
+		.landing-bar button { display: inline-flex; align-items: center; gap: 7px; height: 36px; padding: 0 14px; border: 1.5px solid #111; border-radius: 8px; background: #fff; color: #111; font: 600 13px/1 system-ui, sans-serif; cursor: pointer; transition: background-color .15s, color .15s; }
+		.landing-bar button svg { width: 16px; height: 16px; fill: none; stroke: currentcolor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+		.landing-bar button:hover, .landing-bar button[aria-pressed="true"] { background: #111; color: #fff; }
+		.landing-bar button[aria-pressed="true"]:hover { background: #333; }
+		.landing-bar button:focus-visible { outline: 2px solid #3858e9; outline-offset: 2px; }
+		.landing-logo + .landing-title + button { margin-left: auto; }
+
+		.blockberg { height: 100vh; height: 100dvh; display: flex; flex-direction: column; border: 0; }
+		.blockberg .blockberg__toolbar { box-sizing: border-box; flex: 0 0 56px; padding-left: 68px; }
+		.blockberg .blockberg__body { flex: 1; min-height: 0; flex-direction: row; }
+		.blockberg .blockberg__canvas { min-height: 0; padding: 0; overflow: auto; font-size: 18px; line-height: 1.6; color: #0b2239; }
+		.blockberg .blockberg__canvas h1, .blockberg .blockberg__canvas h2 { letter-spacing: -.025em; text-wrap: balance; }
+		/* The page's two buttons: black, and its inverse. Hovering swaps them. */
+		.blockberg .blockberg__canvas .wp-block-button .wp-block-button__link { padding: .7em 1.5em; border: 1.5px solid #111; border-radius: 10px; background: #111; color: #fff; font-size: 16px; font-weight: 600; line-height: 1.4; transition: background-color .15s, color .15s; }
+		.blockberg .blockberg__canvas .wp-block-button.is-style-outline .wp-block-button__link { background: #fff; color: #111; }
+		.blockberg .blockberg__canvas .wp-block-button .wp-block-button__link:hover { background: #fff; color: #111; }
+		.blockberg .blockberg__canvas .wp-block-button.is-style-outline .wp-block-button__link:hover { background: #111; color: #fff; }
+		.blockberg .blockberg__canvas .wp-block-code { font-size: 15px; white-space: pre-wrap; }
+		body:not(.show-settings) .blockberg__sidebar { display: none; }
+
+		.landing-html { position: fixed; inset: 56px 0 0; z-index: 25; margin: 0; padding: 24px; overflow: auto; background: #0b2239; color: #d8e9f5; font: 13px/1.6 ui-monospace, monospace; white-space: pre-wrap; }
+		.landing-html[hidden] { display: none; }
+
+		@media (max-width: 900px) { .landing-title { display: none; } }
+		@media (max-width: 600px) { .landing-bar button { padding: 0 9px; font-size: 0; gap: 0; } .show-settings .blockberg .blockberg__canvas { display: none; } .show-settings .blockberg .blockberg__sidebar { flex: 1; } }
+	</style>
+</head>
+<body>
+	<header class="landing-bar">
+		<a class="landing-logo" href="../" aria-label="Back to blockberg.dev">
+			<svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true">
+				<path fill="#fff" d="M12 3h6v6h-6zM8 10h6v5H8z"/><path fill="#ff6b4a" d="M15 10h7v5h-7z"/>
+				<path fill="#5fb0dd" d="M4 17h10v5H4zM15 17h11v5H15zM9 23h12v4H9z"/>
+			</svg>
+		</a>
+		<div class="landing-title">Blockberg landing page</div>
+		<button type="button" id="reset"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8a5 5 0 1 0 1.6-3.7M3 2.5v2.8h2.8"/></svg>Reset</button>
+		<button type="button" id="html" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 1.8 8l3.7 4M10.5 4l3.7 4-3.7 4"/></svg>HTML</button>
+		<button type="button" id="settings" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2.5" width="12" height="11" rx="2"/><path d="M10 2.5v11"/></svg>Settings</button>
+	</header>
+
+	<textarea id="content" aria-label="Page content" hidden></textarea>
+	<pre class="landing-html" id="output" tabindex="0" aria-label="Saved block HTML" hidden></pre>
+
+	<!-- The page's saved content, as a database column would hold it. A script element keeps it as raw text. -->
+	<script type="text/html" id="landing-content">
+<!-- wp:group {"style":{"spacing":{"padding":{"top":"72px","bottom":"72px","left":"32px","right":"32px"}}},"layout":{"type":"constrained","contentSize":"1120px"}} -->
+<div class="wp-block-group" style="padding-top:72px;padding-right:32px;padding-bottom:72px;padding-left:32px"><!-- wp:columns {"verticalAlignment":"center","style":{"spacing":{"blockGap":{"top":"32px","left":"56px"}}}} -->
+<div class="wp-block-columns are-vertically-aligned-center"><!-- wp:column {"verticalAlignment":"center"} -->
+<div class="wp-block-column is-vertically-aligned-center"><!-- wp:heading {"level":1,"style":{"typography":{"fontSize":"clamp(2.75rem, 5.5vw, 5rem)","lineHeight":"1.05"}}} -->
+<h1 class="wp-block-heading" style="font-size:clamp(2.75rem, 5.5vw, 5rem);line-height:1.05">The block editor for any PHP app</h1>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"style":{"typography":{"fontSize":"1.25rem"}}} -->
+<p style="font-size:1.25rem">This page is open in Blockberg right now. Click any text and change it, press + to add a block, or drag things around.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons {"style":{"spacing":{"blockGap":"12px"}}} -->
+<div class="wp-block-buttons"><!-- wp:button -->
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="#how-it-works">See how it works</a></div>
+<!-- /wp:button -->
+
+<!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="https://blockberg.dev">Visit blockberg.dev</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons --></div>
+<!-- /wp:column -->
+
+<!-- wp:column {"verticalAlignment":"center"} -->
+<div class="wp-block-column is-vertically-aligned-center"><!-- wp:image {"sizeSlug":"full"} -->
+<figure class="wp-block-image size-full"><img src="files/iceberg.svg" alt="An iceberg built from blocks: a small tip above the water, a large body below"/></figure>
+<!-- /wp:image --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"style":{"spacing":{"padding":{"top":"96px","bottom":"96px","left":"32px","right":"32px"}},"color":{"text":"#ffffff","background":"#0f3d63"}},"layout":{"type":"constrained","contentSize":"1120px"}} -->
+<div class="wp-block-group has-text-color has-background" style="color:#ffffff;background-color:#0f3d63;padding-top:96px;padding-right:32px;padding-bottom:96px;padding-left:32px"><!-- wp:heading {"style":{"typography":{"fontSize":"clamp(2rem, 4vw, 3.25rem)","lineHeight":"1.1"}}} -->
+<h2 class="wp-block-heading" id="how-it-works" style="font-size:clamp(2rem, 4vw, 3.25rem);line-height:1.1">It starts with a textarea</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"style":{"typography":{"fontSize":"1.25rem"}}} -->
+<p style="font-size:1.25rem">Your form keeps its field and your database keeps its text column. Blockberg puts the editor on top and writes the result back, so a normal submit saves the page.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:columns {"style":{"spacing":{"blockGap":{"top":"32px","left":"56px"}}}} -->
+<div class="wp-block-columns"><!-- wp:column -->
+<div class="wp-block-column"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">In the browser</h3>
+<!-- /wp:heading -->
+
+<!-- wp:code -->
+<pre class="wp-block-code"><code>Blockberg.init(
+  document.querySelector( '#content' )
+);</code></pre>
+<!-- /wp:code --></div>
+<!-- /wp:column -->
+
+<!-- wp:column -->
+<div class="wp-block-column"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">On the server</h3>
+<!-- /wp:heading -->
+
+<!-- wp:code -->
+<pre class="wp-block-code"><code>use Blockberg\Core\Blockberg;
+
+echo Blockberg::render( $content );</code></pre>
+<!-- /wp:code --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"style":{"spacing":{"padding":{"top":"96px","bottom":"96px","left":"32px","right":"32px"}}},"layout":{"type":"constrained","contentSize":"1120px"}} -->
+<div class="wp-block-group" style="padding-top:96px;padding-right:32px;padding-bottom:96px;padding-left:32px"><!-- wp:heading {"style":{"typography":{"fontSize":"clamp(2rem, 4vw, 3.25rem)","lineHeight":"1.1"}}} -->
+<h2 class="wp-block-heading" style="font-size:clamp(2rem, 4vw, 3.25rem);line-height:1.1">Use it with a framework, or with none</h2>
+<!-- /wp:heading -->
+
+<!-- wp:columns {"style":{"spacing":{"blockGap":{"top":"32px","left":"56px"}}}} -->
+<div class="wp-block-columns"><!-- wp:column -->
+<div class="wp-block-column"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Plain PHP</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The parser and renderer are ordinary PHP classes. The editor is one script and one stylesheet.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:column -->
+
+<!-- wp:column -->
+<div class="wp-block-column"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Laravel, Symfony, Yii3</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Thin adapters add a form field, an upload route and file storage in the way each framework expects.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:column -->
+
+<!-- wp:column -->
+<div class="wp-block-column"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Portable content</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Pages are stored as block HTML, the format WordPress uses, so your content is never locked in.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"style":{"spacing":{"padding":{"top":"96px","bottom":"96px","left":"32px","right":"32px"}},"color":{"background":"#e4f1fa"}},"layout":{"type":"constrained","contentSize":"1120px"}} -->
+<div class="wp-block-group has-background" style="background-color:#e4f1fa;padding-top:96px;padding-right:32px;padding-bottom:96px;padding-left:32px"><!-- wp:heading {"style":{"typography":{"fontSize":"clamp(2rem, 4vw, 3.25rem)","lineHeight":"1.1"}}} -->
+<h2 class="wp-block-heading" style="font-size:clamp(2rem, 4vw, 3.25rem);line-height:1.1">Try it here</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>Type / on an empty line to pick a block.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Open Settings to change colours, sizes and spacing.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Open HTML to see exactly what would be saved.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Press Reset to bring this page back.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>Nothing you do here is stored. Reload the page and it starts over.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+	</script>
+
+	<script src="editor/blockberg.min.js"></script>
+	<script src="boot.js"></script>
+	<script>
+		const textarea = document.getElementById( 'content' );
+		const output = document.getElementById( 'output' );
+		const original = document.getElementById( 'landing-content' ).textContent.trim();
+		const showHtml = () => ( output.textContent = textarea.value );
+		let editor;
+
+		// Without service workers there is no upload; images can still be inserted by URL.
+		const uploads = {
+			uploadUrl: 'media.php?r=upload&folder=',
+			mediaLibrary: 'media.php',
+			maxUploadSize: 10 * 1024 * 1024,
+			allowedMimeTypes: [ 'image/jpeg', 'image/png', 'image/gif', 'image/webp', 'video/mp4', 'video/webm', 'audio/mpeg', 'audio/ogg', 'application/pdf' ],
+		};
+		async function start() {
+			const options = ( await window.demoServer ) ? uploads : {};
+			textarea.value = original;
+			editor = window.Blockberg.init( textarea, { ...options, onChange: showHtml } );
+			showHtml();
+		}
+
+		document.getElementById( 'reset' ).addEventListener( 'click', () => {
+			editor?.destroy();
+			start();
+		} );
+		document.getElementById( 'html' ).addEventListener( 'click', ( event ) => {
+			output.hidden = ! output.hidden;
+			event.currentTarget.setAttribute( 'aria-pressed', String( ! output.hidden ) );
+		} );
+		document.getElementById( 'settings' ).addEventListener( 'click', ( event ) => {
+			const shown = document.body.classList.toggle( 'show-settings' );
+			event.currentTarget.setAttribute( 'aria-pressed', String( shown ) );
+		} );
+
+		start();
+	</script>
+</body>
+</html>

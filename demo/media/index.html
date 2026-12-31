@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blockberg Media: try the media library</title>
+<meta name="description" content="Try Blockberg Media in your browser: upload, folders, search, crop and turn pictures. Your files stay on your device.">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<style>
+body{margin:0;height:100vh;height:100dvh;display:flex;flex-direction:column;font:14px/1.4 system-ui,sans-serif;color:#fff;background:#0b2239}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:8px 16px}
+header p{margin:0 auto 0 0;color:#d8e9f5}
+a{color:inherit}
+header a,button{display:inline-flex;align-items:center;min-height:36px}
+button{padding:0 14px;border:1.5px solid #fff;border-radius:8px;background:none;color:#fff;font:600 13px system-ui,sans-serif;cursor:pointer}
+button:hover{background:#fff;color:#111}
+:focus-visible{outline:3px solid #ffc857;outline-offset:2px}
+iframe{flex:1;min-height:0;width:100%;border:0;background:#fff}
+</style>
+</head>
+<body>
+<header>
+<a href="../../"><strong>Blockberg Media</strong></a>
+<p id="note">A demo. The files you add stay in this browser.</p>
+<a href="../">Try the editor</a>
+<button type="button" id="reset">Reset</button>
+</header>
+<iframe id="library" title="Media library"></iframe>
+<script src="../boot.js"></script>
+<script>
+const frame = document.getElementById('library');
+window.demoServer.then((isRunning) => {
+	if (isRunning) {
+		frame.src = '../media.php?r=app';
+	} else {
+		document.getElementById('note').textContent = 'The demo needs service workers, which this browser or private window does not allow.';
+	}
+});
+document.getElementById('reset').addEventListener('click', async () => {
+	await window.resetDemoFiles();
+	frame.contentWindow.location.reload();
+});
+</script>
+</body>
+</html>

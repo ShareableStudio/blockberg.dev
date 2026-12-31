@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="800" viewBox="0 0 780 800" role="img" aria-label="An iceberg built from blocks">
+<!-- This file is part of Blockberg. (c) 2026 Shareable.Studio, Yang <yang@shareable.studio>, MIT (see LICENSE) -->
+<rect width="780" height="800" rx="16" fill="#a9d3ea"/>
+<path d="M0 290h780v494a16 16 0 0 1-16 16H16a16 16 0 0 1-16-16z" fill="#0f3d63"/>
+<rect x="362" y="52" width="56" height="56" rx="5" fill="#ffffff"/>
+<rect x="302" y="112" width="56" height="56" rx="5" fill="#e4f1fa"/>
+<rect x="362" y="112" width="56" height="56" rx="5" fill="#d3e8f6"/>
+<rect x="422" y="112" width="56" height="56" rx="5" fill="#f6fbfe"/>
+<rect x="242" y="172" width="56" height="56" rx="5" fill="#ff6b4a"/>
+<rect x="302" y="172" width="56" height="56" rx="5" fill="#e4f1fa"/>
+<rect x="362" y="172" width="56" height="56" rx="5" fill="#d3e8f6"/>
+<rect x="422" y="172" width="56" height="56" rx="5" fill="#f6fbfe"/>
+<rect x="242" y="232" width="116" height="56" rx="5" fill="#ffffff"/>
+<rect x="362" y="232" width="56" height="56" rx="5" fill="#e4f1fa"/>
+<rect x="422" y="232" width="56" height="56" rx="5" fill="#d3e8f6"/>
+<rect x="482" y="232" width="56" height="56" rx="5" fill="#f6fbfe"/>
+<rect x="122" y="292" width="56" height="56" rx="5" fill="#4f9fd0"/>
+<rect x="182" y="292" width="116" height="56" rx="5" fill="#3a86bb"/>
+<rect x="302" y="292" width="56" height="56" rx="5" fill="#2b6fa3"/>
+<rect x="362" y="292" width="56" height="56" rx="5" fill="#5fb0dd"/>
+<rect x="422" y="292" width="116" height="56" rx="5" fill="#22608f"/>
+<rect x="542" y="292" width="56" height="56" rx="5" fill="#4f9fd0"/>
+<rect x="602" y="292" width="56" height="56" rx="5" fill="#3a86bb"/>
+<rect x="62" y="352" width="56" height="56" rx="5" fill="#ffc857"/>
+<rect x="122" y="352" width="56" height="56" rx="5" fill="#5fb0dd"/>
+<rect x="182" y="352" width="116" height="56" rx="5" fill="#22608f"/>
+<rect x="302" y="352" width="56" height="56" rx="5" fill="#4f9fd0"/>
+<rect x="362" y="352" width="56" height="56" rx="5" fill="#3a86bb"/>
+<rect x="422" y="352" width="116" height="56" rx="5" fill="#2b6fa3"/>
+<rect x="542" y="352" width="56" height="56" rx="5" fill="#5fb0dd"/>
+<rect x="602" y="352" width="56" height="56" rx="5" fill="#22608f"/>
+<rect x="662" y="352" width="56" height="56" rx="5" fill="#4f9fd0"/>
+<rect x="62" y="412" width="56" height="56" rx="5" fill="#3a86bb"/>
+<rect x="122" y="412" width="56" height="56" rx="5" fill="#2b6fa3"/>
+<rect x="182" y="412" width="56" height="56" rx="5" fill="#5fb0dd"/>
+<rect x="242" y="412" width="116" height="56" rx="5" fill="#22608f"/>
+<rect x="362" y="412" width="56" height="56" rx="5" fill="#4f9fd0"/>
+<rect x="422" y="412" width="56" height="56" rx="5" fill="#3a86bb"/>
+<rect x="482" y="412" width="116" height="56" rx="5" fill="#2b6fa3"/>
+<rect x="602" y="412" width="56" height="56" rx="5" fill="#5fb0dd"/>
+<rect x="122" y="472" width="116" height="56" rx="5" fill="#22608f"/>
+<rect x="242" y="472" width="56" height="56" rx="5" fill="#4f9fd0"/>
+<rect x="302" y="472" width="56" height="56" rx="5" fill="#3a86bb"/>
+<rect x="362" y="472" width="116" height="56" rx="5" fill="#2b6fa3"/>
+<rect x="482" y="472" width="56" height="56" rx="5" fill="#5fb0dd"/>
+<rect x="542" y="472" width="56" height="56" rx="5" fill="#22608f"/>
+<rect x="602" y="472" width="56" height="56" rx="5" fill="#4f9fd0"/>
+<rect x="182" y="532" width="56" height="56" rx="5" fill="#ff6b4a"/>
+<rect x="242" y="532" width="116" height="56" rx="5" fill="#2b6fa3"/>
+<rect x="362" y="532" width="56" height="56" rx="5" fill="#5fb0dd"/>
+<rect x="422" y="532" width="56" height="56" rx="5" fill="#22608f"/>
+<rect x="482" y="532" width="116" height="56" rx="5" fill="#4f9fd0"/>
+<rect x="242" y="592" width="56" height="56" rx="5" fill="#3a86bb"/>
+<rect x="302" y="592" width="56" height="56" rx="5" fill="#2b6fa3"/>
+<rect x="362" y="592" width="116" height="56" rx="5" fill="#5fb0dd"/>
+<rect x="482" y="592" width="56" height="56" rx="5" fill="#22608f"/>
+<rect x="302" y="652" width="56" height="56" rx="5" fill="#4f9fd0"/>
+<rect x="362" y="652" width="56" height="56" rx="5" fill="#3a86bb"/>
+<rect x="422" y="652" width="56" height="56" rx="5" fill="#2b6fa3"/>
+<rect x="362" y="712" width="56" height="56" rx="5" fill="#5fb0dd"/>
+<path d="M0 290h780" stroke="#fff" stroke-opacity=".55" stroke-width="3"/></svg>

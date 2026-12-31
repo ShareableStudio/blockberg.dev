@@ -17,19 +17,19 @@ const SAVE = {
 };
 const FW = [
   { name: 'Laravel', needs: 'Laravel 13, PHP 8.4 to 8.6',
-    install: 'composer require blockberg/laravel:^0.1@alpha blockberg/core:^0.1@alpha\nphp artisan vendor:publish --tag=blockberg-assets\nphp artisan storage:link',
+    install: 'composer require blockberg/laravel\nphp artisan vendor:publish --tag=blockberg-assets\nphp artisan storage:link',
     form: '<form method="post" action="{{ route(\'posts.update\', $post) }}">\n    @csrf\n    <x-blockberg::editor name="content"\n        :value="old(\'content\', $post->content)" />\n    <button>Save</button>\n</form>',
     show: '<link rel="stylesheet"\n    href="{{ asset(\'vendor/blockberg/frontend.css\') }}">\n\n@blockberg($html)' },
   { name: 'Symfony', needs: 'Symfony 8, PHP 8.4 to 8.6',
-    install: 'composer require blockberg/symfony:^0.1@alpha blockberg/core:^0.1@alpha\nphp bin/console assets:install public',
+    install: 'composer require blockberg/symfony\nphp bin/console assets:install public',
     form: 'use Blockberg\\Symfony\\Form\\BlockbergType;\n\n$builder->add(\'content\', BlockbergType::class);',
     show: '<link rel="stylesheet"\n    href="{{ asset(\'bundles/blockberg/frontend.css\') }}">\n\n{{ post.content|blockberg_render }}' },
   { name: 'Yii3', needs: 'PHP 8.4 to 8.5',
-    install: 'composer require blockberg/yii3:^0.1@alpha blockberg/core:^0.1@alpha',
+    install: 'composer require blockberg/yii3',
     form: 'use Blockberg\\Yii3\\Widget\\BlockbergInput;\n\n<?= BlockbergInput::widget()\n    ->name(\'Post[content]\')\n    ->id(\'content\')\n    ->value($post->content) ?>',
     show: 'use Blockberg\\Yii3\\Widget\\BlockbergContent;\n\n<?= BlockbergContent::widget()\n    ->content($post->content) ?>' },
   { name: 'Plain PHP', needs: 'PHP 8.4 to 8.6, editor files from the npm package @blockberg/editor',
-    install: 'composer require blockberg/core:^0.1@alpha',
+    install: 'composer require blockberg/core',
     form: '<link rel="stylesheet" href="dist/blockberg.css">\n<script src="dist/blockberg.min.js">' + S + '\n\n<textarea id="content" name="content"></textarea>\n<script>\n  Blockberg.init(document.getElementById(\'content\'));\n' + S,
     show: 'use Blockberg\\Core\\Blockberg;\n\necho Blockberg::render($post->content);' },
 ];
