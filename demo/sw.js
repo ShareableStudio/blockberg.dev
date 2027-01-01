@@ -418,6 +418,7 @@ function page(locale) {
 	const language = ['en', 'vi'].includes(locale) ? ` lang="${locale}" data-locale="${locale}"` : ' lang="en"';
 	return new Response(`<!DOCTYPE html><html${language}><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>Blockberg Media</title>
+<link rel="stylesheet" href="../fonts/fonts.css"><style>:root{--blockberg-media-font:Geist,system-ui,sans-serif}</style>
 <link rel="stylesheet" href="library/app.css"><script type="module" src="library/app.js"></script></head>
 <body><div id="app"></div></body></html>`, { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
 }

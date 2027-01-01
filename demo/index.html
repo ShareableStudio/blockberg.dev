@@ -16,16 +16,20 @@ The demo of the editor: a page about Blockberg, opened in Blockberg. sw.js plays
 	<title>Try Blockberg: the block editor for any PHP app</title>
 	<meta name="description" content="Try the Blockberg block editor in your browser. Nothing is sent or saved.">
 	<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+	<link rel="stylesheet" href="../fonts/fonts.css">
 	<link rel="stylesheet" href="editor/blockberg.css">
 	<style>
-		body { margin: 0; font: 14px/1.5 system-ui, sans-serif; color: #0b2239; }
+		/* Geist for the page, the editor's controls and the media window. Code keeps its own font. */
+		:root { --font: Geist, system-ui, sans-serif; --wpds-typography-font-family-body: var(--font); --blockberg-media-font: var(--font); }
+		.blockberg [class*="components-"], .blockberg .block-editor-inserter, .blockberg .block-editor-warning, .blockberg .block-editor-warning__message { font-family: var(--font) !important; }
+		body { margin: 0; font: 14px/1.5 var(--font); color: #0b2239; }
 
 		/* One top bar: the page's own controls lie over the free space of the editor's toolbar. */
 		.landing-bar { position: fixed; inset: 0 0 auto; z-index: 30; height: 56px; display: flex; align-items: center; gap: 8px; padding-right: 12px; pointer-events: none; }
 		.landing-bar > * { pointer-events: auto; }
 		.landing-logo { width: 56px; height: 56px; display: grid; place-items: center; background: #0b2239; }
 		.landing-title { position: absolute; left: 50%; transform: translateX(-50%); padding: 5px 20px; border-radius: 4px; background: #eef3f7; font-size: 13px; white-space: nowrap; }
-		.landing-bar button { display: inline-flex; align-items: center; gap: 7px; height: 36px; padding: 0 14px; border: 1.5px solid #111; border-radius: 8px; background: #fff; color: #111; font: 600 13px/1 system-ui, sans-serif; cursor: pointer; transition: background-color .15s, color .15s; }
+		.landing-bar button { display: inline-flex; align-items: center; gap: 7px; height: 36px; padding: 0 14px; border: 1.5px solid #111; border-radius: 8px; background: #fff; color: #111; font: 600 13px/1 var(--font); cursor: pointer; transition: background-color .15s, color .15s; }
 		.landing-bar button svg { width: 16px; height: 16px; fill: none; stroke: currentcolor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 		.landing-bar button:hover, .landing-bar button[aria-pressed="true"] { background: #111; color: #fff; }
 		.landing-bar button[aria-pressed="true"]:hover { background: #333; }
