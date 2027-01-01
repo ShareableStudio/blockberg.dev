@@ -14,9 +14,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#a9d3ea">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Rubik:wght@400;500;600;700&display=swap">
+<link rel="preload" href="fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>
 body{margin:0;background:#081a2c}
 a{color:inherit}a:hover{text-decoration-thickness:3px}
@@ -38,19 +37,17 @@ textarea{field-sizing:content}pre{font-variant-ligatures:none!important;scrollba
 .copy:hover{background:#fff;color:#111}.copy:active{transform:scale(.97)}
 :focus-visible{outline:3px solid #ffc857;outline-offset:3px}
 @media (max-width:760px){h3:has(#fw-needs){min-height:3.1em}}
-@media (max-width:480px){header a:first-child{flex-basis:100%}}
+@media (max-width:480px){header nav{column-gap:14px!important}}
 @media (prefers-reduced-motion:reduce){a,button,textarea{transition:none}}
 </style>
 <script src="app.js" defer></script>
 </head>
 <body>
-<div style="font-family: Rubik, system-ui, sans-serif; font-size: 18px; line-height: 1.55; color: #ffffff; background: #0f3d63; overflow-x: clip">
+<div style="font-family: Geist, system-ui, sans-serif; font-size: 18px; line-height: 1.55; color: #ffffff; background: #0f3d63; overflow-x: clip">
 
 <header style="background: #a9d3ea; color: #0b2239">
 <nav aria-label="Main" style="max-width: 1240px; margin: 0 auto; padding: 18px clamp(20px, 5vw, 72px); display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px; font-size: 16px; font-weight: 500">
-<a href="#top" style="display: flex; align-items: center; gap: 12px; min-height: 48px; margin-right: auto; font-size: 21px; font-weight: 700; text-decoration: none">
-<svg width="44" height="44" viewBox="-7 -7 44 44" aria-hidden="true"><path fill="#0b2239" d="M-7-7h44v44H-7z"></path><path fill="#fff" d="M12 3h6v6h-6zM8 10h6v5H8z"></path><path fill="#ff6b4a" d="M15 10h7v5h-7z"></path><path fill="#5fb0dd" d="M4 17h10v5H4zM15 17h11v5H15zM9 23h12v4H9z"></path></svg>
-Blockberg</a>
+<a href="#top" style="display: flex; align-items: center; min-height: 48px; margin-right: auto"><picture><source media="(max-width: 480px)" srcset="logo-mark-light.svg" width="40" height="40"><img src="logo-light.svg" alt="Blockberg" width="183" height="40" style="display: block; margin-left: -5px"></picture></a>
 <a href="#try" style="padding: 10px 0">Try it</a>
 <a href="#install" style="padding: 10px 0">Install</a>
 <a href="#media" style="padding: 10px 0">Media</a>
@@ -127,28 +124,28 @@ Blockberg</a>
 <div style="flex: 1 1 460px; min-width: 0; background: #ffffff; color: #0b2239">
 <div role="group" aria-label="Add a block" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 14px 20px; border-bottom: 1.5px solid #d3e0ea">
 <span style="margin-right: 4px; font-size: 15px; font-weight: 500">Add</span>
-<button class="w" type="button" data-add="heading" style="min-height: 44px; padding: 0 14px; border: 1.5px solid #111; border-radius: 8px; font: 600 15px Rubik, sans-serif">Heading</button>
-<button class="w" type="button" data-add="paragraph" style="min-height: 44px; padding: 0 14px; border: 1.5px solid #111; border-radius: 8px; font: 600 15px Rubik, sans-serif">Paragraph</button>
-<button class="w" type="button" data-add="list" style="min-height: 44px; padding: 0 14px; border: 1.5px solid #111; border-radius: 8px; font: 600 15px Rubik, sans-serif">List</button>
-<button class="w" type="button" data-add="quote" style="min-height: 44px; padding: 0 14px; border: 1.5px solid #111; border-radius: 8px; font: 600 15px Rubik, sans-serif">Quote</button>
+<button class="w" type="button" data-add="heading" style="min-height: 44px; padding: 0 14px; border: 1.5px solid #111; border-radius: 8px; font: 600 15px Geist, sans-serif">Heading</button>
+<button class="w" type="button" data-add="paragraph" style="min-height: 44px; padding: 0 14px; border: 1.5px solid #111; border-radius: 8px; font: 600 15px Geist, sans-serif">Paragraph</button>
+<button class="w" type="button" data-add="list" style="min-height: 44px; padding: 0 14px; border: 1.5px solid #111; border-radius: 8px; font: 600 15px Geist, sans-serif">List</button>
+<button class="w" type="button" data-add="quote" style="min-height: 44px; padding: 0 14px; border: 1.5px solid #111; border-radius: 8px; font: 600 15px Geist, sans-serif">Quote</button>
 </div>
 <div id="blocks" style="padding: 20px; display: flex; flex-direction: column; gap: 10px">
 <div data-block style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 4px 8px">
-<textarea aria-label="Heading" rows="2" data-type="heading" placeholder="Heading" style="flex: 1 1 240px; min-width: 0; box-sizing: border-box; padding: 9px 12px; border: 1.5px solid #d3e0ea; border-radius: 8px; resize: none; background: #ffffff; color: #0b2239; font-family: Rubik, sans-serif; font-size: 28px; font-weight: 700; font-style: normal; line-height: 1.4">Hello from below the surface</textarea>
+<textarea aria-label="Heading" rows="2" data-type="heading" placeholder="Heading" style="flex: 1 1 240px; min-width: 0; box-sizing: border-box; padding: 9px 12px; border: 1.5px solid #d3e0ea; border-radius: 8px; resize: none; background: #ffffff; color: #0b2239; font-family: Geist, sans-serif; font-size: 28px; font-weight: 700; font-style: normal; line-height: 1.4">Hello from below the surface</textarea>
 <div style="display: flex">
 <button type="button" data-up aria-label="Move up" style="width: 44px; height: 44px; border: 0; background: none; color: #0b2239; cursor: pointer"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l5-5 5 5"></path></svg></button>
 <button type="button" data-remove aria-label="Remove block" style="width: 44px; height: 44px; border: 0; background: none; color: #0b2239; cursor: pointer"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4.5 4.5l9 9M13.5 4.5l-9 9"></path></svg></button>
 </div>
 </div>
 <div data-block style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 4px 8px">
-<textarea aria-label="Paragraph" rows="1" data-type="paragraph" placeholder="Paragraph" style="flex: 1 1 240px; min-width: 0; box-sizing: border-box; padding: 9px 12px; border: 1.5px solid #d3e0ea; border-radius: 8px; resize: none; background: #ffffff; color: #0b2239; font-family: Rubik, sans-serif; font-size: 17px; font-weight: 400; font-style: normal; line-height: 1.4">Change this text, or add a block above.</textarea>
+<textarea aria-label="Paragraph" rows="1" data-type="paragraph" placeholder="Paragraph" style="flex: 1 1 240px; min-width: 0; box-sizing: border-box; padding: 9px 12px; border: 1.5px solid #d3e0ea; border-radius: 8px; resize: none; background: #ffffff; color: #0b2239; font-family: Geist, sans-serif; font-size: 17px; font-weight: 400; font-style: normal; line-height: 1.4">Change this text, or add a block above.</textarea>
 <div style="display: flex">
 <button type="button" data-up aria-label="Move up" style="width: 44px; height: 44px; border: 0; background: none; color: #0b2239; cursor: pointer"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l5-5 5 5"></path></svg></button>
 <button type="button" data-remove aria-label="Remove block" style="width: 44px; height: 44px; border: 0; background: none; color: #0b2239; cursor: pointer"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4.5 4.5l9 9M13.5 4.5l-9 9"></path></svg></button>
 </div>
 </div>
 <div data-block style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 4px 8px">
-<textarea aria-label="List" rows="2" data-type="list" placeholder="One item on each line" style="flex: 1 1 240px; min-width: 0; box-sizing: border-box; padding: 9px 12px; border: 1.5px solid #d3e0ea; border-radius: 8px; resize: none; background: #ffffff; color: #0b2239; font-family: Rubik, sans-serif; font-size: 17px; font-weight: 400; font-style: normal; line-height: 1.4">Saved as HTML
+<textarea aria-label="List" rows="2" data-type="list" placeholder="One item on each line" style="flex: 1 1 240px; min-width: 0; box-sizing: border-box; padding: 9px 12px; border: 1.5px solid #d3e0ea; border-radius: 8px; resize: none; background: #ffffff; color: #0b2239; font-family: Geist, sans-serif; font-size: 17px; font-weight: 400; font-style: normal; line-height: 1.4">Saved as HTML
 Readable without the editor</textarea>
 <div style="display: flex">
 <button type="button" data-up aria-label="Move up" style="width: 44px; height: 44px; border: 0; background: none; color: #0b2239; cursor: pointer"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l5-5 5 5"></path></svg></button>
@@ -185,10 +182,10 @@ Readable without the editor</textarea>
 <h2 style="margin: 0; font-size: clamp(32px, 3.6vw, 48px); line-height: 1.08; letter-spacing: -0.025em">Use it with a framework, or with none</h2>
 <p style="margin: 18px 0 32px; max-width: 38em; color: #d8e9f5">Each package adds a form field, an upload route and a way to show the content, in the style its framework expects.</p>
 <div role="group" aria-label="Framework" style="display: flex; flex-wrap: wrap; gap: 8px">
-<button type="button" data-fw="0" aria-pressed="true" style="min-height: 48px; padding: 0 20px; border: 1.5px solid #ffffff; border-radius: 10px; background: #ffffff; color: #111111; font: 600 16px Rubik, sans-serif; cursor: pointer">Laravel</button>
-<button type="button" data-fw="1" aria-pressed="false" style="min-height: 48px; padding: 0 20px; border: 1.5px solid #6f94b3; border-radius: 10px; background: #0b2844; color: #ffffff; font: 600 16px Rubik, sans-serif; cursor: pointer">Symfony</button>
-<button type="button" data-fw="2" aria-pressed="false" style="min-height: 48px; padding: 0 20px; border: 1.5px solid #6f94b3; border-radius: 10px; background: #0b2844; color: #ffffff; font: 600 16px Rubik, sans-serif; cursor: pointer">Yii3</button>
-<button type="button" data-fw="3" aria-pressed="false" style="min-height: 48px; padding: 0 20px; border: 1.5px solid #6f94b3; border-radius: 10px; background: #0b2844; color: #ffffff; font: 600 16px Rubik, sans-serif; cursor: pointer">Plain PHP</button>
+<button type="button" data-fw="0" aria-pressed="true" style="min-height: 48px; padding: 0 20px; border: 1.5px solid #ffffff; border-radius: 10px; background: #ffffff; color: #111111; font: 600 16px Geist, sans-serif; cursor: pointer">Laravel</button>
+<button type="button" data-fw="1" aria-pressed="false" style="min-height: 48px; padding: 0 20px; border: 1.5px solid #6f94b3; border-radius: 10px; background: #0b2844; color: #ffffff; font: 600 16px Geist, sans-serif; cursor: pointer">Symfony</button>
+<button type="button" data-fw="2" aria-pressed="false" style="min-height: 48px; padding: 0 20px; border: 1.5px solid #6f94b3; border-radius: 10px; background: #0b2844; color: #ffffff; font: 600 16px Geist, sans-serif; cursor: pointer">Yii3</button>
+<button type="button" data-fw="3" aria-pressed="false" style="min-height: 48px; padding: 0 20px; border: 1.5px solid #6f94b3; border-radius: 10px; background: #0b2844; color: #ffffff; font: 600 16px Geist, sans-serif; cursor: pointer">Plain PHP</button>
 </div>
 <div style="margin-top: 20px; padding: 22px 26px; border-radius: 14px; background: #ffc857; color: #0b2239">
 <h3 style="margin: 0 0 8px; font-size: 17px">Install <span style="font-weight: 400" id="fw-needs">(Laravel 13, PHP 8.4 to 8.6)</span></h3>
@@ -227,27 +224,27 @@ php artisan storage:link</pre>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; padding: 14px 22px; border-bottom: 1.5px solid #d3e0ea"><strong style="margin-right: auto; font-size: 18px">Library</strong><span>Newest</span><span>All types</span><span style="padding: 8px 18px; border-radius: 8px; background: #111; color: #fff; font-weight: 600">Upload</span></div>
 <div style="display: flex; flex-wrap: wrap">
 <div style="flex: 999 1 520px; min-width: 0; box-sizing: border-box; padding: 22px; display: grid; grid-template-columns: repeat(auto-fill, minmax(max(120px, 29%), 1fr)); gap: 16px; align-content: start">
-<button type="button" data-file="0" aria-pressed="true" style="min-width: 0; padding: 6px; border: 3px solid #ff6b4a; border-radius: 12px; background: #ffffff; color: #0b2239; font: 500 14px Rubik, sans-serif; text-align: left; cursor: pointer">
+<button type="button" data-file="0" aria-pressed="true" style="min-width: 0; padding: 6px; border: 3px solid #ff6b4a; border-radius: 12px; background: #ffffff; color: #0b2239; font: 500 14px Geist, sans-serif; text-align: left; cursor: pointer">
 <svg viewBox="0 0 160 110" aria-hidden="true" style="display: block; width: 100%; border-radius: 7px"><path fill="#a9d3ea" d="M0 0h160v110H0z"></path><circle cx="126" cy="34" r="15" fill="#ffffff"></circle><path fill="#ffffff" d="M38 74 62 30 80 44 104 74z"></path><path fill="#0f3d63" d="M0 72H160V110H0z"></path></svg>
 <span style="display: block; padding: 8px 4px 2px; overflow-wrap: anywhere">iceberg.jpg</span>
 </button>
-<button type="button" data-file="1" aria-pressed="false" style="min-width: 0; padding: 6px; border: 3px solid #ffffff; border-radius: 12px; background: #ffffff; color: #0b2239; font: 500 14px Rubik, sans-serif; text-align: left; cursor: pointer">
+<button type="button" data-file="1" aria-pressed="false" style="min-width: 0; padding: 6px; border: 3px solid #ffffff; border-radius: 12px; background: #ffffff; color: #0b2239; font: 500 14px Geist, sans-serif; text-align: left; cursor: pointer">
 <svg viewBox="0 0 160 110" aria-hidden="true" style="display: block; width: 100%; border-radius: 7px"><path fill="#ff9a7d" d="M0 0h160v110H0z"></path><circle cx="80" cy="34" r="15" fill="#ffc857"></circle><path fill="#22608f" d="M0 66H160V110H0z"></path><path fill="#0b2239" d="M0 88H160V110H0z"></path></svg>
 <span style="display: block; padding: 8px 4px 2px; overflow-wrap: anywhere">evening-sea.jpg</span>
 </button>
-<button type="button" data-file="2" aria-pressed="false" style="min-width: 0; padding: 6px; border: 3px solid #ffffff; border-radius: 12px; background: #ffffff; color: #0b2239; font: 500 14px Rubik, sans-serif; text-align: left; cursor: pointer">
+<button type="button" data-file="2" aria-pressed="false" style="min-width: 0; padding: 6px; border: 3px solid #ffffff; border-radius: 12px; background: #ffffff; color: #0b2239; font: 500 14px Geist, sans-serif; text-align: left; cursor: pointer">
 <svg viewBox="0 0 160 110" aria-hidden="true" style="display: block; width: 100%; border-radius: 7px"><path fill="#e4f1fa" d="M0 0h160v110H0z"></path><circle cx="34" cy="34" r="15" fill="#ffc857"></circle><path fill="#5fb0dd" d="M0 78 45 42 82 74 118 50 160 80V110H0z"></path><path fill="#22608f" d="M0 74Q50 48 96 72T160 62V110H0z"></path></svg>
 <span style="display: block; padding: 8px 4px 2px; overflow-wrap: anywhere">mountains.jpg</span>
 </button>
-<button type="button" data-file="3" aria-pressed="false" style="min-width: 0; padding: 6px; border: 3px solid #ffffff; border-radius: 12px; background: #ffffff; color: #0b2239; font: 500 14px Rubik, sans-serif; text-align: left; cursor: pointer">
+<button type="button" data-file="3" aria-pressed="false" style="min-width: 0; padding: 6px; border: 3px solid #ffffff; border-radius: 12px; background: #ffffff; color: #0b2239; font: 500 14px Geist, sans-serif; text-align: left; cursor: pointer">
 <svg viewBox="0 0 160 110" aria-hidden="true" style="display: block; width: 100%; border-radius: 7px"><path fill="#5fb0dd" d="M0 0h160v110H0z"></path><circle cx="118" cy="34" r="15" fill="#ffffff"></circle><path fill="#ffc857" d="M0 74Q50 48 96 72T160 62V110H0z"></path><path fill="#e09a35" d="M0 96Q60 66 160 92V110H0z"></path></svg>
 <span style="display: block; padding: 8px 4px 2px; overflow-wrap: anywhere">dunes.jpg</span>
 </button>
-<button type="button" data-file="4" aria-pressed="false" style="min-width: 0; padding: 6px; border: 3px solid #ffffff; border-radius: 12px; background: #ffffff; color: #0b2239; font: 500 14px Rubik, sans-serif; text-align: left; cursor: pointer">
+<button type="button" data-file="4" aria-pressed="false" style="min-width: 0; padding: 6px; border: 3px solid #ffffff; border-radius: 12px; background: #ffffff; color: #0b2239; font: 500 14px Geist, sans-serif; text-align: left; cursor: pointer">
 <svg viewBox="0 0 160 110" aria-hidden="true" style="display: block; width: 100%; border-radius: 7px"><path fill="#0b2239" d="M0 0h160v110H0z"></path><circle cx="112" cy="34" r="15" fill="#e4f1fa"></circle><path fill="#2b6fa3" d="M0 78 45 42 82 74 118 50 160 80V110H0z"></path><path fill="#0f3d63" d="M0 74Q50 48 96 72T160 62V110H0z"></path></svg>
 <span style="display: block; padding: 8px 4px 2px; overflow-wrap: anywhere">night-ridge.jpg</span>
 </button>
-<button type="button" data-file="5" aria-pressed="false" style="min-width: 0; padding: 6px; border: 3px solid #ffffff; border-radius: 12px; background: #ffffff; color: #0b2239; font: 500 14px Rubik, sans-serif; text-align: left; cursor: pointer">
+<button type="button" data-file="5" aria-pressed="false" style="min-width: 0; padding: 6px; border: 3px solid #ffffff; border-radius: 12px; background: #ffffff; color: #0b2239; font: 500 14px Geist, sans-serif; text-align: left; cursor: pointer">
 <svg viewBox="0 0 160 110" aria-hidden="true" style="display: block; width: 100%; border-radius: 7px"><path fill="#d3e8f6" d="M0 0h160v110H0z"></path><circle cx="46" cy="34" r="15" fill="#ffc857"></circle><path fill="#ff6b4a" d="M70 80 92 46H160V84z"></path><path fill="#2b6fa3" d="M0 78H160V110H0z"></path></svg>
 <span style="display: block; padding: 8px 4px 2px; overflow-wrap: anywhere">red-coast.jpg</span>
 </button>
@@ -325,7 +322,7 @@ use Blockberg\Media\{Config, MediaLibrary};
 </div>
 <div style="background: #ffc857; color: #0b2239">
 <div style="max-width: 1240px; margin: 0 auto; padding: 44px clamp(20px, 5vw, 72px) 52px; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 24px 40px">
-<div style="flex: 1 1 380px; min-width: 0"><p style="margin: 0; font-size: 30px; line-height: 1.15; font-weight: 700; letter-spacing: -0.02em">Blockberg</p><p style="margin: 8px 0 0">Made with <svg width="20" height="20" viewBox="0 0 20 20" role="img" aria-label="love" style="vertical-align: -3px"><path fill="#ff6b4a" d="M10 18C4 13.5 1 10.5 1 6.8A4.8 4.8 0 0 1 10 4.3 4.8 4.8 0 0 1 19 6.8C19 10.5 16 13.5 10 18z"></path></svg> from Shareable.Studio</p></div>
+<div style="flex: 1 1 380px; min-width: 0"><p style="margin: 0; font-size: 30px; line-height: 1.15; font-weight: 700; letter-spacing: -0.02em">Blockberg</p><p style="margin: 8px 0 0">Made with <svg width="20" height="20" viewBox="0 0 20 20" role="img" aria-label="love" style="vertical-align: -3px"><path fill="#ff6b4a" d="M10 18C4 13.5 1 10.5 1 6.8A4.8 4.8 0 0 1 10 4.3 4.8 4.8 0 0 1 19 6.8C19 10.5 16 13.5 10 18z"></path></svg> from <a href="https://shareable.studio" target="_blank" rel="noopener">Shareable.Studio</a></p></div>
 <nav aria-label="Footer" style="display: flex; flex-wrap: wrap; gap: 4px 28px; font-weight: 500"><a href="https://github.com/ShareableStudio/blockberg" style="padding: 10px 0; color: #0b2239">Blockberg</a><a href="https://github.com/ShareableStudio/blockberg-media" style="padding: 10px 0; color: #0b2239">Blockberg Media</a><a href="https://github.com/ShareableStudio/blockberg/blob/main/SECURITY.md" style="padding: 10px 0; color: #0b2239">Report a vulnerability</a></nav>
 </div>
 </div>
