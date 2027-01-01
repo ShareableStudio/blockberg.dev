@@ -1,6 +1,6 @@
 The JavaScript and CSS files in this folder are built from Blockberg's editor source and from the packages
 below. Because of the @wordpress/* packages they are distributed under GPL-2.0-or-later. The source of the
-editor: https://github.com/ShareableStudio/blockberg/tree/v1.0.0/packages/editor
+editor: https://github.com/ShareableStudio/blockberg/tree/v1.1.0/packages/editor
 
 --------------------------------------------------------------------------------
 
