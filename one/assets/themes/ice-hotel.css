@@ -1,0 +1,29 @@
+/**
+ * This file is part of Blockberg One.
+ *
+ * @copyright 2027 Shareable.Studio
+ * @author    Yang <yang@shareable.studio>
+ * @link      https://blockberg.dev
+ * @license   MIT (see LICENSE)
+ */
+
+/* A hotel in an iceberg: the night around it, the green of the lights, and the yellow of the lamps inside */
+@font-face { font-family: "Bricolage Grotesque"; font-weight: 200 800; font-display: swap; src: url(../fonts/bricolage-grotesque-latin-wght-normal.woff2) format("woff2"); }
+
+.demo-ice-hotel { background: #050b1e; color: #d6e8f0; font: 1.125rem/1.65 "Bricolage Grotesque", system-ui, sans-serif; }
+.demo-ice-hotel :is(h1, h2, h3) { color: #fff; font-weight: 300; line-height: 1.04; letter-spacing: -.035em; }
+.demo-ice-hotel h1 { font-size: clamp(3.25rem, 9.5vw, 9rem); }
+.demo-ice-hotel > section > h2 { font-size: clamp(2.4rem, 5.5vw, 4.5rem); }
+.demo-ice-hotel h3 { font-size: 1.5rem; font-weight: 500; letter-spacing: -.02em; }
+.blockberg-content .demo-ice-hotel > #top { padding-block: clamp(3rem, 7vw, 6rem) clamp(2.5rem, 5vw, 4rem) !important; }
+.demo-ice-hotel #top p { font-size: 1.3rem; }
+.demo-ice-hotel .wp-block-floe-number__value { color: #ffcf7d; font-weight: 300; letter-spacing: -.04em; }
+.demo-ice-hotel .wp-block-floe-timeline-step__date { color: #7df2c4; }
+.demo-ice-hotel .wp-block-button .wp-block-button__link { padding: .7em 1.5em; border: 2px solid #7df2c4; border-radius: 999px; background: #7df2c4; color: #050b1e; font-weight: 600; }
+.demo-ice-hotel .wp-block-floe-pricing-plan { border: 1px solid #25456a; background: #0b1a36; }
+.demo-ice-hotel .wp-block-floe-pricing-plan.is-featured { border-color: #7df2c4; background: linear-gradient(200deg, #1a6a63, #0f2f56 65%); }
+.demo-ice-hotel .wp-block-floe-pricing-plan__badge { background: #ffcf7d; color: #050b1e; }
+.demo-ice-hotel > #book { background: linear-gradient(#050b1e, #10405c 60%, #2c8f86); }
+/* The sky of the page runs into the sky of the picture */
+.demo-ice-hotel .wp-block-floe-guided-tour__stage::after { content: ""; position: absolute; inset: 0 0 auto; height: 22%; background: linear-gradient(#050b1e, transparent); pointer-events: none; transition: opacity .6s; }
+.demo-ice-hotel .wp-block-floe-guided-tour.is-touring .wp-block-floe-guided-tour__stage::after { opacity: 0; }

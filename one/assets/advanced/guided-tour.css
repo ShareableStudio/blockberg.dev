@@ -1,0 +1,516 @@
+/**
+ * This file is part of Blockberg One.
+ *
+ * @copyright 2027 Shareable.Studio
+ * @author    Yang <yang@shareable.studio>
+ * @link      https://blockberg.dev
+ * @license   MIT (see LICENSE)
+ */
+
+/* Without the script: the image, and the texts below it with a number each. */
+.wp-block-floe-guided-tour {
+	position: relative;
+	counter-reset: floe-stop;
+}
+
+.wp-block-floe-guided-tour__image {
+	display: block;
+	width: 100%;
+	height: auto;
+	margin: 0;
+	border-radius: 1.25rem;
+}
+
+.wp-block-floe-guided-tour__stops {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+	gap: 2rem;
+	margin-top: 2rem;
+}
+
+.wp-block-floe-tour-stop {
+	counter-increment: floe-stop;
+}
+
+.wp-block-floe-guided-tour:not(.is-live, .is-editing) .wp-block-floe-tour-stop::before {
+	content: counter(floe-stop);
+	font-weight: 700;
+}
+
+.wp-block-floe-tour-stop > :first-child,
+.wp-block-floe-tour-stop__text > :first-child {
+	margin-top: 0;
+}
+
+.wp-block-floe-tour-stop > :last-child,
+.wp-block-floe-tour-stop__text > :last-child {
+	margin-bottom: 0;
+}
+
+/* The stage, with the camera above the image. */
+.wp-block-floe-guided-tour.is-live {
+	--floe-panel: #0c1420;
+	--floe-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+	overflow: hidden;
+	border-radius: 1.25rem;
+	background: var(--floe-panel);
+	color: #fff;
+}
+
+.wp-block-floe-guided-tour.is-live.alignfull {
+	border-radius: 0;
+}
+
+.is-live > .wp-block-floe-guided-tour__stage {
+	position: relative;
+	overflow: hidden;
+	aspect-ratio: var(--floe-ratio, 16 / 9);
+	max-height: 88vh;
+	max-height: 88svh;
+	width: 100%;
+	touch-action: pan-y;
+}
+
+/* What is beside an image of another shape than the stage. */
+.is-live > .wp-block-floe-guided-tour__stage::before {
+	content: "";
+	position: absolute;
+	inset: -3rem;
+	background: var(--floe-image) center / cover;
+	filter: blur(1.5rem) brightness(0.6);
+}
+
+.is-live > .wp-block-floe-guided-tour__stage > .wp-block-floe-guided-tour__image {
+	position: absolute;
+	top: 0;
+	left: 0;
+	max-width: none;
+	border-radius: 0;
+	transform-origin: 0 0;
+	user-select: none;
+}
+
+/* Only while it moves: afterwards the browser draws the image again, sharp. */
+.is-flying > .wp-block-floe-guided-tour__stage > .wp-block-floe-guided-tour__image {
+	will-change: transform;
+}
+
+.wp-block-floe-guided-tour__shade {
+	position: absolute;
+	inset: 0;
+	background: radial-gradient(circle at var(--floe-x, 50%) var(--floe-y, 50%), transparent 22%, rgb(4 10 20 / 0.55) 85%);
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 0.6s;
+}
+
+.is-touring > .wp-block-floe-guided-tour__stage > .wp-block-floe-guided-tour__shade {
+	opacity: 1;
+}
+
+.wp-block-floe-guided-tour__route {
+	display: none;
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	pointer-events: none;
+}
+
+.is-style-route .wp-block-floe-guided-tour__route {
+	display: block;
+}
+
+.wp-block-floe-guided-tour__route line {
+	stroke: #0c1420;
+	stroke-width: 4;
+	stroke-linecap: round;
+	stroke-dasharray: 1 12;
+}
+
+.wp-block-floe-guided-tour__route .is-done {
+	stroke-dasharray: none;
+}
+
+/* The pins keep their size, however close the camera is. */
+.is-live .wp-block-floe-guided-tour__pin {
+	position: absolute;
+	top: -1.375rem;
+	left: -1.375rem;
+	width: 2.75rem;
+	height: 2.75rem;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: #0c1420;
+	font: inherit;
+	cursor: pointer;
+}
+
+.wp-block-floe-guided-tour__number {
+	position: absolute;
+	inset: 0.375rem;
+	display: grid;
+	place-items: center;
+	border-radius: 50%;
+	background: #fff;
+	box-shadow: 0 0.125rem 0.75rem rgb(0 0 0 / 0.4);
+	font-size: 0.9375rem;
+	font-weight: 700;
+	line-height: 1;
+}
+
+/* At a stop its pin is a ring, so that it hides nothing. */
+.wp-block-floe-guided-tour__pin[aria-current] .wp-block-floe-guided-tour__number {
+	background: none;
+	box-shadow: 0 0 0 0.1875rem #fff, 0 0 0 0.3125rem rgb(0 0 0 / 0.35);
+	color: transparent;
+}
+
+.wp-block-floe-guided-tour__name {
+	position: absolute;
+	top: 50%;
+	left: calc(100% + 0.25rem);
+	padding: 0.375rem 0.75rem;
+	border-radius: 0.5rem;
+	background: #fff;
+	font-size: 0.9375rem;
+	font-weight: 600;
+	line-height: 1.3;
+	white-space: nowrap;
+	opacity: 0;
+	transform: translateY(-50%);
+	transition: opacity 0.2s;
+	pointer-events: none;
+}
+
+.wp-block-floe-guided-tour__pin:is(:hover, :focus-visible) {
+	z-index: 1;
+}
+
+.wp-block-floe-guided-tour__pin:not([aria-current]):is(:hover, :focus-visible) .wp-block-floe-guided-tour__name {
+	opacity: 1;
+}
+
+.wp-block-floe-guided-tour__panel {
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: column;
+	gap: 1.25rem;
+	padding: 1.5rem;
+}
+
+/* All texts are in one place. It is as high as the longest, so that the buttons don't move. */
+.is-live > .wp-block-floe-guided-tour__panel > .wp-block-floe-guided-tour__stops {
+	grid-template-columns: minmax(0, 1fr);
+	gap: 0;
+	margin: 0;
+}
+
+.wp-block-floe-guided-tour__panel > .wp-block-floe-guided-tour__stops > * {
+	grid-area: 1 / 1;
+	visibility: hidden;
+	opacity: 0;
+}
+
+.is-live .wp-block-floe-tour-stop :is(h1, h2, h3, h4, h5, h6, p) {
+	color: inherit;
+}
+
+.wp-block-floe-guided-tour__stops > .is-current,
+.is-live:not(.is-touring) .wp-block-floe-guided-tour__index {
+	visibility: visible;
+	opacity: 1;
+}
+
+.is-live .wp-block-floe-guided-tour__index {
+	align-self: start;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	counter-reset: floe-entry;
+}
+
+.wp-block-floe-guided-tour__index > li {
+	margin: 0;
+	border-bottom: 1px solid rgb(255 255 255 / 0.18);
+	counter-increment: floe-entry;
+}
+
+.is-live .wp-block-floe-guided-tour__index button {
+	display: flex;
+	gap: 0.875rem;
+	width: 100%;
+	padding: 0.75rem 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+	font-weight: 600;
+	text-align: start;
+	cursor: pointer;
+}
+
+.wp-block-floe-guided-tour__index button::before {
+	content: counter(floe-entry);
+	min-width: 1ch;
+	opacity: 0.7;
+}
+
+.wp-block-floe-guided-tour__index button:hover {
+	text-decoration: underline;
+}
+
+.wp-block-floe-guided-tour__bar {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	margin-top: auto;
+}
+
+.is-live .wp-block-floe-guided-tour__bar > button {
+	min-height: 2.75rem;
+	padding: 0.5rem 1.125rem;
+	border: 1.5px solid #fff;
+	border-radius: 0.75rem;
+	background: #fff;
+	color: #0c1420;
+	font: inherit;
+	font-size: 1rem;
+	font-weight: 600;
+	line-height: 1.3;
+	cursor: pointer;
+}
+
+.is-live .wp-block-floe-guided-tour__bar > .wp-block-floe-guided-tour__back {
+	border-color: rgb(255 255 255 / 0.45);
+	background: none;
+	color: #fff;
+}
+
+.is-live:not(.is-touring) .wp-block-floe-guided-tour__back {
+	display: none;
+}
+
+.wp-block-floe-guided-tour__count {
+	margin-inline-end: auto;
+	font-variant-numeric: tabular-nums;
+}
+
+.wp-block-floe-guided-tour__count:empty {
+	display: none;
+}
+
+.wp-block-floe-guided-tour__status {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+.wp-block-floe-guided-tour.is-live :focus-visible {
+	outline: 3px solid #ffc857;
+	outline-offset: 2px;
+}
+
+/* On a phone the image is small, so the stage is higher than it. */
+@media (max-width: 47.99rem) {
+	.is-live > .wp-block-floe-guided-tour__stage {
+		aspect-ratio: 1;
+		max-height: 60vh;
+		max-height: 60svh;
+	}
+}
+
+@media (min-width: 48rem) {
+	.is-live:not(.is-style-beside) > .wp-block-floe-guided-tour__panel {
+		position: absolute;
+		bottom: clamp(1rem, 2.5vw, 2rem);
+		left: clamp(1rem, 2.5vw, 2rem);
+		width: min(24rem, 40%);
+		border-radius: 1rem;
+		background: rgb(12 20 32 / 0.82);
+		backdrop-filter: blur(1rem) saturate(1.4);
+		transition: background-color 0.4s;
+	}
+
+	.is-live.has-text-right:not(.is-style-beside) > .wp-block-floe-guided-tour__panel {
+		right: clamp(1rem, 2.5vw, 2rem);
+		left: auto;
+	}
+
+	/* Before the tour there is only the button. */
+	.is-live:not(.is-touring, .is-style-beside) > .wp-block-floe-guided-tour__panel {
+		padding: 0;
+		background: none;
+		backdrop-filter: none;
+		pointer-events: none;
+	}
+
+	.is-live:not(.is-style-beside) .wp-block-floe-guided-tour__index {
+		display: none;
+	}
+
+	.is-live:not(.is-touring, .is-style-beside) .wp-block-floe-guided-tour__next {
+		padding: 0.875rem 1.5rem;
+		pointer-events: auto;
+	}
+
+	.has-text-right:not(.is-touring, .is-style-beside) .wp-block-floe-guided-tour__bar {
+		justify-content: flex-end;
+	}
+
+	.is-live.is-style-beside {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) clamp(18rem, 30%, 25rem);
+	}
+
+	.is-live.is-style-beside > .wp-block-floe-guided-tour__stage {
+		aspect-ratio: auto;
+		height: clamp(28rem, 48vw, 42rem);
+	}
+
+	.is-live.is-style-beside > .wp-block-floe-guided-tour__panel {
+		padding: clamp(1.5rem, 2.5vw, 2.25rem);
+	}
+}
+
+/* The text comes when the camera is nearly there. */
+@media (prefers-reduced-motion: no-preference) {
+	.wp-block-floe-guided-tour__panel > .wp-block-floe-guided-tour__stops > * {
+		transition: opacity 0.15s, visibility 0.15s;
+	}
+
+	.wp-block-floe-guided-tour__panel > .wp-block-floe-guided-tour__stops > .is-current {
+		transition: opacity 0.4s calc(var(--floe-flight, 0ms) * 0.6);
+	}
+
+	.wp-block-floe-tour-stop.is-current > * {
+		animation: floe-tour-text 0.7s var(--floe-ease) calc(var(--floe-flight, 0ms) * 0.6) backwards;
+	}
+
+	.wp-block-floe-tour-stop.is-current > :nth-child(n + 2) {
+		animation-delay: calc(var(--floe-flight, 0ms) * 0.6 + 90ms);
+	}
+
+	.is-live:not(.is-touring) .wp-block-floe-guided-tour__number::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		border-radius: 50%;
+		box-shadow: 0 0 0 0.125rem #fff;
+		animation: floe-tour-pin 2.4s ease-out 4;
+	}
+}
+
+@keyframes floe-tour-text {
+	from {
+		transform: translateY(1rem);
+	}
+}
+
+@keyframes floe-tour-pin {
+	to {
+		opacity: 0;
+		transform: scale(2);
+	}
+}
+
+@media print {
+	.wp-block-floe-guided-tour__panel > .wp-block-floe-guided-tour__stops > .wp-block-floe-tour-stop {
+		grid-area: auto;
+		visibility: visible;
+		opacity: 1;
+	}
+}
+
+/* In the editor: a pin for each stop, and for the one that is selected its text and what the camera will see. */
+.wp-block-floe-guided-tour.is-editing {
+	container-type: inline-size;
+}
+
+/* The class twice: the editor gives every Floe a position of its own. */
+.is-editing > .wp-block-floe-tour-stop.wp-block-floe-tour-stop {
+	position: absolute;
+	width: 2rem;
+	height: 2rem;
+	margin: -1rem 0 0 -1rem;
+}
+
+.is-editing > .wp-block-floe-tour-stop:is(.is-selected, .has-child-selected) {
+	z-index: 2;
+}
+
+.wp-block-floe-tour-stop__pin {
+	position: relative;
+	display: grid;
+	place-items: center;
+	width: 2rem;
+	height: 2rem;
+	border-radius: 50%;
+	background: #fff;
+	box-shadow: 0 0.125rem 0.75rem rgb(0 0 0 / 0.4);
+	color: #0c1420;
+	font-size: 0.9375rem;
+	font-weight: 700;
+	line-height: 1;
+}
+
+.wp-block-floe-tour-stop__pin::before {
+	content: counter(floe-stop);
+}
+
+.wp-block-floe-tour-stop__frame,
+.wp-block-floe-tour-stop__text {
+	display: none;
+	position: absolute;
+}
+
+:is(.is-selected, .has-child-selected) > :is(.wp-block-floe-tour-stop__frame, .wp-block-floe-tour-stop__text) {
+	display: block;
+}
+
+.wp-block-floe-tour-stop__frame {
+	top: 50%;
+	left: 50%;
+	box-sizing: border-box;
+	width: calc(100cqw / var(--floe-zoom));
+	aspect-ratio: 16 / 9;
+	border: 2px dashed #fff;
+	border-radius: 0.5rem;
+	box-shadow: 0 0 0 1px rgb(0 0 0 / 0.5);
+	transform: translate(-50%, -50%);
+	pointer-events: none;
+}
+
+.wp-block-floe-tour-stop__text {
+	top: 2.5rem;
+	left: 0;
+	box-sizing: border-box;
+	width: min(20rem, 60cqw);
+	padding: 1.25rem;
+	border-radius: 0.875rem;
+	background: #0c1420;
+	color: #fff;
+}
+
+.is-right > .wp-block-floe-tour-stop__text {
+	right: 0;
+	left: auto;
+}
+
+.is-low > .wp-block-floe-tour-stop__text {
+	top: auto;
+	bottom: 2.5rem;
+}
+
+/* The button that adds a stop, on an image of any colour. */
+.is-editing > .block-list-appender.block-list-appender :is(button, button:hover),
+.is-editing > button.block-list-appender.block-list-appender {
+	border-radius: 0.5rem;
+	background: #fff;
+	box-shadow: 0 0.125rem 0.75rem rgb(0 0 0 / 0.4);
+	color: #0c1420;
+}

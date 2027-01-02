@@ -29,14 +29,28 @@ const seen = new IntersectionObserver((entries) => entries.filter((entry) => ent
 	setTimeout(() => target.matches(':hover') || target.classList.remove('on'), 2200);
 }), { threshold: 0.9 });
 cards.forEach((card) => {
-	card.addEventListener('pointerenter', () => card.classList.add('on'));
-	card.addEventListener('pointerleave', () => card.classList.remove('on'));
+	card.addEventListener('pointerenter', () => {
+		clearTimeout(card.rest);
+		card.classList.add('on');
+	});
+	// A finger leaves as soon as it is lifted: the Floe then plays for a while.
+	card.addEventListener('pointerleave', ({ pointerType }) => {
+		clearTimeout(card.rest);
+		card.rest = setTimeout(() => card.classList.remove('on'), pointerType === 'mouse' ? 0 : 3000);
+	});
 	card.addEventListener('focusin', () => card.classList.add('on'));
 	card.addEventListener('focusout', () => card.classList.remove('on'));
 	if (!calm) {
 		seen.observe(card);
 	}
 });
+
+// The ice over what is coming melts where the mouse or the finger is.
+document.querySelectorAll('.ice .v').forEach((view) => ['pointerdown', 'pointermove'].forEach((name) => view.addEventListener(name, ({ clientX, clientY }) => {
+	const { left, top } = view.getBoundingClientRect();
+	view.style.setProperty('--fx', clientX - left + 'px');
+	view.style.setProperty('--fy', clientY - top + 'px');
+})));
 
 const list = document.getElementById('cards');
 let last;
@@ -46,7 +60,7 @@ const filters = [...document.querySelectorAll('[data-show]')];
 filters.forEach((filter) => filter.addEventListener('click', () => {
 	const change = () => {
 		filters.forEach((other) => other.setAttribute('aria-pressed', String(other === filter)));
-		cards.forEach((card) => { card.hidden = filter.dataset.show !== '' && card.dataset.group !== filter.dataset.show; });
+		cards.filter((card) => card.dataset.group).forEach((card) => { card.hidden = filter.dataset.show !== '' && card.dataset.group !== filter.dataset.show; });
 	};
 	const from = list.offsetHeight;
 	if (calm) {
@@ -129,7 +143,7 @@ if (!calm) {
 	};
 	const rising = new IntersectionObserver((entries) => entries.filter((entry) => entry.isIntersecting)
 		.forEach(({ target }, index) => reveal(target, Math.min(index, 4) * 70)), { rootMargin: '0px 0px -8% 0px' });
-	document.querySelectorAll('.head, .card, .examples h2, .examples .lead, .shots a, .say, .berg, .ways h2, .two > div, .ask > div').forEach((part) => {
+	document.querySelectorAll('.head, .night-head, .tour, .under, .card, .examples h2, .examples .lead, .shots a, .say, .berg, .ways h2, .two > div, .ask > div').forEach((part) => {
 		if (part.getBoundingClientRect().top > innerHeight) {
 			part.classList.add('waits');
 			rising.observe(part);
