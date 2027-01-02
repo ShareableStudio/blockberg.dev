@@ -12,7 +12,7 @@ body{margin:0;background:#f3f5f7}
 .frame-logo{display:inline-block}.frame-logo img{display:block;margin-left:-5px}
 .frame-bar,.frame-note .frame-in{display:flex;flex-wrap:wrap;align-items:center;gap:4px 28px}
 .frame-bar{padding-top:18px;padding-bottom:18px}
-.frame-badge{margin:0 auto 0 -12px;padding:5px 12px;border-radius:8px;background:#ffc857;font-size:15px;font-weight:600;line-height:1.4}
+.frame-badge{position:relative;top:-13px;margin:0 auto 0 -24px;padding:2px 7px;border-radius:6px;background:#ffc857;color:#0b2239;font-size:12px;font-weight:600;line-height:1.4;letter-spacing:0;white-space:nowrap}
 .frame-top a,.frame-note a{color:inherit}
 .frame-top nav,.frame-note nav{display:flex;flex-wrap:wrap;gap:0 24px}
 .frame-top nav a,.frame-note nav a{padding:10px 0}
@@ -33,6 +33,6 @@ body{margin:0;background:#f3f5f7}
 .frame-note p{flex:1 1 320px;margin:0;font-weight:400}
 .frame-note .frame-logo img{width:182px;height:30px}
 :is(.frame-top,.frame-jump,.frame-note) a:focus-visible{outline:3px solid #2b6fa3;outline-offset:3px}
-@media (max-width:480px){.frame-bar{column-gap:12px}.frame-bar .frame-logo img{width:190px;height:auto}.frame-badge{margin-left:-2px;padding:4px 10px;font-size:14px}}
-@media (max-width:359px){.frame-bar .frame-logo img{width:166px}.frame-badge{padding:4px 8px;font-size:13px}}
+@media (max-width:480px){.frame-bar{column-gap:12px}.frame-bar .frame-logo img{width:190px;height:auto}.frame-badge{top:-11px;margin-left:-8px;font-size:11px}}
+@media (max-width:359px){.frame-bar .frame-logo img{width:166px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.frame-top nav a::after,.frame-note nav a::after{transition:none}}
