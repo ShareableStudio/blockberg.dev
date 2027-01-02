@@ -19,8 +19,8 @@
 	border-radius: 1.25rem;
 }
 
-/* The middle of the point is where it was put. */
-.wp-block-floe-hotspots > .wp-block-floe-hotspot {
+/* The middle of the point is where it was put. The class twice: the editor gives every Floe a position of its own. */
+.wp-block-floe-hotspots > .wp-block-floe-hotspot.wp-block-floe-hotspot {
 	position: absolute;
 	width: 2rem;
 	height: 2rem;

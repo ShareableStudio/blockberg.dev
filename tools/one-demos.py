@@ -21,6 +21,7 @@ INTRO = {
     'content': 'For what you have to tell: icons, questions, people and the years in between.',
     'creative': 'For what you have to show. Drag, turn, open and scroll: these are the real Floes.',
     'marketing': 'For what you offer: a first impression, prices, and the people who recommend you.',
+    'advanced': 'For what people remember: fly through a picture, or let a story pile up. These are the real Floes.',
 }
 
 

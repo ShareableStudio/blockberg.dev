@@ -143,7 +143,7 @@ if (!calm) {
 	};
 	const rising = new IntersectionObserver((entries) => entries.filter((entry) => entry.isIntersecting)
 		.forEach(({ target }, index) => reveal(target, Math.min(index, 4) * 70)), { rootMargin: '0px 0px -8% 0px' });
-	document.querySelectorAll('.head, .night-head, .tour, .under, .card, .examples h2, .examples .lead, .shots a, .say, .berg, .ways h2, .two > div, .ask > div').forEach((part) => {
+	document.querySelectorAll('.head, .night-head, .tour, .pile, .under, .card, .examples h2, .examples .lead, .shots a, .say, .berg, .ways h2, .two > div, .ask > div').forEach((part) => {
 		if (part.getBoundingClientRect().top > innerHeight) {
 			part.classList.add('waits');
 			rising.observe(part);

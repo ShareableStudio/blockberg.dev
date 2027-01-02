@@ -19,3 +19,8 @@
 .demo-site :is(.wp-block-button:not(.is-style-outline) .wp-block-button__link, .wp-block-floe-modal__open, .wp-block-floe-contact-form button) { border: 1.5px solid #111; border-radius: 10px; background: #111; color: #fff; font-weight: 600; }
 .demo-site :is(.wp-block-floe-pricing-plan, .wp-block-floe-testimonial):not(.has-background, .has-image) { background: #fff; }
 .blockberg-content .demo-site > .wp-block-floe-modal { max-width: var(--blockberg-max-wide); }
+/* Several examples of one Floe, each with a title and a sentence */
+.blockberg-content .demo-site > :is(h2, h2 + p):not(:only-child) { max-width: var(--blockberg-max-wide); }
+.blockberg-content .demo-site > h2 + p { margin-block-start: .5rem; }
+.blockberg-content .demo-site > h2 + p + [class*="wp-block-floe"] { margin-block-start: clamp(1.5rem, 3vw, 2.25rem); }
+.blockberg-content .demo-site > [class*="wp-block-floe"] + h2 { margin-block-start: clamp(4rem, 8vw, 7rem); }

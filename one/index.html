@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Blockberg One: your editor can build this</title>
-<meta name="description" content="Blockberg One adds 22 ready pieces of a page to your editor, from pricing tables to scroll stories. For WordPress, Drupal, Laravel, Symfony, Yii3 and plain PHP. Free and open source.">
+<meta name="description" content="Blockberg One adds 24 ready pieces of a page to your editor, from pricing tables to scroll stories. For WordPress, Drupal, Laravel, Symfony, Yii3 and plain PHP. Free and open source.">
 <link rel="canonical" href="https://blockberg.dev/one/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://blockberg.dev/one/">
 <meta property="og:title" content="Blockberg One: your editor can build this">
-<meta property="og:description" content="22 ready pieces of a page for your editor, each with its own switch. For WordPress, Drupal, Laravel, Symfony, Yii3 and plain PHP. Free and open source.">
+<meta property="og:description" content="24 ready pieces of a page for your editor, each with its own switch. For WordPress, Drupal, Laravel, Symfony, Yii3 and plain PHP. Free and open source.">
 <meta property="og:image" content="https://blockberg.dev/one/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
@@ -18,12 +18,14 @@
 <link rel="preload" href="../fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../fonts/fonts.css?v=f39c7487">
 <link rel="stylesheet" href="../code.css?v=dd09f48d">
+<link rel="stylesheet" href="assets/advanced/card-stack.css?v=693d3418">
 <link rel="stylesheet" href="assets/advanced/guided-tour.css?v=7211a24c">
-<link rel="stylesheet" href="one.css?v=2b703a7c">
+<link rel="stylesheet" href="one.css?v=e3b94915">
 <link rel="stylesheet" href="footer.css?v=80cd6d22">
 <script src="../code.js?v=1d0a5192" defer></script>
+<script src="assets/advanced/card-stack-view.js?v=f475a231" type="module"></script>
 <script src="assets/advanced/guided-tour-view.js?v=f4c4b94a" type="module"></script>
-<script src="one.js?v=990d82a9" defer></script>
+<script src="one.js?v=a2f0383e" defer></script>
 <script type="speculationrules">{"prerender":[{"where":{"href_matches":"/one/*"},"eagerness":"moderate"}]}</script>
 </head>
 <body>
@@ -41,7 +43,7 @@
 <h1 class="wall"><span class="course"><span class="word">Your editor</span> <span class="brick k-view" aria-hidden="true"><img src="assets/images/summer.svg" alt=""><img src="assets/images/dawn.svg" alt=""><img src="assets/images/night.svg" alt=""></span><span class="brick k-count" aria-hidden="true"><b></b></span></span>
 <span class="course"><span class="brick k-turn" aria-hidden="true"><i><svg class="i" viewBox="0 0 24 24"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></i><i><svg class="i" viewBox="0 0 24 24"><path d="M3 15h18l-3 5H6zM12 3v10M12 4l6 8h-6"/></svg></i></span><span class="word">can build this</span><span class="brick k-dots" aria-hidden="true"><i></i><i></i><i></i></span></span></h1>
 <div class="intro">
-<div><p>Blockberg One adds 22 Floes to your editor: ready pieces of a page, from pricing tables to scroll stories. Drag the handle to see one page without them, and with them.</p></div>
+<div><p>Blockberg One adds 24 Floes to your editor: ready pieces of a page, from pricing tables to scroll stories. Drag the handle to see one page without them, and with them.</p></div>
 <p class="get"><a class="btn" href="https://github.com/ShareableStudio/blockberg-one/releases/latest/download/blockberg.zip">Download for WordPress</a><a href="#frameworks">Install with Composer</a></p>
 </div>
 <ul class="fits" aria-label="Made for"><li><a href="#wordpress">WordPress</a></li><li><a href="#drupal">Drupal</a></li><li><a href="#laravel">Laravel</a></li><li><a href="#symfony">Symfony</a></li><li><a href="#yii3">Yii3</a></li><li><a href="#php">Your own PHP app</a></li></ul>
@@ -73,9 +75,10 @@
 <main>
 <section class="night" id="advanced">
 <div class="in air">
-<div class="night-head"><h2>Next: Floes your visitors can play with</h2>
-<div><p>Advanced is our second Collection. Its first Floe, Guided Tour, takes one large picture and flies through it, from place to place. You choose the places and write the texts.</p>
-<p class="state">In development, so it is not in the download yet. Here you can try it first.</p></div></div>
+<div class="night-head"><h2>New: Floes your visitors can play with</h2>
+<div><p>Advanced is our second Collection. It starts with Guided Tour, which flies through one large picture from place to place, and Card Stack, which piles up a story while you scroll.</p>
+<p class="state">In the WordPress plugin. For a PHP app: <code>composer require blockberg/one-advanced</code>. Not in the Drupal module yet.</p></div></div>
+<h3 class="floe-name"><a href="advanced/#guided-tour">Guided Tour</a></h3>
 <div class="tour"><div class="wp-block-floe-guided-tour alignwide" data-start-label="Start the tour" data-previous-label="Back" data-next-label="Next" data-whole-label="Whole image"><div class="wp-block-floe-guided-tour__stage"><img class="wp-block-floe-guided-tour__image" src="assets/images/ice-hotel.svg" alt="A hotel inside an iceberg at night, cut open to show its rooms"/></div><div class="wp-block-floe-guided-tour__stops"><div class="wp-block-floe-tour-stop" data-x="79" data-y="64" data-zoom="3.6"><h3 class="wp-block-heading">Arrive by boat</h3>
 <p>The last boat leaves the harbour at 16:00. Someone waits for you on the jetty.</p>
 </div>
@@ -92,10 +95,24 @@
 <p>The roof is made of glass. We wake you when the sky turns green.</p>
 </div>
 </div></div></div>
-<p class="whole"><a href="ice-hotel/">See it in a whole page</a></p>
-<div class="under"><h3>Still under the ice</h3><p>Five more are coming soon. Point at one, or tap it, to melt a hole and peek.</p></div>
+<p class="whole"><a href="ice-hotel/">See Guided Tour in a whole page</a></p>
+<h3 class="floe-name"><a href="advanced/#card-stack">Card Stack</a></h3>
+<div class="pile"><div class="wp-block-floe-card-stack alignwide is-style-table"><div class="wp-block-floe-stack-card has-image is-image-behind"><img loading="lazy" class="wp-block-floe-stack-card__image" src="assets/images/summer.svg" alt="A red cabin at a fjord in summer"/><div class="wp-block-floe-stack-card__text"><h3 class="wp-block-heading">June</h3>
+<p>Light until eleven. Nobody goes to bed.</p>
+</div></div>
+<div class="wp-block-floe-stack-card has-image is-image-behind"><img loading="lazy" class="wp-block-floe-stack-card__image" src="assets/images/dawn.svg" alt="A fjord at dawn"/><div class="wp-block-floe-stack-card__text"><h3 class="wp-block-heading">October</h3>
+<p>Fog in the morning, mushrooms at noon.</p>
+</div></div>
+<div class="wp-block-floe-stack-card has-image is-image-behind"><img loading="lazy" class="wp-block-floe-stack-card__image" src="assets/images/night.svg" alt="Northern lights over a fjord"/><div class="wp-block-floe-stack-card__text"><h3 class="wp-block-heading">December</h3>
+<p>The lights come when you stop waiting.</p>
+</div></div>
+<div class="wp-block-floe-stack-card has-image is-image-behind"><img loading="lazy" class="wp-block-floe-stack-card__image" src="assets/images/winter.svg" alt="A fjord in the snow"/><div class="wp-block-floe-stack-card__text"><h3 class="wp-block-heading">February</h3>
+<p>Three metres of snow, and one shovel.</p>
+</div></div>
+</div></div>
+<p class="whole"><a href="advanced/">See all styles of both</a></p>
+<div class="under"><h3>Still under the ice</h3><p>Four more are coming soon. Point at one, or tap it, to melt a hole and peek.</p></div>
 <ul class="ices">
-<li class="card ice"><div class="v v-stack" aria-hidden="true"><div><img class="scene" src="assets/images/summer.svg" alt="" loading="lazy"><b>Summer</b></div><div><img class="scene" src="assets/images/dawn.svg" alt="" loading="lazy"><b>Autumn</b></div><div><img class="scene" src="assets/images/night.svg" alt="" loading="lazy"><b>Winter</b></div><i class="frost"></i></div><h4>Card Stack <span>Coming soon</span></h4><p>Scroll, and the story piles up like a deck of cards.</p></li>
 <li class="card ice"><div class="v v-living" aria-hidden="true"><i class="glow g1"></i><i class="glow g2"></i><i class="glow g3"></i><div><b>The sky</b><b>is moving</b></div><i class="frost"></i></div><h4>Living Hero <span>Coming soon</span></h4><p>A first screen with light that moves, in the colours of your site.</p></li>
 <li class="card ice"><div class="v v-time" aria-hidden="true"><img class="scene" src="assets/images/winter.svg" alt="" loading="lazy"><img class="scene" src="assets/images/dawn.svg" alt="" loading="lazy"><img class="scene" src="assets/images/summer.svg" alt="" loading="lazy"><div class="rail"><i></i></div><i class="frost"></i></div><h4>Time Slider <span>Coming soon</span></h4><p>One place, many moments. Drag through a whole year.</p></li>
 <li class="card ice"><div class="v v-journey" aria-hidden="true"><svg viewBox="0 0 900 270"><path class="way" pathLength="1" d="M0 190C90 190 110 80 210 80s120 120 220 120 130-130 230-130 130 90 240 90"/><g><circle cx="210" cy="80" r="15"/><circle cx="430" cy="200" r="15"/><circle cx="660" cy="70" r="15"/></g></svg><i class="frost"></i></div><h4>Journey <span>Coming soon</span></h4><p>You scroll down, and the road runs sideways.</p></li>
@@ -106,7 +123,7 @@
 
 <section class="floes" id="floes">
 <div class="in air">
-<div class="head"><h2>22 Floes to try</h2>
+<div class="head"><h2>And 22 Floes for every day</h2>
 <div class="filter" role="group" aria-label="Show a Group of Floes"><button type="button" aria-pressed="true" data-show="">All</button><button type="button" aria-pressed="false" data-show="creative">Creative</button><button type="button" aria-pressed="false" data-show="marketing">Marketing</button><button type="button" aria-pressed="false" data-show="content">Content</button></div></div>
 <ul class="cards" id="cards">
 <li class="card big" data-group="creative" id="before-after"><div class="v v-before-after" aria-hidden="true"><img class="scene" src="assets/images/winter.svg" alt="" loading="lazy"><div class="top-layer"><img class="scene" src="assets/images/summer.svg" alt="" loading="lazy"></div><i class="bar"></i></div><h3><a href="creative/#before-after">Before &amp; After</a></h3><p>Two pictures and a handle to drag.</p></li>
@@ -288,7 +305,7 @@ return ['essential' =&gt; ['groups' =&gt; [
 <div class="foot-main">
 <div><a class="foot-logo" href="./"><img src="../logo-one-light.svg" alt="Blockberg One" width="267" height="44"></a>
 <p class="foot-say">Ready pieces of a page, for the editor you already use.</p></div>
-<nav aria-labelledby="foot-floes"><h2 id="foot-floes">Floes</h2><ul><li><a href="content/">Content</a></li><li><a href="creative/">Creative</a></li><li><a href="marketing/">Marketing</a></li><li><a href="#advanced">Advanced, in development</a></li></ul></nav>
+<nav aria-labelledby="foot-floes"><h2 id="foot-floes">Floes</h2><ul><li><a href="content/">Content</a></li><li><a href="creative/">Creative</a></li><li><a href="marketing/">Marketing</a></li><li><a href="advanced/">Advanced</a></li></ul></nav>
 <nav aria-labelledby="foot-examples"><h2 id="foot-examples">Examples</h2><ul><li><a href="cabins/">Cabins at a fjord</a></li><li><a href="studio/">A design studio</a></li><li><a href="conference/">A conference</a></li></ul></nav>
 <nav aria-labelledby="foot-blockberg"><h2 id="foot-blockberg">Blockberg</h2><ul><li><a href="../">The editor</a></li><li><a href="../demo/">Try the editor</a></li><li><a href="../#media">Blockberg Media</a></li><li><a href="https://github.com/ShareableStudio/blockberg-one">One on GitHub</a></li></ul></nav>
 </div>
