@@ -44,7 +44,7 @@ def write(page):
     logo = ('<a class="frame-logo" href="../"><img src="../../logo-one-light.svg" alt="Blockberg One" width="243" height="40"></a>')
     if is_group:
         jump = ''.join(f'<a href="#{floe["name"]}">{html.escape(floe["title"])}</a>' for floe in groups[page['name']]['floes'])
-        top = (f'<header class="frame-top"><div class="frame-in frame-bar">{logo}<span class="frame-badge">Coming soon</span><nav aria-label="Groups">{links("group", page)}</nav></div>\n'
+        top = (f'<header class="frame-top"><div class="frame-in frame-bar">{logo}<nav aria-label="Groups">{links("group", page)}</nav></div>\n'
                f'<div class="frame-in frame-title"><h1>{title}</h1><p>{sentence}</p></div></header>\n'
                f'<nav class="frame-jump" aria-label="Floes on this page"><div class="frame-in">{jump}</div></nav>')
         name = f'{title} Floes: Blockberg One'
