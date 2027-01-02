@@ -3772,11 +3772,12 @@ var p0 = {
 		this.saving = r.catch(() => void 0), this.replace(await r);
 	}
 	async editImage(e, t, n = !1) {
-		let r = await this.api.editImage(e.id, t, n);
-		await this.load(), this.chooseChanged(e, r);
+		let { folder: r } = this, i = await this.api.editImage(e.id, t, n);
+		await this.load(), this.folder === r && this.chooseChanged(e, i);
 	}
 	async show(e) {
-		await this.load(), this.chosen = e;
+		let { folder: t } = this;
+		await this.load(), this.folder === t && (this.chosen = e);
 	}
 	chooseChanged(e, t) {
 		this.asked === e.id && (this.asked = t.id), this.chosen.length < 2 && (this.chosen = [t]);
@@ -3829,18 +3830,19 @@ var g0 = class {
 		this.done = 0, this.failed = [];
 	}
 	async run() {
-		let e = [], t = "";
-		for (let n = this.queue.shift(); n !== void 0; n = this.queue.shift()) {
-			t = n.folder, this.current = n.file.name, this.waiting = this.queue.length, this.percent = 0;
+		let e = /* @__PURE__ */ new Map();
+		for (let t = this.queue.shift(); t !== void 0; t = this.queue.shift()) {
+			this.current = t.file.name, this.waiting = this.queue.length, this.percent = 0;
 			try {
-				e.push(await this.api.upload(n.folder, n.file, (e) => {
+				let n = await this.api.upload(t.folder, t.file, (e) => {
 					this.percent = e;
-				})), this.done++;
+				});
+				e.set(t.folder, [...e.get(t.folder) ?? [], n]), this.done++;
 			} catch (e) {
-				this.fail(n.file.name, e);
+				this.fail(t.file.name, e);
 			}
 		}
-		this.current = "", e.length > 0 && this.onFinished(t, e);
+		this.current = "", e.forEach((e, t) => this.onFinished(t, e));
 	}
 };
 function _0(e, t, n) {
