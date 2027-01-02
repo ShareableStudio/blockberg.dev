@@ -224,7 +224,9 @@ $one = new One([new Essential('/one-essential')], Settings::fromArray(require 'c
 &lt;link rel="stylesheet" href="&lt;?= htmlspecialchars($file) ?&gt;"&gt;
 &lt;?php } ?&gt;
 
-&lt;?= Blockberg\Core\Blockberg::render($content, $one-&gt;registry()) ?&gt;
+&lt;div class="blockberg-content"&gt;
+  &lt;?= Blockberg\Core\Blockberg::render($content, $one-&gt;registry()) ?&gt;
+&lt;/div&gt;
 
 &lt;?php foreach ($one-&gt;pageAssets()-&gt;scripts($content) as $file) { ?&gt;
 &lt;script type="module" src="&lt;?= htmlspecialchars($file) ?&gt;"&gt;&lt;/script&gt;

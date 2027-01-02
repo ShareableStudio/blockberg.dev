@@ -19,7 +19,7 @@ const FW = [
   { name: 'Laravel', needs: 'Laravel 13, PHP 8.4 to 8.6',
     install: 'composer require blockberg/laravel\nphp artisan vendor:publish --tag=blockberg-assets\nphp artisan storage:link',
     form: '<form method="post" action="{{ route(\'posts.update\', $post) }}">\n    @csrf\n    <x-blockberg::editor name="content"\n        :value="old(\'content\', $post->content)" />\n    <button>Save</button>\n</form>',
-    show: '<link rel="stylesheet"\n    href="{{ asset(\'vendor/blockberg/frontend.css\') }}">\n\n@blockberg($html)' },
+    show: '<link rel="stylesheet"\n    href="{{ asset(\'vendor/blockberg/frontend.css\') }}">\n\n@blockberg($post->content)' },
   { name: 'Symfony', needs: 'Symfony 8, PHP 8.4 to 8.6',
     install: 'composer require blockberg/symfony\nphp bin/console assets:install public',
     form: 'use Blockberg\\Symfony\\Form\\BlockbergType;\n\n$builder->add(\'content\', BlockbergType::class);',
@@ -35,7 +35,7 @@ const FW = [
   { name: 'Plain PHP', needs: 'PHP 8.2 to 8.6, the editor from npm or a CDN',
     install: 'composer require blockberg/core',
     form: '<link rel="stylesheet"\n    href="https://cdn.jsdelivr.net/npm/@blockberg/editor@1.3.0/dist/blockberg.css">\n<script\n    src="https://cdn.jsdelivr.net/npm/@blockberg/editor@1.3.0/dist/blockberg.min.js">' + S + '\n\n<textarea id="content" name="content"></textarea>\n<script>\n  Blockberg.init(document.getElementById(\'content\'));\n' + S,
-    show: 'use Blockberg\\Core\\Blockberg;\n\necho Blockberg::render($post->content);' },
+    show: '<link rel="stylesheet"\n    href="https://cdn.jsdelivr.net/npm/@blockberg/editor@1.3.0/dist/frontend.css">\n\n<div class="blockberg-content">\n    <?= Blockberg\\Core\\Blockberg::render($post->content) ?>\n</div>' },
 ];
 const FILES = [
   {

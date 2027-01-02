@@ -136,7 +136,8 @@ The demo of the editor: a page about Blockberg, opened in Blockberg. sw.js plays
 <!-- wp:code -->
 <pre class="wp-block-code"><code>use Blockberg\Core\Blockberg;
 
-echo Blockberg::render( $content );</code></pre>
+echo '&lt;div class="blockberg-content"&gt;'
+	. Blockberg::render( $content ) . '&lt;/div&gt;';</code></pre>
 <!-- /wp:code --></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns --></div>
