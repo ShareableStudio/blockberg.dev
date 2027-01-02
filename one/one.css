@@ -110,8 +110,28 @@ nav a{padding:10px 0}
 /* Advanced: the night under the page. Guided Tour and Card Stack are the real ones; what comes next is frozen in. */
 @property --melt{syntax:'<length>';inherits:true;initial-value:0px}
 .night{position:relative;margin-top:112px;background:linear-gradient(#050b1e 55%,#0d3553);color:#fff}
-.night-head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px 56px;align-items:end}
-.night-head p{color:#d8e9f5}.night-head .state{margin-top:14px;color:#ffc857;font-weight:600}
+/* The title is a wall again, and its two blocks do what the Floes do. */
+.play{display:grid;gap:.12em;font-size:min(9.100vw,118px);line-height:1;letter-spacing:-.06em}
+.line{display:flex;align-items:center;gap:.14em;height:1em}.line>span:not(.brick2){flex:none;line-height:.94;white-space:nowrap}
+.brick2{position:relative;flex:1 1 0;min-width:0;height:1em;border-radius:.14em}
+.k-fly{overflow:hidden;background:#0b2239;box-shadow:0 0 0 1.5px #ffffff2e}
+.k-fly img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.k-pile img{position:absolute;inset:0;width:100%;height:100%;border:.035em solid #fff;border-radius:.09em;object-fit:cover;object-position:30% 72%;box-shadow:0 .04em .2em #050b1e80}
+.k-pile img:nth-child(1){rotate:-4deg;scale:.92}.k-pile img:nth-child(2){rotate:3deg;scale:.92}.k-pile img:nth-child(3){rotate:-1.200deg;scale:.92}
+@media (prefers-reduced-motion:no-preference){
+.night-head.plays .k-fly img{animation:fly 9s .5s cubic-bezier(.5,0,.3,1) both}
+.night-head.plays .k-pile img{animation:land .8s calc(var(--k)*.55s + .5s) cubic-bezier(.25,1.250,.45,1) backwards}
+.k-pile img:nth-child(1){--k:0}.k-pile img:nth-child(2){--k:1}.k-pile img:nth-child(3){--k:2}
+}
+@keyframes fly{0%,8%{transform:none}28%,38%{transform:scale(4.200) translate(14%,-8%)}58%,68%{transform:scale(4.200) translate(-3%,-1%)}100%{transform:none}}
+@keyframes land{from{opacity:0;transform:translateY(-120%) rotate(-16deg)}40%{opacity:1}}
+.meet{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px 72px;align-items:start;margin-top:44px;font-size:20px}
+.meet p{max-width:30em;color:#d8e9f5}
+.take{display:grid;grid-template-columns:auto auto;gap:14px 12px;align-items:stretch}
+.take .btn{display:grid;place-items:center;margin:0;padding:0 22px;background:#fff;color:#0b2239;font-size:17px;text-decoration:none}.take .btn:hover{background:#ffc857}
+.cmd{position:relative;min-width:0;border-radius:10px;background:#0b2844}
+.cmd pre{margin:0 54px 0 0;padding:16px 0 16px 18px;overflow-x:auto;color:#d8e9f5;font:600 15px/1.5 'JetBrains Mono',monospace}.cmd .copy{top:11px;right:12px;background:#163b5e}.cmd .copy:hover{background:#fff}
+.take .state{grid-column:1/-1;max-width:none;width:0;min-width:100%;font-size:16px}
 .floe-name{margin-top:56px;font-size:clamp(26px,2.800vw,36px);line-height:1.1;letter-spacing:-.03em}.whole+.floe-name{margin-top:96px}.floe-name a{text-decoration:none}.floe-name a:hover{text-decoration:underline;text-decoration-color:#ff6b4a;text-decoration-thickness:3px;text-underline-offset:6px}
 .tour,.pile{margin-top:22px}.pile+.whole{margin-top:40px}
 .tour h3{font-size:24px}.tour .wp-block-floe-tour-stop p{margin-top:10px;font-size:17px}
@@ -142,8 +162,10 @@ nav a{padding:10px 0}
 .v-chart i:not(.frost){flex:1;height:var(--h);border-radius:7px 7px 0 0;background:#5fb0dd;transform:scaleY(.25);transform-origin:50% 100%;transition:transform .8s cubic-bezier(.3,1.300,.5,1)}
 .v-chart i:nth-child(1){--h:34%}.v-chart i:nth-child(2){--h:46%}.v-chart i:nth-child(3){--h:40%}.v-chart i:nth-child(4){--h:62%}.v-chart i:nth-child(5){--h:58%}.v-chart i:nth-child(6){--h:80%}.v-chart i:nth-child(7){--h:96%;background:#ffc857}
 .on .v-chart i:not(.frost){transform:none}.on .v-chart i:nth-child(3){transition-delay:.12s}.on .v-chart i:nth-child(5){transition-delay:.24s}.on .v-chart i:nth-child(7){transition-delay:.4s}
-@media (max-width:960px){.night{margin-top:80px}.night-head{grid-template-columns:minmax(0,1fr)}.under{margin-top:72px}}
-@media (max-width:640px){.ices{grid-template-columns:minmax(0,1fr);gap:36px}.ice .v{height:240px}.night .tour{margin-inline:calc(-1*clamp(20px,5vw,72px))}.night .tour .is-live{border-radius:0}}
+@media (max-width:1180px){.meet{grid-template-columns:minmax(0,1fr)}.take{justify-content:start}}
+@media (max-width:760px){.take{grid-template-columns:minmax(0,1fr);justify-content:stretch}.take .btn{min-height:54px}}
+@media (max-width:960px){.night{margin-top:80px}.under{margin-top:72px}}
+@media (max-width:640px){.play{font-size:13.200vw}.play .line{flex-wrap:wrap;height:auto;row-gap:.16em}.play .line>span:not(.brick2){flex:0 0 100%;height:1em}.play .brick2{flex-basis:100%;height:1.700em}.play .line:last-child .brick2{order:1;height:1.500em}.meet{margin-top:30px}.cmd pre{padding-left:14px;font-size:min(13px,3.100vw)}.ices{grid-template-columns:minmax(0,1fr);gap:36px}.ice .v{height:240px}.night .tour{margin-inline:calc(-1*clamp(20px,5vw,72px))}.night .tour .is-live{border-radius:0}}
 
 /* The Floes. Pointing at one plays it; each plays once when it comes into view. */
 .floes{background:none}

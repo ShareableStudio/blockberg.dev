@@ -52,6 +52,21 @@ document.querySelectorAll('.ice .v').forEach((view) => ['pointerdown', 'pointerm
 	view.style.setProperty('--fy', clientY - top + 'px');
 })));
 
+// The two blocks in the title of Advanced play when they come into view, and again when you point at them.
+const nightHead = document.querySelector('.night-head');
+const play = () => {
+	nightHead.classList.remove('plays');
+	void nightHead.offsetWidth;
+	nightHead.classList.add('plays');
+};
+new IntersectionObserver(([{ isIntersecting }], watcher) => {
+	if (isIntersecting) {
+		watcher.disconnect();
+		play();
+	}
+}, { threshold: 0.4 }).observe(nightHead);
+nightHead.querySelectorAll('.brick2').forEach((brick) => brick.addEventListener('pointerenter', play));
+
 const list = document.getElementById('cards');
 let last;
 // What is under the cards slides to its new place.
