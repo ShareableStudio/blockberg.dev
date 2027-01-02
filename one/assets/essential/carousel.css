@@ -1,0 +1,132 @@
+/**
+ * This file is part of Blockberg One.
+ *
+ * @copyright 2027 Shareable.Studio
+ * @author    Yang <yang@shareable.studio>
+ * @link      https://blockberg.dev
+ * @license   MIT (see LICENSE)
+ */
+
+.wp-block-floe-carousel {
+	--floe-slides: 1;
+	--floe-gap: 1rem;
+	container-type: inline-size;
+	min-width: min(100%, 15rem);
+}
+
+/* Scrolls by itself: a swipe, a trackpad and the keyboard work without a script. */
+.wp-block-floe-carousel__slides {
+	display: flex;
+	gap: var(--floe-gap);
+	overflow-x: auto;
+	overscroll-behavior-x: contain;
+	scroll-snap-type: x mandatory;
+}
+
+.is-live > .wp-block-floe-carousel__slides {
+	scrollbar-width: none;
+}
+
+.wp-block-floe-carousel__slides > .wp-block-floe-slide {
+	box-sizing: border-box;
+	display: flex;
+	flex: none;
+	flex-direction: column;
+	width: calc((100% - var(--floe-gap) * (var(--floe-slides) - 1)) / var(--floe-slides));
+	margin: 0;
+	overflow: hidden;
+	border-radius: 1.25rem;
+	scroll-snap-align: start;
+}
+
+.wp-block-floe-slide:not(.has-background) {
+	background: color-mix(in srgb, currentColor 7%, transparent);
+}
+
+@container (min-width: 36rem) {
+	.shows-2 > .wp-block-floe-carousel__slides,
+	.shows-3 > .wp-block-floe-carousel__slides,
+	.shows-4 > .wp-block-floe-carousel__slides {
+		--floe-slides: 2;
+	}
+}
+
+@container (min-width: 54rem) {
+	.shows-3 > .wp-block-floe-carousel__slides {
+		--floe-slides: 3;
+	}
+
+	.shows-4 > .wp-block-floe-carousel__slides {
+		--floe-slides: 4;
+	}
+}
+
+.wp-block-floe-slide__image {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 3 / 2;
+	object-fit: cover;
+}
+
+.shows-1 .wp-block-floe-slide__image {
+	aspect-ratio: 2;
+}
+
+.wp-block-floe-slide__text {
+	padding: 1.5rem;
+}
+
+.wp-block-floe-slide__text > :first-child {
+	margin-top: 0;
+}
+
+.wp-block-floe-slide__text > :last-child {
+	margin-bottom: 0;
+}
+
+/* A slide with only an image. */
+.has-image > .wp-block-floe-slide__text:not(:has(> *)) {
+	display: none;
+}
+
+.wp-block-floe-carousel__bar {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	margin-top: 1rem;
+}
+
+.wp-block-floe-carousel__bar > span {
+	flex: 1;
+	height: 2px;
+	margin-inline-end: 1rem;
+	background: linear-gradient(currentColor, currentColor) no-repeat var(--floe-at, 0%) 0 / var(--floe-part, 100%) 100%, color-mix(in srgb, currentColor 20%, transparent);
+}
+
+.wp-block-floe-carousel__bar > button {
+	display: grid;
+	width: 3rem;
+	height: 3rem;
+	padding: 0;
+	place-items: center;
+	border: 1.5px solid currentColor;
+	border-radius: 50%;
+	background: transparent;
+	color: inherit;
+	cursor: pointer;
+}
+
+.wp-block-floe-carousel__bar > button:disabled {
+	opacity: 0.35;
+	cursor: default;
+}
+
+.wp-block-floe-carousel__bar > button:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 3px;
+}
+
+[dir="rtl"] .wp-block-floe-carousel__bar svg {
+	transform: scaleX(-1);
+}

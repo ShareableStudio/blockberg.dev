@@ -1,0 +1,58 @@
+/**
+ * This file is part of Blockberg One.
+ *
+ * @copyright 2027 Shareable.Studio
+ * @author    Yang <yang@shareable.studio>
+ * @link      https://blockberg.dev
+ * @license   MIT (see LICENSE)
+ */
+
+/*
+ * An effect that a site can switch on, for all its buttons: they rise a little under the mouse, and take on some of the
+ * colour of their text.
+ */
+.wp-block-button .wp-block-button__link {
+	position: relative;
+	overflow: clip;
+	box-shadow: 0 0.5rem 1.125rem -0.5rem rgb(0 0 0 / 0);
+}
+
+.wp-block-button .wp-block-button__link::after {
+	content: "";
+	position: absolute;
+	inset: -0.25rem;
+	background: currentColor;
+	opacity: 0;
+	pointer-events: none;
+}
+
+@media (hover: hover) {
+	.wp-block-button .wp-block-button__link:hover {
+		box-shadow: 0 0.5rem 1.125rem -0.5rem rgb(0 0 0 / 0.45);
+	}
+
+	.wp-block-button .wp-block-button__link:hover::after {
+		opacity: 0.16;
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.wp-block-button .wp-block-button__link {
+		transition: translate 0.3s cubic-bezier(0.2, 0.8, 0.3, 1), box-shadow 0.3s;
+	}
+
+	.wp-block-button .wp-block-button__link::after {
+		transition: opacity 0.3s ease-in-out;
+	}
+
+	@media (hover: hover) {
+		.wp-block-button .wp-block-button__link:hover {
+			translate: 0 -0.1875rem;
+		}
+	}
+
+	.wp-block-button .wp-block-button__link:active {
+		translate: 0;
+		transition-duration: 0.08s;
+	}
+}

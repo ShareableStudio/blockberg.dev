@@ -1,0 +1,158 @@
+/**
+ * This file is part of Blockberg One.
+ *
+ * @copyright 2027 Shareable.Studio
+ * @author    Yang <yang@shareable.studio>
+ * @link      https://blockberg.dev
+ * @license   MIT (see LICENSE)
+ */
+
+.wp-block-floe-logo-list {
+	--floe-logo-height: 3rem;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1.5rem 2.5rem;
+	align-items: center;
+	justify-content: center;
+}
+
+.wp-block-floe-logo-list.is-small {
+	--floe-logo-height: 2rem;
+}
+
+.wp-block-floe-logo-list.is-large {
+	--floe-logo-height: 4.5rem;
+}
+
+.wp-block-floe-logo-list > .wp-block-image {
+	margin: 0;
+}
+
+/* A place where no logo was chosen. In the editor it has no img yet. */
+.wp-block-floe-logo-list > .wp-block-image:has(img:not([src])) {
+	display: none;
+}
+
+/*
+ * The same place in the editor: as high as a logo, until it is selected and shows its buttons. Those only come when it
+ * is wide enough.
+ */
+.wp-block-floe-logo-list > .wp-block-image .components-placeholder.has-illustration {
+	min-width: 11rem;
+}
+
+.wp-block-floe-logo-list > .wp-block-image:not(.is-selected) .components-placeholder.has-illustration {
+	height: var(--floe-logo-height);
+	min-height: 0;
+	overflow: hidden;
+}
+
+/* One height for all. A size that was set on one image does not count here. */
+.wp-block-floe-logo-list .wp-block-image img {
+	width: auto !important;
+	height: var(--floe-logo-height) !important;
+	max-width: 12rem;
+	object-fit: contain;
+}
+
+.wp-block-floe-logo-list.is-gray img {
+	filter: grayscale(1);
+	opacity: 0.7;
+	transition: filter 0.2s, opacity 0.2s;
+}
+
+.wp-block-floe-logo-list.is-gray .wp-block-image:is(:hover, :focus-within) img {
+	filter: none;
+	opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.wp-block-floe-logo-list.is-gray img {
+		transition: none;
+	}
+}
+
+/* The belt of logo-list-view.js. It stops under the mouse, while a link in it has the focus, and with its button. */
+.wp-block-floe-logo-list.is-running {
+	position: relative;
+	display: block;
+}
+
+.wp-block-floe-logo-list__view {
+	display: flex;
+	align-items: center;
+	overflow: hidden;
+	mask-image: linear-gradient(90deg, transparent, #000 10% 90%, transparent);
+}
+
+.wp-block-floe-logo-list__belt {
+	display: flex;
+	flex: none;
+	gap: 4rem;
+	align-items: center;
+	padding-inline-end: 4rem;
+	animation: floe-belt var(--floe-belt-time) linear infinite;
+}
+
+.wp-block-floe-logo-list__belt:dir(rtl) {
+	animation-direction: reverse;
+	translate: 100%;
+}
+
+.wp-block-floe-logo-list__belt > .wp-block-image {
+	flex: none;
+	margin: 0;
+}
+
+.wp-block-floe-logo-list.is-running:is(.is-stopped, :hover, :focus-within) .wp-block-floe-logo-list__belt {
+	animation-play-state: paused;
+}
+
+.wp-block-floe-logo-list__stop {
+	position: absolute;
+	z-index: 1;
+	top: 50%;
+	inset-inline-end: 0.5rem;
+	translate: 0 -50%;
+	box-sizing: border-box;
+	width: 2rem;
+	height: 2rem;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: #1e1e1e;
+	color: #fff;
+	cursor: pointer;
+}
+
+/* Two bars, or a triangle once it is stopped. */
+.wp-block-floe-logo-list__stop::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(90deg, currentColor 36%, transparent 0 64%, currentColor 0) center / 0.7rem 0.75rem no-repeat;
+}
+
+.wp-block-floe-logo-list__stop[aria-pressed="true"]::before {
+	background: currentColor;
+	clip-path: polygon(39% 30%, 72% 50%, 39% 70%);
+}
+
+.wp-block-floe-logo-list__stop:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
+	outline-color: #1e1e1e;
+}
+
+/* With a mouse it only shows when it is needed. A finger can't point at it first, so there it always shows. */
+@media (hover: hover) {
+	.wp-block-floe-logo-list:not(:hover, :focus-within, .is-stopped) > .wp-block-floe-logo-list__stop {
+		opacity: 0;
+	}
+}
+
+@keyframes floe-belt {
+	to {
+		transform: translateX(-100%);
+	}
+}

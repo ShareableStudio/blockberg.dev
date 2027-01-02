@@ -1,0 +1,21 @@
+/**
+ * This file is part of Blockberg One.
+ *
+ * @copyright 2027 Shareable.Studio
+ * @author    Yang <yang@shareable.studio>
+ * @link      https://blockberg.dev
+ * @license   MIT (see LICENSE)
+ */
+
+@font-face { font-family: Geist; font-weight: 100 900; font-display: swap; src: url(../fonts/geist-latin.woff2) format("woff2"); }
+
+/* The colours of blockberg.dev/one: light and quiet, so that the Floes stand out */
+.demo-group { background: #f3f5f7; color: #0b2239; font: 17px/1.6 Geist, system-ui, sans-serif; }
+.demo-floe + .demo-floe { border-top: 1.5px solid #c3ced7; }
+.demo-floe > header h2 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 650; line-height: 1.08; letter-spacing: -.03em; }
+.demo-floe > header p { max-width: 36em; font-size: 1.15rem; }
+.demo-settings { color: #3d566b; }
+.demo-site :is(h1, h2, h3) { line-height: 1.12; letter-spacing: -.025em; }
+.demo-site :is(.wp-block-button:not(.is-style-outline) .wp-block-button__link, .wp-block-floe-modal__open, .wp-block-floe-contact-form button) { border: 1.5px solid #111; border-radius: 10px; background: #111; color: #fff; font-weight: 600; }
+.demo-site :is(.wp-block-floe-pricing-plan, .wp-block-floe-testimonial):not(.has-background, .has-image) { background: #fff; }
+.blockberg-content .demo-site > .wp-block-floe-modal { max-width: var(--blockberg-max-wide); }

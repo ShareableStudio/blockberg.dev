@@ -1,0 +1,39 @@
+/**
+ * This file is part of Blockberg One.
+ *
+ * @copyright 2027 Shareable.Studio
+ * @author    Yang <yang@shareable.studio>
+ * @link      https://blockberg.dev
+ * @license   MIT (see LICENSE)
+ */
+
+.wp-block-floe-numbers {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr));
+	gap: 2rem;
+}
+
+.wp-block-floe-numbers > .wp-block-floe-number {
+	container-type: inline-size;
+	margin: 0;
+}
+
+.wp-block-floe-number__value,
+.wp-block-floe-number__label {
+	display: block;
+}
+
+.wp-block-floe-number__value {
+	/* As big as its place allows: a number never breaks over two lines. */
+	font-size: clamp(2rem, 28cqi, 6rem);
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+	letter-spacing: -0.05em;
+	line-height: 1.05;
+	white-space: nowrap;
+}
+
+.wp-block-floe-number__label {
+	margin-top: 0.25rem;
+	opacity: 0.8;
+}

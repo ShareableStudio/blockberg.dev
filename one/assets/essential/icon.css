@@ -1,0 +1,15 @@
+/**
+ * This file is part of Blockberg One.
+ *
+ * @copyright 2027 Shareable.Studio
+ * @author    Yang <yang@shareable.studio>
+ * @link      https://blockberg.dev
+ * @license   MIT (see LICENSE)
+ */
+
+/* Apps often make every svg a block, which would undo the alignment. */
+.wp-block-floe-icon svg {
+	display: inline-block;
+	max-width: 100%;
+	vertical-align: middle;
+}

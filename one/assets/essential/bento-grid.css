@@ -1,0 +1,119 @@
+/**
+ * This file is part of Blockberg One.
+ *
+ * @copyright 2027 Shareable.Studio
+ * @author    Yang <yang@shareable.studio>
+ * @link      https://blockberg.dev
+ * @license   MIT (see LICENSE)
+ */
+
+/* The number of columns follows the width of the grid itself, not of the screen: it can be in a narrow text. */
+.wp-block-floe-bento-grid {
+	container-type: inline-size;
+}
+
+.wp-block-floe-bento-grid__cells {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	grid-auto-rows: minmax(12rem, auto);
+	grid-auto-flow: dense;
+	gap: 1rem;
+}
+
+.wp-block-floe-bento-grid__cells > .wp-block-floe-bento-cell {
+	position: relative;
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+	gap: 0.5rem;
+	max-width: none;
+	margin: 0;
+	padding: 1.5rem;
+	overflow: hidden;
+	border-radius: 1.25rem;
+	isolation: isolate;
+}
+
+.wp-block-floe-bento-cell:not(.has-background) {
+	background: color-mix(in srgb, currentColor 7%, transparent);
+}
+
+/* A theme gives its links a colour for its own background, not for that of a cell. */
+.wp-block-floe-bento-cell:is(.has-text-color, .has-image) :is(p, h2, h3, h4, li) a {
+	color: inherit;
+}
+
+.wp-block-floe-bento-cell.is-from-top {
+	justify-content: flex-start;
+}
+
+.wp-block-floe-bento-cell.is-apart {
+	justify-content: space-between;
+}
+
+.wp-block-floe-bento-cell > :not(.wp-block-floe-bento-cell__image) {
+	margin-block: 0;
+}
+
+.wp-block-floe-bento-cell > .wp-block-floe-bento-cell__image {
+	position: absolute;
+	z-index: -2;
+	inset: 0;
+	width: 100%;
+	max-width: none;
+	height: 100%;
+	margin: 0;
+	object-fit: cover;
+}
+
+/* The text stays readable on any image. */
+.wp-block-floe-bento-cell.has-image {
+	color: #fff;
+}
+
+.wp-block-floe-bento-cell.has-image::before {
+	content: "";
+	position: absolute;
+	z-index: -1;
+	inset: 0;
+	background: linear-gradient(rgb(0 0 0 / 0.05) 35%, rgb(0 0 0 / 0.75));
+}
+
+.wp-block-floe-bento-cell.has-image.is-from-top::before {
+	background: linear-gradient(rgb(0 0 0 / 0.75), rgb(0 0 0 / 0.05) 65%);
+}
+
+.wp-block-floe-bento-cell.has-image.is-apart::before {
+	background: rgb(0 0 0 / 0.5);
+}
+
+@container (min-width: 30rem) {
+	.wp-block-floe-bento-grid__cells {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.wp-block-floe-bento-grid__cells > :is(.is-wide, .is-large) {
+		grid-column: span 2;
+	}
+
+	.wp-block-floe-bento-grid__cells > :is(.is-tall, .is-large) {
+		grid-row: span 2;
+	}
+}
+
+@container (min-width: 52rem) {
+	.wp-block-floe-bento-grid__cells {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.wp-block-floe-bento-cell__image {
+		transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+	}
+
+	.wp-block-floe-bento-cell:hover > .wp-block-floe-bento-cell__image {
+		transform: scale(1.05);
+	}
+}

@@ -1,0 +1,123 @@
+/**
+ * This file is part of Blockberg One.
+ *
+ * @copyright 2027 Shareable.Studio
+ * @author    Yang <yang@shareable.studio>
+ * @link      https://blockberg.dev
+ * @license   MIT (see LICENSE)
+ */
+
+.wp-block-floe-modal__open {
+	display: inline-block;
+	width: fit-content;
+	cursor: pointer;
+	list-style: none;
+}
+
+.wp-block-floe-modal__open::-webkit-details-marker {
+	display: none;
+}
+
+/* For a page without a theme that gives buttons a look. */
+:where(.wp-block-floe-modal__open) {
+	padding: 0.667em 1.333em;
+	border-radius: 0.5rem;
+	background: #1e1e1e;
+	color: #fff;
+}
+
+.wp-block-floe-modal[open] > .wp-block-floe-modal__content,
+.wp-block-floe-modal.block-editor-block-list__block > .wp-block-floe-modal__content {
+	margin-top: 1rem;
+	padding: 1.5rem;
+	border: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+	border-radius: 1rem;
+}
+
+/* The window. It has its own colours: what is around the button can be dark. */
+.wp-block-floe-modal__window {
+	box-sizing: border-box;
+	width: min(40rem, 100vw - 2rem);
+	max-width: none;
+	max-height: calc(100dvh - 2rem);
+	/* Not the space that the page puts between its parts. */
+	margin: auto !important;
+	padding: clamp(1.5rem, 5vw, 2.5rem);
+	overflow: auto;
+	overscroll-behavior: contain;
+	border: 0;
+	border-radius: 1.25rem;
+	background: #fff;
+	box-shadow: 0 1.5rem 5rem rgb(0 0 0 / 0.35);
+	color: #1e1e1e;
+}
+
+.wp-block-floe-modal__window::backdrop {
+	background: rgb(0 0 0 / 0.6);
+}
+
+.wp-block-floe-modal__content > :first-child {
+	margin-top: 0;
+}
+
+.wp-block-floe-modal__window > .wp-block-floe-modal__content > :first-child {
+	padding-inline-end: 2.5rem;
+}
+
+.wp-block-floe-modal__content > :last-child {
+	margin-bottom: 0;
+}
+
+.wp-block-floe-modal__close {
+	position: absolute;
+	top: 1rem;
+	right: 1rem;
+	display: grid;
+	width: 2.75rem;
+	height: 2.75rem;
+	padding: 0;
+	place-items: center;
+	border: 0;
+	border-radius: 50%;
+	background: #f0f0f0;
+	color: #1e1e1e;
+	cursor: pointer;
+}
+
+.wp-block-floe-modal__close:hover {
+	background: #ddd;
+}
+
+html:has(.wp-block-floe-modal__window[open]) {
+	overflow: hidden;
+	scrollbar-gutter: stable;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.wp-block-floe-modal__window,
+	.wp-block-floe-modal__window::backdrop {
+		opacity: 0;
+		transition: opacity 0.25s, translate 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), display 0.3s allow-discrete, overlay 0.3s allow-discrete;
+	}
+
+	.wp-block-floe-modal__window {
+		translate: 0 1.5rem;
+	}
+
+	.wp-block-floe-modal__window[open],
+	.wp-block-floe-modal__window[open]::backdrop {
+		opacity: 1;
+		translate: none;
+	}
+
+	@starting-style {
+		.wp-block-floe-modal__window[open],
+		.wp-block-floe-modal__window[open]::backdrop {
+			opacity: 0;
+		}
+
+		.wp-block-floe-modal__window[open] {
+			translate: 0 1.5rem;
+		}
+	}
+}

@@ -1,0 +1,82 @@
+/**
+ * This file is part of Blockberg One.
+ *
+ * @copyright 2027 Shareable.Studio
+ * @author    Yang <yang@shareable.studio>
+ * @link      https://blockberg.dev
+ * @license   MIT (see LICENSE)
+ */
+
+/* Without an image yet, or while it loads. */
+.wp-block-cover:is(.floe-hero, .floe-drift) {
+	background-color: #071a2c;
+}
+
+/* In a preview there is no screen to be as high as. */
+.block-editor-block-preview__content-iframe .wp-block-cover:is(.floe-hero, .floe-drift) {
+	min-height: 620px !important;
+}
+
+/*
+ * As the page scrolls, the image of a hero draws back into a frame, and that of a call to action drifts. Only where the browser can do it without a script, for
+ * people who don't mind movement, and not in the editor, where they must hold still.
+ */
+@media (prefers-reduced-motion: no-preference) {
+	@supports (animation-timeline: view()) and (animation-range: exit) {
+		.wp-block-cover.floe-hero:not(.block-editor-block-list__block) {
+			view-timeline: --floe-hero;
+			animation: floe-hero-frame linear both;
+			animation-timeline: --floe-hero;
+			animation-range: exit 0% exit 70%;
+		}
+
+		.wp-block-cover.floe-hero:not(.block-editor-block-list__block) > .wp-block-cover__image-background {
+			animation: floe-hero-image linear both;
+			animation-timeline: --floe-hero;
+			animation-range: exit 0% exit 100%;
+		}
+
+		/* Higher than its place, so it has room to drift. */
+		.wp-block-cover.floe-drift:not(.block-editor-block-list__block) {
+			view-timeline: --floe-drift;
+		}
+
+		.wp-block-cover.floe-drift:not(.block-editor-block-list__block) > .wp-block-cover__image-background {
+			inset-block: -12%;
+			height: 124%;
+			max-height: none;
+			animation: floe-drift linear both;
+			animation-timeline: --floe-drift;
+		}
+	}
+}
+
+@keyframes floe-hero-frame {
+	from {
+		clip-path: inset(0 0 0 0 round 0);
+	}
+
+	to {
+		clip-path: inset(0 4% 0 4% round 2rem);
+	}
+}
+
+@keyframes floe-hero-image {
+	from {
+		transform: scale(1);
+	}
+
+	to {
+		transform: scale(1.15);
+	}
+}
+
+@keyframes floe-drift {
+	from {
+		transform: translateY(-8%);
+	}
+
+	to {
+		transform: translateY(8%);
+	}
+}

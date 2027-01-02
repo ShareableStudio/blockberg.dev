@@ -1,0 +1,34 @@
+/**
+ * This file is part of Blockberg One.
+ *
+ * @copyright 2027 Shareable.Studio
+ * @author    Yang <yang@shareable.studio>
+ * @link      https://blockberg.dev
+ * @license   MIT (see LICENSE)
+ */
+
+/* What all demos share: widths, space between sections, and the frame of a Floe on the page of its Group */
+.blockberg-content .demo.is-layout-constrained,
+.blockberg-content .demo .is-layout-constrained { --blockberg-max: 720px; --blockberg-max-wide: 1160px; }
+.demo { --wp--style--block-gap: 1.5rem; overflow-wrap: break-word; }
+.blockberg-content .demo > * { margin-block: 0; }
+.demo > section { scroll-margin-top: 1rem; }
+
+/* Titles and texts start at the same edge as the wide Floes below them */
+.blockberg-content .demo > section.is-layout-constrained > :is(h1, h2, p, .wp-block-buttons, .wp-block-floe-faq, .wp-block-floe-timeline, .wp-block-floe-modal) { max-width: var(--blockberg-max-wide); }
+.blockberg-content .demo > section > p { box-sizing: border-box; padding-inline-end: max(0px, 100% - 38rem); }
+.blockberg-content .demo > section > h2 + :not(p) { margin-block-start: clamp(2rem, 4vw, 3.25rem); }
+.blockberg-content .demo > section > p + [class*="wp-block-floe"] { margin-block-start: clamp(2rem, 4vw, 3.25rem); }
+.demo :is(h1, h2, h3) { text-wrap: balance; }
+.demo a:not(.wp-block-button__link) { color: inherit; }
+/* On an image, the button is white whatever the colour of the others */
+.blockberg-content .demo :is(.wp-block-cover, .wp-block-floe-pricing-plan.has-image) .wp-block-button .wp-block-button__link { border-color: #fff; }
+.blockberg-content .demo .wp-block-floe-pricing-plan.has-image .wp-block-button .wp-block-button__link { background: #fff; color: #111; }
+.demo :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+
+.demo-floe { padding-block: clamp(3.5rem, 8vw, 6.5rem); scroll-margin-top: 1rem; }
+.demo-floe > header, .demo-settings { box-sizing: border-box; max-width: calc(1160px + 2 * clamp(1.25rem, 5vw, 3rem)); margin: 0 auto; padding-inline: clamp(1.25rem, 5vw, 3rem); }
+.demo-floe > header h2, .demo-floe > header p { margin: 0; }
+.demo-floe > header p { margin-top: .6rem; }
+.demo-floe > .blockberg-content { margin-block: clamp(2rem, 4vw, 3rem) 1.5rem; }
+.blockberg-content .demo-site > :not(.alignfull) { box-sizing: border-box; width: calc(100% - 2 * clamp(1.25rem, 5vw, 3rem)); }

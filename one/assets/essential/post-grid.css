@@ -1,0 +1,105 @@
+/**
+ * This file is part of Blockberg One.
+ *
+ * @copyright 2027 Shareable.Studio
+ * @author    Yang <yang@shareable.studio>
+ * @link      https://blockberg.dev
+ * @license   MIT (see LICENSE)
+ */
+
+.wp-block-floe-post-grid {
+	container-type: inline-size;
+	min-width: min(100%, 15rem);
+}
+
+.wp-block-floe-post-grid__posts {
+	display: grid;
+	gap: 2.5rem 1.5rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+@container (min-width: 36rem) {
+	.wp-block-floe-post-grid:not(.has-1-columns) > .wp-block-floe-post-grid__posts {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@container (min-width: 54rem) {
+	.wp-block-floe-post-grid.has-3-columns > .wp-block-floe-post-grid__posts {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+
+	.wp-block-floe-post-grid.has-4-columns > .wp-block-floe-post-grid__posts {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+}
+
+/* The whole card leads to the post: the link in its title covers it. */
+.wp-block-floe-post-grid__post {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+	min-width: 0;
+	margin: 0;
+}
+
+.wp-block-floe-post-grid__post-image {
+	display: block;
+	width: 100%;
+	height: auto;
+	margin-bottom: 0.5rem;
+	aspect-ratio: 3 / 2;
+	border-radius: 1.25rem;
+	background: color-mix(in srgb, currentColor 8%, transparent);
+	object-fit: cover;
+}
+
+.wp-block-floe-post-grid__post-date {
+	font-size: 0.9375rem;
+	opacity: 0.75;
+}
+
+.wp-block-floe-post-grid__post > .wp-block-floe-post-grid__post-title {
+	margin: 0;
+	font-size: 1.375rem;
+	line-height: 1.25;
+	overflow-wrap: break-word;
+}
+
+.wp-block-floe-post-grid__post-title > a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.wp-block-floe-post-grid__post-title > a::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+}
+
+.wp-block-floe-post-grid__post:hover a {
+	text-decoration: underline;
+	text-decoration-thickness: 0.08em;
+	text-underline-offset: 0.15em;
+}
+
+.wp-block-floe-post-grid__post:focus-within {
+	border-radius: 1.25rem;
+	outline: 2px solid currentColor;
+	outline-offset: 6px;
+}
+
+.wp-block-floe-post-grid__post-title > a:focus-visible {
+	outline: 0;
+}
+
+.wp-block-floe-post-grid__post > .wp-block-floe-post-grid__post-excerpt {
+	display: -webkit-box;
+	margin: 0;
+	overflow: hidden;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 3;
+}

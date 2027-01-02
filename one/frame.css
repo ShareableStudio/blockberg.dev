@@ -1,0 +1,36 @@
+/* The frame around the demos. Its names start with "frame", so that it does not touch the Floes. */
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:#f3f5f7}
+/* From page to page (each page switches it on itself, in its head): the bar stays, the line under the current Group slides, and the rest fades. */
+::view-transition-group(*){animation-duration:.35s;animation-timing-function:cubic-bezier(.3,0,.1,1)}
+::view-transition-old(root){animation-duration:.16s}
+::view-transition-new(root){animation:page-in .38s .06s cubic-bezier(.2,.7,.2,1) both}
+@keyframes page-in{from{opacity:0;transform:translateY(14px)}}
+
+.frame-in{box-sizing:border-box;max-width:calc(1160px + 2*clamp(20px,5vw,48px));margin:0 auto;padding:0 clamp(20px,5vw,48px)}
+.frame-top,.frame-jump,.frame-note{color:#0b2239;font:500 16px/1.5 Geist,system-ui,sans-serif}
+.frame-logo{display:inline-block}.frame-logo img{display:block;margin-left:-5px}
+.frame-bar,.frame-note .frame-in{display:flex;flex-wrap:wrap;align-items:center;gap:4px 28px}
+.frame-bar{padding-top:18px;padding-bottom:18px}
+.frame-bar .frame-logo{margin-right:auto}
+.frame-top a,.frame-note a{color:inherit}
+.frame-top nav,.frame-note nav{display:flex;flex-wrap:wrap;gap:0 24px}
+.frame-top nav a,.frame-note nav a{padding:10px 0}
+.frame-bar{view-transition-name:frame-bar}.frame-note{view-transition-name:frame-note}
+.frame-top nav a,.frame-note nav a{position:relative;text-decoration:none}
+.frame-top nav a::after,.frame-note nav a::after{content:'';position:absolute;right:0;bottom:7px;left:0;height:3px;border-radius:2px;background:#ff6b4a;transform:scaleX(0);transform-origin:0 50%;transition:transform .25s}
+:is(.frame-top,.frame-note) nav a:is(:hover,[aria-current])::after{transform:none}
+:is(.frame-top,.frame-note) nav [aria-current]::after{view-transition-name:frame-line}
+.frame-title{padding-top:36px;padding-bottom:40px}
+.frame-title h1{margin:0;font-size:clamp(50px,7.5vw,98px);font-weight:700;line-height:.96;letter-spacing:-.055em}
+.frame-title p{max-width:33em;margin:24px 0 0;font-size:20px;font-weight:400}
+.frame-jump{position:sticky;z-index:20;top:0;border:solid #c3ced7;border-width:1.5px 0;background:#fff}
+.frame-jump .frame-in{display:flex;gap:26px;overflow-x:auto;scrollbar-width:none}
+.frame-jump a{flex:none;padding:16px 0;color:inherit;text-decoration:none}
+.frame-jump a:hover{text-decoration:underline;text-decoration-color:#ff6b4a;text-decoration-thickness:3px;text-underline-offset:5px}
+.frame-note{border-bottom:4px solid #ff6b4a;background:#fff;font-size:15px}
+.frame-note .frame-in{max-width:none;padding-top:10px;padding-bottom:10px;padding-left:24px;padding-right:24px}
+.frame-note p{flex:1 1 320px;margin:0;font-weight:400}
+.frame-note .frame-logo img{width:182px;height:30px}
+:is(.frame-top,.frame-jump,.frame-note) a:focus-visible{outline:3px solid #2b6fa3;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.frame-top nav a::after,.frame-note nav a::after{transition:none}}

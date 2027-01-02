@@ -1,0 +1,58 @@
+/**
+ * This file is part of Blockberg One.
+ *
+ * @copyright 2027 Shareable.Studio
+ * @author    Yang <yang@shareable.studio>
+ * @link      https://blockberg.dev
+ * @license   MIT (see LICENSE)
+ */
+
+.wp-block-floe-team {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
+	gap: 2rem 1.25rem;
+}
+
+.wp-block-floe-team > .wp-block-floe-team-member {
+	max-width: none;
+	margin: 0;
+}
+
+/* Around the photo, which grows a little under the mouse. */
+.wp-block-floe-team-member__frame {
+	display: block;
+	overflow: hidden;
+	margin-bottom: 1rem;
+	border-radius: 1.25rem;
+	aspect-ratio: 4 / 5;
+}
+
+.wp-block-floe-team-member__image {
+	display: block;
+	width: 100%;
+	max-width: none;
+	height: 100%;
+	margin: 0;
+	object-fit: cover;
+}
+
+.wp-block-floe-team-member > .wp-block-floe-team-member__name {
+	margin: 0;
+	font-size: 1.25rem;
+	line-height: 1.3;
+}
+
+.wp-block-floe-team-member > .wp-block-floe-team-member__role {
+	margin: 0.25rem 0 0;
+	opacity: 0.75;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.wp-block-floe-team-member__image {
+		transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+	}
+
+	.wp-block-floe-team-member:hover .wp-block-floe-team-member__image {
+		transform: scale(1.05);
+	}
+}

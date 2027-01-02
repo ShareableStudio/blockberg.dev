@@ -1,0 +1,133 @@
+/**
+ * This file is part of Blockberg One.
+ *
+ * @copyright 2027 Shareable.Studio
+ * @author    Yang <yang@shareable.studio>
+ * @link      https://blockberg.dev
+ * @license   MIT (see LICENSE)
+ */
+
+.wp-block-floe-flip-cards {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+	gap: 1rem;
+}
+
+/* In the editor, and where the script doesn't run: the back is under the front. */
+.wp-block-floe-flip-cards > .wp-block-floe-flip-card {
+	display: grid;
+	grid-template-rows: 1fr auto;
+	gap: 0.5rem;
+	max-width: none;
+	margin: 0;
+}
+
+.wp-block-floe-flip-card__front,
+.wp-block-floe-flip-card__back {
+	position: relative;
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	padding: 1.5rem;
+	overflow: hidden;
+	border-radius: 1.25rem;
+	background: color-mix(in srgb, currentColor 8%, transparent);
+}
+
+.wp-block-floe-flip-card__front {
+	justify-content: flex-end;
+	min-height: 16rem;
+	isolation: isolate;
+}
+
+.wp-block-floe-flip-card__back {
+	justify-content: center;
+}
+
+.wp-block-floe-flip-card__back > :first-child {
+	margin-top: 0;
+}
+
+.wp-block-floe-flip-card__back > :last-child {
+	margin-bottom: 0;
+}
+
+.wp-block-floe-flip-card__image {
+	position: absolute;
+	z-index: -2;
+	inset: 0;
+	width: 100%;
+	max-width: none;
+	height: 100%;
+	margin: 0;
+	object-fit: cover;
+}
+
+/* The title stays readable on any image. */
+.has-image > .wp-block-floe-flip-card__front {
+	color: #fff;
+}
+
+.has-image > .wp-block-floe-flip-card__front::before {
+	content: "";
+	position: absolute;
+	z-index: -1;
+	inset: 0;
+	background: linear-gradient(rgb(0 0 0 / 0.05) 40%, rgb(0 0 0 / 0.75));
+}
+
+.wp-block-floe-flip-card__front > .wp-block-floe-flip-card__title {
+	margin: 0;
+	color: inherit;
+	font-size: 1.5rem;
+	line-height: 1.2;
+}
+
+/* With the script: front and back in one place, as high as the higher of the two. */
+.is-live > .wp-block-floe-flip-card {
+	grid-template-rows: none;
+	gap: 0;
+	min-height: 20rem;
+	perspective: 75rem;
+}
+
+.is-live > * > :is(.wp-block-floe-flip-card__front, .wp-block-floe-flip-card__back) {
+	grid-area: 1 / 1;
+	backface-visibility: hidden;
+}
+
+.is-live > * > .wp-block-floe-flip-card__back {
+	transform: rotateY(180deg);
+}
+
+.is-live > :is(.is-turned, :has(.wp-block-floe-flip-card__back :focus-visible)) > .wp-block-floe-flip-card__front {
+	transform: rotateY(-180deg);
+}
+
+.is-live > :is(.is-turned, :has(.wp-block-floe-flip-card__back :focus-visible)) > .wp-block-floe-flip-card__back {
+	transform: none;
+}
+
+.wp-block-floe-flip-card__turn {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	padding: 0;
+	border: 0;
+	border-radius: inherit;
+	background: none;
+	cursor: pointer;
+}
+
+.wp-block-floe-flip-card__turn:focus-visible {
+	outline: 3px solid currentColor;
+	outline-offset: -6px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.is-live > * > :is(.wp-block-floe-flip-card__front, .wp-block-floe-flip-card__back) {
+		transition: transform 0.7s cubic-bezier(0.3, 0.7, 0.2, 1);
+	}
+}

@@ -1,0 +1,152 @@
+/**
+ * This file is part of Blockberg One.
+ *
+ * @copyright 2027 Shareable.Studio
+ * @author    Yang <yang@shareable.studio>
+ * @link      https://blockberg.dev
+ * @license   MIT (see LICENSE)
+ */
+
+/* In the editor, and where the script doesn't run: the images beside each other, each with its text. */
+.wp-block-floe-image-accordion {
+	container-type: inline-size;
+}
+
+.wp-block-floe-image-accordion__panels {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
+	gap: 0.75rem;
+}
+
+.wp-block-floe-image-accordion__panels > .wp-block-floe-image-panel {
+	position: relative;
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+	min-height: 20rem;
+	max-width: none;
+	margin: 0;
+	padding: 1.5rem;
+	overflow: hidden;
+	border-radius: 1.25rem;
+	isolation: isolate;
+}
+
+.wp-block-floe-image-panel.has-image {
+	color: #fff;
+}
+
+.wp-block-floe-image-panel > .wp-block-floe-image-panel__image {
+	position: absolute;
+	z-index: -2;
+	inset: 0;
+	width: 100%;
+	max-width: none;
+	height: 100%;
+	margin: 0;
+	object-fit: cover;
+}
+
+/* The text stays readable on any image. */
+.wp-block-floe-image-panel.has-image::before {
+	content: "";
+	position: absolute;
+	z-index: -1;
+	inset: 0;
+	background: linear-gradient(rgb(0 0 0 / 0.05) 40%, rgb(0 0 0 / 0.75));
+}
+
+.wp-block-floe-image-panel > .wp-block-floe-image-panel__title {
+	margin: 0;
+	color: inherit;
+	font-size: 1.5rem;
+	line-height: 1.2;
+}
+
+.wp-block-floe-image-panel > .wp-block-floe-image-panel__text {
+	margin: 0.5rem 0 0;
+}
+
+/* With the script one image is open. On a narrow place they are under each other. */
+.is-live > .wp-block-floe-image-accordion__panels {
+	display: flex;
+	flex-direction: column;
+}
+
+.is-live .wp-block-floe-image-panel {
+	height: 4.5rem;
+	min-height: 0;
+}
+
+.is-live .wp-block-floe-image-panel.is-open {
+	height: 20rem;
+}
+
+.is-live .wp-block-floe-image-panel:not(.is-open) > .wp-block-floe-image-panel__text {
+	display: none;
+}
+
+.wp-block-floe-image-panel__open {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	padding: 0;
+	border: 0;
+	border-radius: inherit;
+	background: none;
+	cursor: pointer;
+}
+
+.wp-block-floe-image-panel__open:focus-visible {
+	outline: 3px solid #fff;
+	outline-offset: -6px;
+}
+
+/* Out of the way of a link in the text. */
+.is-open > .wp-block-floe-image-panel__open {
+	pointer-events: none;
+}
+
+@container (min-width: 44rem) {
+	.is-live > .wp-block-floe-image-accordion__panels {
+		flex-direction: row;
+		height: 30rem;
+	}
+
+	.is-live .wp-block-floe-image-panel,
+	.is-live .wp-block-floe-image-panel.is-open {
+		flex: 1 1 0;
+		min-width: 0;
+		height: auto;
+	}
+
+	.is-live .wp-block-floe-image-panel.is-open {
+		flex-grow: 6;
+	}
+
+	.is-live .wp-block-floe-image-panel:not(.is-open) > .wp-block-floe-image-panel__title {
+		align-self: center;
+		max-height: 100%;
+		writing-mode: vertical-rl;
+		rotate: 180deg;
+		white-space: nowrap;
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.is-live .wp-block-floe-image-panel {
+		transition: flex-grow 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), height 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+	}
+
+	.is-live .is-open > :is(.wp-block-floe-image-panel__title, .wp-block-floe-image-panel__text) {
+		animation: floe-panel 0.5s 0.15s both;
+	}
+}
+
+@keyframes floe-panel {
+	from {
+		opacity: 0;
+	}
+}

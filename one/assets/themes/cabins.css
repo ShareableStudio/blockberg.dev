@@ -1,0 +1,19 @@
+/**
+ * This file is part of Blockberg One.
+ *
+ * @copyright 2027 Shareable.Studio
+ * @author    Yang <yang@shareable.studio>
+ * @link      https://blockberg.dev
+ * @license   MIT (see LICENSE)
+ */
+
+/* Cabins at a fjord: one old-fashioned serif, cold green, and the red of the boathouse */
+@font-face { font-family: "Young Serif"; font-weight: 400; font-display: swap; src: url(../fonts/young-serif-latin-400-normal.woff2) format("woff2"); }
+
+.demo-cabins { background: #fff; color: #0d2b33; font: 1.125rem/1.65 Charter, "Bitstream Charter", Cambria, Georgia, serif; }
+.demo-cabins :is(h1, h2, h3) { font-family: "Young Serif", Georgia, serif; font-weight: 400; line-height: 1.1; letter-spacing: -.01em; }
+.demo-cabins > section > h2, .demo-cabins .wp-block-column h2 { font-size: clamp(2.1rem, 4.6vw, 3.6rem); }
+.demo-cabins .wp-block-floe-number__value { font-family: "Young Serif", Georgia, serif; font-weight: 400; }
+.demo-cabins :is(.wp-block-button:not(.is-style-outline) .wp-block-button__link, .wp-block-floe-modal__open, .wp-block-floe-contact-form button) { border-radius: 4px; background: #b83a26; border: 2px solid #b83a26; color: #fff; }
+.demo-cabins .wp-block-floe-pricing-plan { background: #fff; }
+.blockberg-content .demo-cabins #about > .wp-block-floe-numbers { margin-block-start: clamp(3rem, 6vw, 5rem); }

@@ -1,0 +1,21 @@
+/**
+ * This file is part of Blockberg One.
+ *
+ * @copyright 2027 Shareable.Studio
+ * @author    Yang <yang@shareable.studio>
+ * @link      https://blockberg.dev
+ * @license   MIT (see LICENSE)
+ */
+
+/* A conference by the sea: tall narrow letters like the numbers on a ship, two blues and the yellow of a buoy */
+@font-face { font-family: "Big Shoulders"; font-weight: 100 900; font-display: swap; src: url(../fonts/big-shoulders-latin-wght-normal.woff2) format("woff2"); }
+
+.demo-conference { background: #fff; color: #07145c; font: 1.0625rem/1.6 "Helvetica Neue", Helvetica, Arial, sans-serif; }
+.demo-conference :is(h1, h2, h3) { font-family: "Big Shoulders", Impact, sans-serif; font-weight: 800; line-height: .95; letter-spacing: 0; }
+.demo-conference section > h2 { font-size: clamp(2.75rem, 7vw, 5.5rem); }
+.demo-conference h3 { font-size: 1.85rem; }
+.demo-conference :is(.wp-block-floe-countdown__clock b, .wp-block-floe-countdown__clock strong) { font-family: "Big Shoulders", Impact, sans-serif; font-weight: 800; }
+.demo-conference .wp-block-button:not(.is-style-outline) .wp-block-button__link { border: 2px solid #1238d6; border-radius: 0; background: #1238d6; color: #fff; font-weight: 700; }
+@media (min-width: 1000px) {
+	.demo-conference #speakers .wp-block-floe-team { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}

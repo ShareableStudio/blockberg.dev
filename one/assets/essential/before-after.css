@@ -1,0 +1,111 @@
+/**
+ * This file is part of Blockberg One.
+ *
+ * @copyright 2027 Shareable.Studio
+ * @author    Yang <yang@shareable.studio>
+ * @link      https://blockberg.dev
+ * @license   MIT (see LICENSE)
+ */
+
+.wp-block-floe-before-after {
+	--floe-line: 50%;
+	box-sizing: border-box;
+	position: relative;
+	margin-inline: 0;
+	overflow: hidden;
+	border-radius: 0.75rem;
+	isolation: isolate;
+	/* A finger that moves up or down still scrolls the page. */
+	touch-action: pan-y;
+}
+
+/* The first image gives the height, the second covers it from the line on. */
+.wp-block-floe-before-after > img {
+	display: block;
+	width: 100%;
+	max-width: none;
+	height: auto;
+	margin: 0;
+}
+
+.wp-block-floe-before-after > img + img {
+	position: absolute;
+	inset: 0;
+	height: 100%;
+	object-fit: cover;
+	clip-path: inset(0 0 0 var(--floe-line));
+}
+
+.wp-block-floe-before-after:has(> img + img)::before {
+	content: "";
+	position: absolute;
+	z-index: 1;
+	inset-block: 0;
+	left: var(--floe-line);
+	width: 3px;
+	margin-left: -1.5px;
+	background: #fff;
+	box-shadow: 0 0 8px rgb(0 0 0 / 0.35);
+	pointer-events: none;
+}
+
+/* The handle, only where the line can be dragged. */
+.wp-block-floe-before-after:has(> .wp-block-floe-before-after__range)::after {
+	content: "";
+	position: absolute;
+	z-index: 1;
+	top: 50%;
+	left: var(--floe-line);
+	box-sizing: border-box;
+	width: 3rem;
+	height: 3rem;
+	margin: -1.5rem 0 0 -1.5rem;
+	border-radius: 50%;
+	background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231e1e1e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 7l-5 5 5 5M15 7l5 5-5 5'/%3E%3C/svg%3E") center / 1.5rem no-repeat;
+	box-shadow: 0 2px 12px rgb(0 0 0 / 0.35);
+	pointer-events: none;
+}
+
+.wp-block-floe-before-after:has(> .wp-block-floe-before-after__range:focus-visible)::after {
+	outline: 3px solid #1e1e1e;
+	outline-offset: 2px;
+	box-shadow: 0 0 0 7px #fff;
+}
+
+/* Over the whole image, so the line can be taken anywhere. */
+.wp-block-floe-before-after > .wp-block-floe-before-after__range {
+	position: absolute;
+	z-index: 2;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	padding: 0;
+	opacity: 0;
+	cursor: ew-resize;
+	/* The images don't change sides in a language that is read from the right, so the slider doesn't either. */
+	direction: ltr;
+}
+
+.wp-block-floe-before-after__before,
+.wp-block-floe-before-after__after {
+	position: absolute;
+	z-index: 1;
+	bottom: 1rem;
+	max-width: calc(50% - 2rem);
+	padding: 0.25em 0.75em;
+	border-radius: 0.375rem;
+	background: rgb(0 0 0 / 0.65);
+	color: #fff;
+	font-size: 0.9375rem;
+	font-weight: 600;
+	line-height: 1.5;
+}
+
+.wp-block-floe-before-after__before {
+	left: 1rem;
+}
+
+.wp-block-floe-before-after__after {
+	right: 1rem;
+}

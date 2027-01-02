@@ -1,0 +1,73 @@
+/**
+ * This file is part of Blockberg One.
+ *
+ * @copyright 2027 Shareable.Studio
+ * @author    Yang <yang@shareable.studio>
+ * @link      https://blockberg.dev
+ * @license   MIT (see LICENSE)
+ */
+
+.wp-block-floe-countdown {
+	/* The numbers follow its width, which may not become nothing in a row. */
+	container-type: inline-size;
+	min-width: min(100%, 18rem);
+	text-align: center;
+}
+
+.wp-block-floe-countdown__clock {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem;
+	justify-content: center;
+}
+
+.wp-block-floe-countdown__part {
+	box-sizing: border-box;
+	flex: 0 1 9rem;
+	min-width: min-content;
+	padding: 1.25rem 0.5rem;
+	border-radius: 1.25rem;
+	background: color-mix(in srgb, currentColor 8%, transparent);
+}
+
+.wp-block-floe-countdown__part > * {
+	display: block;
+}
+
+.wp-block-floe-countdown__number {
+	min-width: 3.25rem;
+	font-size: clamp(1.75rem, 12cqi - 0.5rem, 4rem);
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+	letter-spacing: -0.04em;
+	line-height: 1.1;
+	white-space: nowrap;
+}
+
+.wp-block-floe-countdown__unit {
+	font-size: 0.9375rem;
+	opacity: 0.8;
+}
+
+.wp-block-floe-countdown > .wp-block-floe-countdown__date {
+	margin: 1rem 0 0;
+}
+
+.wp-block-floe-countdown > .wp-block-floe-countdown__over {
+	margin: 0;
+	font-size: clamp(1.75rem, 4vw, 3rem);
+	font-weight: 600;
+	letter-spacing: -0.02em;
+	line-height: 1.2;
+}
+
+/* The one or the other. In the editor both can be written. */
+.wp-block-floe-countdown:not(.is-over, .block-editor-block-list__block) > .wp-block-floe-countdown__over,
+.wp-block-floe-countdown.is-over > .wp-block-floe-countdown__date {
+	display: none;
+}
+
+.wp-block-floe-countdown.block-editor-block-list__block > .wp-block-floe-countdown__over {
+	margin-top: 1rem;
+	font-size: 1.25rem;
+}

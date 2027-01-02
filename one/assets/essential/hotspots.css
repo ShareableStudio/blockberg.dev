@@ -1,0 +1,130 @@
+/**
+ * This file is part of Blockberg One.
+ *
+ * @copyright 2027 Shareable.Studio
+ * @author    Yang <yang@shareable.studio>
+ * @link      https://blockberg.dev
+ * @license   MIT (see LICENSE)
+ */
+
+.wp-block-floe-hotspots {
+	position: relative;
+}
+
+.wp-block-floe-hotspots > .wp-block-floe-hotspots__image {
+	display: block;
+	width: 100%;
+	height: auto;
+	margin: 0;
+	border-radius: 1.25rem;
+}
+
+/* The middle of the point is where it was put. */
+.wp-block-floe-hotspots > .wp-block-floe-hotspot {
+	position: absolute;
+	width: 2rem;
+	height: 2rem;
+	margin: -1rem 0 0 -1rem;
+}
+
+.wp-block-floe-hotspot[open],
+.wp-block-floe-hotspot.is-selected {
+	z-index: 2;
+}
+
+.wp-block-floe-hotspot__point {
+	position: relative;
+	box-sizing: border-box;
+	display: block;
+	width: 2rem;
+	height: 2rem;
+	border: 0.625rem solid #fff;
+	border-radius: 50%;
+	background: #1e1e1e;
+	box-shadow: 0 0.125rem 0.75rem rgb(0 0 0 / 0.35);
+	cursor: pointer;
+	list-style: none;
+}
+
+.wp-block-floe-hotspot__point::-webkit-details-marker {
+	display: none;
+}
+
+.wp-block-floe-hotspot__point:focus-visible {
+	outline: 3px solid #1e1e1e;
+	outline-offset: 2px;
+}
+
+.wp-block-floe-hotspot__card {
+	position: absolute;
+	top: 2.5rem;
+	left: 0;
+	box-sizing: border-box;
+	width: max-content;
+	max-width: min(16rem, 55vw);
+	padding: 1rem 1.25rem;
+	border-radius: 0.875rem;
+	background: #fff;
+	box-shadow: 0 0.5rem 2rem rgb(0 0 0 / 0.25);
+	color: #1e1e1e;
+	font-size: 1rem;
+	line-height: 1.5;
+}
+
+/* Near the right or the lower edge the card opens to the other side. */
+.wp-block-floe-hotspot.is-right > .wp-block-floe-hotspot__card {
+	right: 0;
+	left: auto;
+}
+
+.wp-block-floe-hotspot.is-low > .wp-block-floe-hotspot__card {
+	top: auto;
+	bottom: 2.5rem;
+}
+
+.wp-block-floe-hotspot__card > * {
+	display: block;
+}
+
+.wp-block-floe-hotspot__text {
+	margin-top: 0.25rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.wp-block-floe-hotspot:not([open], .is-selected) > .wp-block-floe-hotspot__point::after {
+		content: "";
+		position: absolute;
+		inset: -0.625rem;
+		border-radius: 50%;
+		box-shadow: 0 0 0 0.125rem #fff;
+		animation: floe-hotspot 2.4s ease-out 4;
+	}
+
+	.wp-block-floe-hotspot[open] > .wp-block-floe-hotspot__card {
+		animation: floe-hotspot-card 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+	}
+
+	/* The card fades when it closes too. A browser that can't do this closes it at once. */
+	.wp-block-floe-hotspot::details-content {
+		opacity: 0;
+		transition: opacity 0.2s, content-visibility 0.2s allow-discrete;
+	}
+
+	.wp-block-floe-hotspot[open]::details-content {
+		opacity: 1;
+	}
+}
+
+@keyframes floe-hotspot {
+	to {
+		opacity: 0;
+		transform: scale(2);
+	}
+}
+
+@keyframes floe-hotspot-card {
+	from {
+		opacity: 0;
+		transform: translateY(0.5rem);
+	}
+}

@@ -1,0 +1,153 @@
+/**
+ * This file is part of Blockberg One.
+ *
+ * @copyright 2027 Shareable.Studio
+ * @author    Yang <yang@shareable.studio>
+ * @link      https://blockberg.dev
+ * @license   MIT (see LICENSE)
+ */
+
+/* In the editor, and where the script doesn't run: each image beside its text. */
+.wp-block-floe-scroll-story {
+	container-type: inline-size;
+}
+
+.wp-block-floe-scroll-story__steps {
+	display: grid;
+	gap: 3rem;
+}
+
+.wp-block-floe-scroll-story__steps > .wp-block-floe-story-step {
+	display: grid;
+	gap: 1.25rem;
+	max-width: none;
+	margin: 0;
+}
+
+.wp-block-floe-story-step__image {
+	display: block;
+	width: 100%;
+	max-width: none;
+	margin: 0;
+	border-radius: 1.25rem;
+	aspect-ratio: 4 / 3;
+	object-fit: cover;
+}
+
+.wp-block-floe-story-step__text {
+	align-self: center;
+	min-width: 0;
+}
+
+.wp-block-floe-story-step__text > :first-child {
+	margin-top: 0;
+}
+
+@container (min-width: 44rem) {
+	.wp-block-floe-scroll-story__steps > .wp-block-floe-story-step {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+		gap: clamp(2rem, 6cqi, 5rem);
+	}
+
+	.wp-block-floe-story-step__text {
+		order: -1;
+	}
+}
+
+/*
+ * With the script: all images lie on top of each other and stay in place, as high as the whole story. The texts pass by,
+ * beside them on a wide screen and under them on a phone.
+ */
+.wp-block-floe-scroll-story.is-live {
+	--floe-story-top: var(--wp-admin--admin-bar--height, 0px);
+}
+
+.is-live > .wp-block-floe-scroll-story__steps {
+	gap: 0;
+	grid-template-columns: minmax(0, 1fr);
+}
+
+.is-live > .wp-block-floe-scroll-story__steps > .wp-block-floe-story-step {
+	display: contents;
+}
+
+.is-live .wp-block-floe-story-step__image {
+	position: sticky;
+	z-index: 1;
+	top: var(--floe-story-top);
+	grid-column: 1;
+	grid-row: 1 / span var(--floe-story-steps);
+	align-self: start;
+	height: 45vh;
+	border-radius: 0;
+	aspect-ratio: auto;
+	opacity: 0;
+}
+
+.is-live .is-current > .wp-block-floe-story-step__image {
+	opacity: 1;
+}
+
+.is-live .wp-block-floe-story-step__text {
+	grid-column: 1;
+	box-sizing: border-box;
+	align-self: stretch;
+	align-content: center;
+	min-height: 50vh;
+	padding-block: 1.5rem;
+	opacity: 0.35;
+}
+
+.is-live .is-current > .wp-block-floe-story-step__text {
+	opacity: 1;
+}
+
+/* Under the first image, which is over everything else. */
+.is-live .wp-block-floe-story-step:first-child > .wp-block-floe-story-step__text {
+	margin-top: 45vh;
+}
+
+@container (min-width: 44rem) {
+	.is-live > .wp-block-floe-scroll-story__steps {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+		column-gap: clamp(2rem, 6cqi, 5rem);
+	}
+
+	.is-live .wp-block-floe-story-step__image {
+		top: calc(var(--floe-story-top) + 10vh);
+		grid-column: 2;
+		height: 80vh;
+		border-radius: 1.25rem;
+	}
+
+	.is-live .wp-block-floe-story-step__text,
+	.is-live .wp-block-floe-story-step:first-child > .wp-block-floe-story-step__text {
+		min-height: 100vh;
+		margin-top: 0;
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.is-live .wp-block-floe-story-step__image {
+		transform: scale(1.06);
+		transition: opacity 0.8s, transform 1.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+	}
+
+	.is-live .is-current > .wp-block-floe-story-step__image {
+		transform: none;
+	}
+
+	.is-live .wp-block-floe-story-step__text {
+		transition: opacity 0.4s;
+	}
+}
+
+/* Paper doesn't scroll. */
+@media print {
+	.is-live .wp-block-floe-story-step__image,
+	.is-live .wp-block-floe-story-step__text {
+		position: static;
+		grid-row: auto;
+		opacity: 1;
+	}
+}

@@ -1,0 +1,30 @@
+/**
+ * This file is part of Blockberg One.
+ *
+ * @copyright 2027 Shareable.Studio
+ * @author    Yang <yang@shareable.studio>
+ * @link      https://blockberg.dev
+ * @license   MIT (see LICENSE)
+ */
+
+.wp-block-floe-faq .wp-block-accordion-item {
+	border-bottom: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+	padding-block: 0.75rem;
+}
+
+/* While faq-view.js slides an answer open or shut */
+.wp-block-floe-faq .wp-block-accordion-item.is-moving {
+	box-sizing: border-box;
+	overflow: hidden;
+	overflow: clip;
+}
+
+.wp-block-floe-faq .wp-block-accordion-item.is-closing::details-content {
+	content-visibility: visible;
+}
+
+.wp-block-floe-faq .wp-block-accordion-item.is-closing > .wp-block-accordion-panel {
+	display: block !important;
+	margin-block-start: var(--floe-faq-gap) !important;
+	content-visibility: visible !important;
+}

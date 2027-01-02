@@ -1,0 +1,85 @@
+/**
+ * This file is part of Blockberg One.
+ *
+ * @copyright 2027 Shareable.Studio
+ * @author    Yang <yang@shareable.studio>
+ * @link      https://blockberg.dev
+ * @license   MIT (see LICENSE)
+ */
+
+.wp-block-floe-testimonial {
+	box-sizing: border-box;
+	margin-inline: 0;
+}
+
+.wp-block-floe-testimonial blockquote {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	font-size: 1.125em;
+	line-height: 1.6;
+}
+
+.wp-block-floe-testimonial blockquote p {
+	margin: 0;
+}
+
+/* The photo beside two lines: the name, and the role under it. */
+.wp-block-floe-testimonial figcaption {
+	display: grid;
+	grid-template-columns: auto 1fr;
+	align-items: center;
+	margin-top: 1rem;
+}
+
+.wp-block-floe-testimonial figcaption > * {
+	grid-column: 2;
+}
+
+.wp-block-floe-testimonial figcaption > .wp-block-floe-testimonial__photo {
+	grid-column: 1;
+	grid-row: 1 / span 2;
+	box-sizing: border-box;
+	width: 3rem;
+	height: 3rem;
+	margin-inline-end: 0.75rem;
+	border-radius: 50%;
+	object-fit: cover;
+	justify-content: center;
+}
+
+.wp-block-floe-testimonial cite {
+	font-style: normal;
+	font-weight: 600;
+}
+
+/* Without a role, the name is in the middle of the photo. */
+.wp-block-floe-testimonial figcaption > cite:last-child {
+	grid-row: 1 / span 2;
+}
+
+.wp-block-floe-testimonial__role {
+	font-size: 0.875em;
+	opacity: 0.75;
+}
+
+/* The wall: up to three columns, as many as fit. Each testimonial keeps its own height. */
+.wp-block-floe-testimonial-wall {
+	columns: 3 17rem;
+	column-gap: 1rem;
+}
+
+.wp-block-floe-testimonial-wall > .wp-block-floe-testimonial {
+	margin: 0 0 1rem;
+	padding: 1.5rem;
+	border-radius: 1.25rem;
+	break-inside: avoid;
+}
+
+.wp-block-floe-testimonial-wall > .wp-block-floe-testimonial:not(.has-background) {
+	background: color-mix(in srgb, currentColor 7%, transparent);
+}
+
+.wp-block-floe-testimonial-wall figcaption {
+	font-size: 1rem;
+}

@@ -1,0 +1,15 @@
+/**
+ * This file is part of Blockberg One.
+ *
+ * @copyright 2027 Shareable.Studio
+ * @author    Yang <yang@shareable.studio>
+ * @link      https://blockberg.dev
+ * @license   MIT (see LICENSE)
+ */
+
+/* An effect that a site can switch on. Its script gives this class to what is still below the window. */
+@media screen and (prefers-reduced-motion: no-preference) {
+	.floe-fade-up-waits {
+		opacity: 0;
+	}
+}
