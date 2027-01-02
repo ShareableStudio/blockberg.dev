@@ -16,10 +16,12 @@
 <style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../fonts/fonts.css">
-<link rel="stylesheet" href="one.css">
-<link rel="stylesheet" href="footer.css">
-<script src="one.js" defer></script>
+<link rel="stylesheet" href="../fonts/fonts.css?v=f39c7487">
+<link rel="stylesheet" href="../code.css?v=dd09f48d">
+<link rel="stylesheet" href="one.css?v=154725f1">
+<link rel="stylesheet" href="footer.css?v=80cd6d22">
+<script src="../code.js?v=1d0a5192" defer></script>
+<script src="one.js?v=468b25cc" defer></script>
 <script type="speculationrules">{"prerender":[{"where":{"href_matches":"/one/*"},"eagerness":"moderate"}]}</script>
 </head>
 <body>
@@ -130,106 +132,107 @@
 <h2>Install it in WordPress, Drupal or your PHP app</h2>
 <div class="two">
 <div id="wordpress"><h3>The WordPress plugin</h3><p>The Floes join the editor you already use, in the fonts and colours of your theme. You switch them on and off on the Blockberg page of your administration.</p><p>Download the zip file, then upload it under Plugins, Add Plugin.</p><p class="needs">WordPress 7.0 and PHP 8.2, or newer. Only Contact Form needs another plugin: Contact Form 7.</p><p><a class="btn" href="https://github.com/ShareableStudio/blockberg-one/releases/latest/download/blockberg.zip">Download the plugin</a></p></div>
-<div id="drupal"><h3>The Drupal module</h3><p>Blockberg One comes with the Drupal module of the <a href="../">Blockberg editor</a>. Switch both on with this command or under Extend, then choose your Floes on the Blockberg page of the configuration.</p><p class="needs">Drupal 11.5 or 12, with PHP 8.4 or newer. Only Contact Form needs another module: Webform.</p><code>composer require <span>blockberg/drupal</span><br>vendor/bin/dr pm:install <span>blockberg,blockberg_one</span></code><p><a href="https://github.com/ShareableStudio/blockberg-drupal#readme">How to set it up in Drupal</a></p></div>
+<div id="drupal"><h3>The Drupal module</h3><p>Blockberg One comes with the Drupal module of the <a href="../">Blockberg editor</a>. Switch both on with this command or under Extend, then choose your Floes on the Blockberg page of the configuration.</p><p class="needs">Drupal 11.5 or 12, with PHP 8.4 or newer. Only Contact Form needs another module: Webform.</p><div class="box install"><h4>Install</h4><pre tabindex="0">composer require blockberg/drupal
+vendor/bin/dr pm:install blockberg,blockberg_one</pre></div><p><a href="https://github.com/ShareableStudio/blockberg-drupal#readme">How to set it up in Drupal</a></p></div>
 <div id="frameworks" class="wide guide"><h3>Laravel, Symfony, Yii3 or plain PHP</h3><p>The Floes join the form field and the page of the <a href="../">Blockberg editor</a>. Choose what your app is made with, and copy the code.</p>
 <div class="kits" role="group" aria-label="Framework" hidden><button type="button" data-kit="laravel" aria-pressed="true">Laravel</button><button type="button" data-kit="symfony" aria-pressed="false">Symfony</button><button type="button" data-kit="yii3" aria-pressed="false">Yii3</button><button type="button" data-kit="php" aria-pressed="false">Plain PHP</button></div>
 <section class="kit" id="laravel" aria-label="Laravel">
 <h4 class="kit-name">Laravel</h4><p class="needs">Laravel 13, PHP 8.4 or newer</p>
-<div class="code all"><h4>Install</h4><pre tabindex="0"><code>composer require blockberg/one-laravel
+<div class="box all install"><h4>Install</h4><pre tabindex="0">composer require blockberg/one-laravel
 php artisan vendor:publish --tag=blockberg-assets --tag=blockberg-one-assets --tag=blockberg-one-config
-php artisan storage:link</code></pre></div>
-<div class="code"><h4>In your form</h4><pre tabindex="0"><code>&lt;x-blockberg-one::editor name=<i class="c-str">"content"</i>
-    :value=<i class="c-str">"old('content', $post-&gt;content)"</i> /&gt;</code></pre></div>
-<div class="code"><h4>On your page</h4><pre tabindex="0"><code>&lt;link rel=<i class="c-str">"stylesheet"</i>
-    href=<i class="c-str">"{{ asset('vendor/blockberg/frontend.css') }}"</i>&gt;
+php artisan storage:link</pre></div>
+<div class="box"><h4>In your form</h4><pre tabindex="0">&lt;x-blockberg-one::editor name="content"
+    :value="old('content', $post-&gt;content)" /&gt;</pre></div>
+<div class="box"><h4>On your page</h4><pre tabindex="0">&lt;link rel="stylesheet"
+    href="{{ asset('vendor/blockberg/frontend.css') }}"&gt;
 
-<i class="c-com">{{-- The CSS and JavaScript its Floes need --}}</i>
-<i class="c-fn">@blockbergOneAssets</i>(<i class="c-var">$post</i>-&gt;content)
-<i class="c-fn">@blockberg</i>(<i class="c-var">$post</i>-&gt;content)</code></pre></div>
-<div class="code all"><h4>Switch a Floe off</h4><pre tabindex="0"><code><i class="c-com">// config/blockberg-one.php</i>
-<i class="c-str">'settings'</i> =&gt; [<i class="c-str">'essential'</i> =&gt; [<i class="c-str">'groups'</i> =&gt; [
-    <i class="c-str">'marketing'</i> =&gt; [<i class="c-str">'floes'</i> =&gt; [<i class="c-str">'countdown'</i> =&gt; false]],
-]]],</code></pre></div>
+{{-- The CSS and JavaScript its Floes need --}}
+@blockbergOneAssets($post-&gt;content)
+@blockberg($post-&gt;content)</pre></div>
+<div class="box all"><h4>Switch a Floe off</h4><pre tabindex="0">// config/blockberg-one.php
+'settings' =&gt; ['essential' =&gt; ['groups' =&gt; [
+    'marketing' =&gt; ['floes' =&gt; ['countdown' =&gt; false]],
+]]],</pre></div>
 <p class="all">What you don't name is on. Post Grid and Contact Form show the posts and forms that your app gives them. <a href="https://github.com/ShareableStudio/blockberg-one/tree/main/packages/laravel">Read the full guide for Laravel</a></p>
 </section>
 <section class="kit" id="symfony" aria-label="Symfony">
 <h4 class="kit-name">Symfony</h4><p class="needs">Symfony 8, PHP 8.4 or newer</p>
-<div class="code all"><h4>Install</h4><pre tabindex="0"><code>composer require blockberg/one-symfony
-<i class="c-com"># Add Blockberg\One\Symfony\BlockbergOneBundle to config/bundles.php, then:</i>
-php bin/console assets:install public</code></pre></div>
-<div class="code"><h4>In your form</h4><pre tabindex="0"><code><i class="c-key">use</i> Blockberg\Symfony\Form\BlockbergType;
+<div class="box all install"><h4>Install</h4><pre tabindex="0">composer require blockberg/one-symfony
+# Add Blockberg\One\Symfony\BlockbergOneBundle to config/bundles.php, then:
+php bin/console assets:install public</pre></div>
+<div class="box"><h4>In your form</h4><pre tabindex="0">use Blockberg\Symfony\Form\BlockbergType;
 
-<i class="c-com">// The same field as without One. It now has the Floes.</i>
-<i class="c-var">$builder</i>-&gt;add(<i class="c-str">'content'</i>, BlockbergType::class);</code></pre></div>
-<div class="code"><h4>On your page</h4><pre tabindex="0"><code>&lt;link rel=<i class="c-str">"stylesheet"</i>
-    href=<i class="c-str">"{{ asset('bundles/blockberg/frontend.css') }}"</i>&gt;
+// The same field. It now has the Floes.
+$builder-&gt;add('content', BlockbergType::class);</pre></div>
+<div class="box"><h4>On your page</h4><pre tabindex="0">&lt;link rel="stylesheet"
+    href="{{ asset('bundles/blockberg/frontend.css') }}"&gt;
 
-<i class="c-com">{# The CSS and JavaScript its Floes need #}</i>
+{# The CSS and JavaScript its Floes need #}
 {{ blockberg_one_assets(post.content) }}
-{{ post.content|blockberg_render }}</code></pre></div>
-<div class="code all"><h4>Switch a Floe off</h4><pre tabindex="0"><code><i class="c-com"># config/packages/blockberg_one.yaml</i>
+{{ post.content|blockberg_render }}</pre></div>
+<div class="box all"><h4>Switch a Floe off</h4><pre tabindex="0"># config/packages/blockberg_one.yaml
 blockberg_one:
     settings:
         essential:
             groups:
-                marketing: { floes: { countdown: false } }</code></pre></div>
+                marketing: { floes: { countdown: false } }</pre></div>
 <p class="all">What you don't name is on. Post Grid and Contact Form show the posts and forms that your app gives them. <a href="https://github.com/ShareableStudio/blockberg-one/tree/main/packages/symfony">Read the full guide for Symfony</a></p>
 </section>
 <section class="kit" id="yii3" aria-label="Yii3">
 <h4 class="kit-name">Yii3</h4><p class="needs">PHP 8.4 or 8.5</p>
-<div class="code all"><h4>Install</h4><pre tabindex="0"><code>composer require blockberg/one-yii3</code></pre></div>
-<div class="code"><h4>In your form</h4><pre tabindex="0"><code><i class="c-key">use</i> Blockberg\One\Yii3\Widget\BlockbergOneInput;
+<div class="box all install"><h4>Install</h4><pre tabindex="0">composer require blockberg/one-yii3</pre></div>
+<div class="box"><h4>In your form</h4><pre tabindex="0">use Blockberg\One\Yii3\Widget\BlockbergOneInput;
 
-<i class="c-key">&lt;?=</i> BlockbergOneInput::widget()
-    -&gt;name(<i class="c-str">'Post[content]'</i>)
-    -&gt;value(<i class="c-var">$post</i>-&gt;content) <i class="c-key">?&gt;</i></code></pre></div>
-<div class="code"><h4>On your page</h4><pre tabindex="0"><code><i class="c-key">use</i> Blockberg\One\Yii3\Widget\BlockbergOneAssets;
-<i class="c-key">use</i> Blockberg\Yii3\Widget\BlockbergContent;
+&lt;?= BlockbergOneInput::widget()
+    -&gt;name('Post[content]')
+    -&gt;value($post-&gt;content) ?&gt;</pre></div>
+<div class="box"><h4>On your page</h4><pre tabindex="0">use Blockberg\One\Yii3\Widget\BlockbergOneAssets;
+use Blockberg\Yii3\Widget\BlockbergContent;
 
-<i class="c-key">&lt;?=</i> BlockbergOneAssets::widget()-&gt;content(<i class="c-var">$post</i>-&gt;content) <i class="c-key">?&gt;</i>
-<i class="c-key">&lt;?=</i> BlockbergContent::widget()-&gt;content(<i class="c-var">$post</i>-&gt;content) <i class="c-key">?&gt;</i></code></pre></div>
-<div class="code all"><h4>Switch a Floe off</h4><pre tabindex="0"><code><i class="c-com">// In the params of your app</i>
-<i class="c-str">'blockberg/one-yii3'</i> =&gt; [
-    <i class="c-str">'settings'</i> =&gt; [<i class="c-str">'essential'</i> =&gt; [<i class="c-str">'groups'</i> =&gt; [
-        <i class="c-str">'marketing'</i> =&gt; [<i class="c-str">'floes'</i> =&gt; [<i class="c-str">'countdown'</i> =&gt; false]],
+&lt;?= BlockbergOneAssets::widget()-&gt;content($post-&gt;content) ?&gt;
+&lt;?= BlockbergContent::widget()-&gt;content($post-&gt;content) ?&gt;</pre></div>
+<div class="box all"><h4>Switch a Floe off</h4><pre tabindex="0">// In the params of your app
+'blockberg/one-yii3' =&gt; [
+    'settings' =&gt; ['essential' =&gt; ['groups' =&gt; [
+        'marketing' =&gt; ['floes' =&gt; ['countdown' =&gt; false]],
     ]]],
-],</code></pre></div>
+],</pre></div>
 <p class="all">What you don't name is on. Post Grid and Contact Form show the posts and forms that your app gives them. <a href="https://github.com/ShareableStudio/blockberg-one/tree/main/packages/yii3">Read the full guide for Yii3</a></p>
 </section>
 <section class="kit" id="php" aria-label="Plain PHP">
 <h4 class="kit-name">Plain PHP</h4><p class="needs">PHP 8.2 or newer, the editor from npm or a CDN</p>
-<div class="code all"><h4>Install</h4><pre tabindex="0"><code>composer require blockberg/one
-cp -R vendor/blockberg/one-essential/assets public/one-essential</code></pre></div>
-<div class="code all"><h4>In your form</h4><pre tabindex="0"><code><i class="c-key">&lt;?php</i>
-<i class="c-key">use</i> Blockberg\One\{One, Settings};
-<i class="c-key">use</i> Blockberg\One\Essential\Essential;
+<div class="box all install"><h4>Install</h4><pre tabindex="0">composer require blockberg/one
+cp -R vendor/blockberg/one-essential/assets public/one-essential</pre></div>
+<div class="box all"><h4>In your form</h4><pre tabindex="0">&lt;?php
+use Blockberg\One\{One, Settings};
+use Blockberg\One\Essential\Essential;
 
-<i class="c-var">$one</i> = <i class="c-key">new</i> One([<i class="c-key">new</i> Essential(<i class="c-str">'/one-essential'</i>)], Settings::fromArray(<i class="c-key">require</i> <i class="c-str">'config/blockberg-one.php'</i>));
-<i class="c-key">?&gt;</i>
-&lt;link rel=<i class="c-str">"stylesheet"</i> href=<i class="c-str">"https://cdn.jsdelivr.net/npm/@blockberg/editor@1.3.0/dist/blockberg.css"</i>&gt;
-<i class="c-key">&lt;?php</i> <i class="c-key">foreach</i> (<i class="c-var">$one</i>-&gt;editorStylesheets(<i class="c-var">$content</i>) as <i class="c-var">$file</i>) { <i class="c-key">?&gt;</i>
-&lt;link rel=<i class="c-str">"stylesheet"</i> href=<i class="c-str">"&lt;?= htmlspecialchars($file) ?&gt;"</i>&gt;
-<i class="c-key">&lt;?php</i> } <i class="c-key">?&gt;</i>
+$one = new One([new Essential('/one-essential')], Settings::fromArray(require 'config/blockberg-one.php'));
+?&gt;
+&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@blockberg/editor@1.3.0/dist/blockberg.css"&gt;
+&lt;?php foreach ($one-&gt;editorStylesheets($content) as $file) { ?&gt;
+&lt;link rel="stylesheet" href="&lt;?= htmlspecialchars($file) ?&gt;"&gt;
+&lt;?php } ?&gt;
 
-&lt;textarea id=<i class="c-str">"content"</i> name=<i class="c-str">"content"</i>&gt;<i class="c-key">&lt;?=</i> htmlspecialchars(<i class="c-var">$content</i>) <i class="c-key">?&gt;</i>&lt;/textarea&gt;
-&lt;script src=<i class="c-str">"https://cdn.jsdelivr.net/npm/@blockberg/editor@1.3.0/dist/blockberg.min.js"</i>&gt;&lt;/script&gt;
+&lt;textarea id="content" name="content"&gt;&lt;?= htmlspecialchars($content) ?&gt;&lt;/textarea&gt;
+&lt;script src="https://cdn.jsdelivr.net/npm/@blockberg/editor@1.3.0/dist/blockberg.min.js"&gt;&lt;/script&gt;
 &lt;script&gt;
-  Blockberg.init(document.getElementById(<i class="c-str">'content'</i>), <i class="c-key">&lt;?=</i> json_encode(<i class="c-var">$one</i>-&gt;editorOptions(<i class="c-var">$content</i>), JSON_HEX_TAG) <i class="c-key">?&gt;</i>);
-&lt;/script&gt;</code></pre></div>
-<div class="code all"><h4>On your page</h4><pre tabindex="0"><code>&lt;link rel=<i class="c-str">"stylesheet"</i> href=<i class="c-str">"https://cdn.jsdelivr.net/npm/@blockberg/editor@1.3.0/dist/frontend.css"</i>&gt;
-<i class="c-key">&lt;?php</i> <i class="c-key">foreach</i> (<i class="c-var">$one</i>-&gt;pageAssets()-&gt;stylesheets(<i class="c-var">$content</i>) as <i class="c-var">$file</i>) { <i class="c-key">?&gt;</i>
-&lt;link rel=<i class="c-str">"stylesheet"</i> href=<i class="c-str">"&lt;?= htmlspecialchars($file) ?&gt;"</i>&gt;
-<i class="c-key">&lt;?php</i> } <i class="c-key">?&gt;</i>
+  Blockberg.init(document.getElementById('content'), &lt;?= json_encode($one-&gt;editorOptions($content), JSON_HEX_TAG) ?&gt;);
+&lt;/script&gt;</pre></div>
+<div class="box all"><h4>On your page</h4><pre tabindex="0">&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@blockberg/editor@1.3.0/dist/frontend.css"&gt;
+&lt;?php foreach ($one-&gt;pageAssets()-&gt;stylesheets($content) as $file) { ?&gt;
+&lt;link rel="stylesheet" href="&lt;?= htmlspecialchars($file) ?&gt;"&gt;
+&lt;?php } ?&gt;
 
-<i class="c-key">&lt;?=</i> Blockberg\Core\Blockberg::render(<i class="c-var">$content</i>, <i class="c-var">$one</i>-&gt;registry()) <i class="c-key">?&gt;</i>
+&lt;?= Blockberg\Core\Blockberg::render($content, $one-&gt;registry()) ?&gt;
 
-<i class="c-key">&lt;?php</i> <i class="c-key">foreach</i> (<i class="c-var">$one</i>-&gt;pageAssets()-&gt;scripts(<i class="c-var">$content</i>) as <i class="c-var">$file</i>) { <i class="c-key">?&gt;</i>
-&lt;script type=<i class="c-str">"module"</i> src=<i class="c-str">"&lt;?= htmlspecialchars($file) ?&gt;"</i>&gt;&lt;/script&gt;
-<i class="c-key">&lt;?php</i> } <i class="c-key">?&gt;</i></code></pre></div>
-<div class="code all"><h4>Switch a Floe off</h4><pre tabindex="0"><code><i class="c-com">// config/blockberg-one.php</i>
-<i class="c-key">return</i> [<i class="c-str">'essential'</i> =&gt; [<i class="c-str">'groups'</i> =&gt; [
-    <i class="c-str">'marketing'</i> =&gt; [<i class="c-str">'floes'</i> =&gt; [<i class="c-str">'countdown'</i> =&gt; false]],
-]]];</code></pre></div>
+&lt;?php foreach ($one-&gt;pageAssets()-&gt;scripts($content) as $file) { ?&gt;
+&lt;script type="module" src="&lt;?= htmlspecialchars($file) ?&gt;"&gt;&lt;/script&gt;
+&lt;?php } ?&gt;</pre></div>
+<div class="box all"><h4>Switch a Floe off</h4><pre tabindex="0">// config/blockberg-one.php
+return ['essential' =&gt; ['groups' =&gt; [
+    'marketing' =&gt; ['floes' =&gt; ['countdown' =&gt; false]],
+]]];</pre></div>
 <p class="all">What you don't name is on. What is on and off is kept in a PHP file, with no database to set up. <a href="https://github.com/ShareableStudio/blockberg-one/tree/main/packages/core">Read the full guide for plain PHP</a></p>
 </section>
 </div>

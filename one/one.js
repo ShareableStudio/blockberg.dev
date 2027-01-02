@@ -120,30 +120,6 @@ kitButtons.forEach((button) => button.addEventListener('click', () => openKit(bu
 // The links at the top: the code has to be there before the browser goes to it.
 document.querySelectorAll('.fits a').forEach((link) => link.addEventListener('click', () => openKit(link.hash.slice(1))));
 
-document.querySelectorAll('.code').forEach((box) => {
-	const button = document.createElement('button');
-	const code = box.querySelector('pre');
-	const title = box.querySelector('h4').textContent;
-	button.type = 'button';
-	button.className = 'copy';
-	const label = (text) => {
-		button.textContent = text;
-		button.setAttribute('aria-label', `${text}: ${title}`);
-	};
-	label('Copy');
-	button.addEventListener('click', async () => {
-		try {
-			await navigator.clipboard.writeText(code.textContent);
-			label('Copied');
-		} catch {
-			getSelection().selectAllChildren(code); // no clipboard access: leave the code selected
-			label('Selected');
-		}
-		setTimeout(() => label('Copy'), 1800);
-	});
-	box.append(button);
-});
-
 // What is below the window fades in and rises when it is scrolled to, once.
 if (!calm) {
 	const reveal = (part, delay = 0) => {

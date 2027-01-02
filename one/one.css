@@ -276,17 +276,15 @@ nav a{padding:10px 0}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:40px}
 .two>div{padding:32px 34px;border-radius:14px;background:#f3f5f7}
 .two .wide{grid-column:1/-1}.wide>p{max-width:44em}
-.two code{display:block;margin-top:16px;padding:13px 12px;border-radius:8px;background:#0b2239;color:#fff;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;user-select:all}.two code span{white-space:nowrap}.two p:has(>.btn){margin-top:22px}
+.two p:has(>.btn){margin-top:22px}
 .two .guide{padding-bottom:36px;background:#0b2844;color:#fff}.guide :focus-visible{outline-color:#ffc857}
 .kits{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}.kits[hidden]{display:none}
 .kits button{min-height:48px;padding:0 20px;border:1.5px solid #6f94b3;border-radius:10px;background:none;color:#fff;font-size:16px;font-weight:600}.kits button[aria-pressed=true]{border-color:#fff;background:#fff;color:#111}
 .kit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:28px;scroll-margin-top:150px}.kit[hidden]{display:none}.kit>.needs,.kit>.all,.kit-name{grid-column:1/-1;margin:0}.kit .needs{color:#d8e9f5}
 .kit h4{margin:0;font-size:18px}.kits:not([hidden])~.kit .kit-name{display:none}
-.code{position:relative;min-width:0;padding:20px 22px;border-radius:12px;background:#081a2c}.code.all{grid-column:1/-1}
-.code pre{margin:12px 0 0;overflow-x:auto;color:#d8e9f5;font:14px/1.7 'JetBrains Mono',monospace;font-variant-ligatures:none;scrollbar-width:thin;scrollbar-color:#3d5f7d transparent}
-.two .code code{display:block;margin:0;padding:0;background:none;color:inherit;font:inherit;user-select:auto}
-.c-com{color:#8aa9c3}.c-str{color:#ffc857}.c-var{color:#cdb9ff}.c-key{color:#ff8f75}.c-fn{color:#8fe3c0}
-.copy{position:absolute;top:12px;right:12px;min-height:34px;padding:0 12px;border:0;border-radius:8px;background:#0f3c63;color:#fff;font-size:14px;font-weight:600}.copy:hover{background:#fff;color:#111}
+.box{min-width:0;padding:24px 20px;border-radius:14px;background:#081a2c;color:#fff}.box.all{grid-column:1/-1}.box h4{margin:0;font-size:19px;letter-spacing:-.01em}
+.box pre{margin:12px -12px 0 0;overflow-x:auto;color:#d8e9f5;font:14px/1.7 'JetBrains Mono',monospace}#drupal .box{margin-top:20px}#drupal pre{font-size:14px}
+.install{padding:22px 20px;background:#ffc857;color:#0b2239}.install h4{font-size:17px}.install pre{margin:8px -8px -8px;padding:14px 16px;border-radius:10px;background:#081a2c;font-weight:600;font-size:15px}.install :focus-visible{outline-color:#0b2239}
 .two p{margin-top:12px}.two .needs{font-size:16px;font-weight:500}
 .ask{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 50px;margin-top:64px;padding:0 34px}
 .ask p{margin-top:10px;color:#3d566b}
@@ -298,7 +296,7 @@ nav a{padding:10px 0}
 .v-hero b{font-size:36px}.v-pricing-table b{font-size:32px}.v-testimonial p{font-size:34px}
 }
 @media (max-width:640px){
-.kit{grid-template-columns:minmax(0,1fr)}.two .guide{padding-left:18px;padding-right:18px}.code{padding:18px 16px}
+.kit{grid-template-columns:minmax(0,1fr)}.two .guide{padding-left:18px;padding-right:18px}.box{padding:20px 18px}
 .cards,.two,.ask,.shots{grid-template-columns:minmax(0,1fr)}
 .card.big{grid-column:auto}.cards{gap:36px}
 .v-carousel{height:300px}.v-carousel .track{height:264px;gap:10px}.v-carousel .track div{flex-basis:78%}.on .v-carousel .track{transform:translateX(calc((-78% - 10px)*2))}

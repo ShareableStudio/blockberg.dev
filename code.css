@@ -1,0 +1,8 @@
+/* Code boxes: the home page and the page of Blockberg One. Made by code.js. */
+pre{font-variant-ligatures:none!important;scrollbar-color:#2b6fa3 transparent;scrollbar-width:thin}
+.c-com{color:#8aa9c3}.c-tag{color:#7cc8f2}.c-arg{color:#a9d3ea}.c-str{color:#ffc857}
+.c-key,.c-block,.c-cmd{color:#ff8f75}.c-var{color:#cdb9ff}.c-fn,.c-flag{color:#8fe3c0}.c-cls{color:#7cc8f2}
+.c-shell::before{content:'$ ';color:#8aa9c3}
+.code{position:relative}.code :is(h3,h4){padding-right:40px}
+.copy{position:absolute;top:14px;right:14px;display:grid;place-items:center;width:32px;height:32px;padding:0;border:0;border-radius:8px;background:#0b2844;color:#a9d3ea;cursor:pointer}
+.copy:hover{background:#fff;color:#111}.copy:active{transform:scale(.97)}
