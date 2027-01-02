@@ -209,17 +209,17 @@ use Blockberg\One\Essential\Essential;
 
 $one = new One([new Essential('/one-essential')], Settings::fromArray(require 'config/blockberg-one.php'));
 ?&gt;
-&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@blockberg/editor@1.3.0/dist/blockberg.css"&gt;
+&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@blockberg/editor@1.3.3/dist/blockberg.css"&gt;
 &lt;?php foreach ($one-&gt;editorStylesheets($content) as $file) { ?&gt;
 &lt;link rel="stylesheet" href="&lt;?= htmlspecialchars($file) ?&gt;"&gt;
 &lt;?php } ?&gt;
 
 &lt;textarea id="content" name="content"&gt;&lt;?= htmlspecialchars($content) ?&gt;&lt;/textarea&gt;
-&lt;script src="https://cdn.jsdelivr.net/npm/@blockberg/editor@1.3.0/dist/blockberg.min.js"&gt;&lt;/script&gt;
+&lt;script src="https://cdn.jsdelivr.net/npm/@blockberg/editor@1.3.3/dist/blockberg.min.js"&gt;&lt;/script&gt;
 &lt;script&gt;
   Blockberg.init(document.getElementById('content'), &lt;?= json_encode($one-&gt;editorOptions($content), JSON_HEX_TAG) ?&gt;);
 &lt;/script&gt;</pre></div>
-<div class="box all"><h4>On your page</h4><pre tabindex="0">&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@blockberg/editor@1.3.0/dist/frontend.css"&gt;
+<div class="box all"><h4>On your page</h4><pre tabindex="0">&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@blockberg/editor@1.3.3/dist/frontend.css"&gt;
 &lt;?php foreach ($one-&gt;pageAssets()-&gt;stylesheets($content) as $file) { ?&gt;
 &lt;link rel="stylesheet" href="&lt;?= htmlspecialchars($file) ?&gt;"&gt;
 &lt;?php } ?&gt;
