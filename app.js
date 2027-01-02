@@ -28,9 +28,13 @@ const FW = [
     install: 'composer require blockberg/yii3',
     form: 'use Blockberg\\Yii3\\Widget\\BlockbergInput;\n\n<?= BlockbergInput::widget()\n    ->name(\'Post[content]\')\n    ->id(\'content\')\n    ->value($post->content) ?>',
     show: 'use Blockberg\\Yii3\\Widget\\BlockbergContent;\n\n<?= BlockbergContent::widget()\n    ->content($post->content) ?>' },
+  { name: 'Drupal', needs: 'Drupal 11.5 or 12, PHP 8.4 to 8.6',
+    install: 'composer require blockberg/drupal\nvendor/bin/dr pm:install blockberg',
+    form: '// Fields need no code: allow the text format Blockberg\n// to your roles, then choose it below the field.\n// In a form of your own:\n$form[\'content\'] = [\n    \'#type\' => \'text_format\',\n    \'#format\' => \'blockberg\',\n    \'#default_value\' => $content,\n];',
+    show: '// Fields need no code. On a page of your own:\n$build[\'content\'] = [\n    \'#type\' => \'processed_text\',\n    \'#format\' => \'blockberg\',\n    \'#text\' => $content,\n];' },
   { name: 'Plain PHP', needs: 'PHP 8.2 to 8.6, the editor from npm or a CDN',
     install: 'composer require blockberg/core',
-    form: '<link rel="stylesheet"\n    href="https://cdn.jsdelivr.net/npm/@blockberg/editor@1.1.0/dist/blockberg.css">\n<script\n    src="https://cdn.jsdelivr.net/npm/@blockberg/editor@1.1.0/dist/blockberg.min.js">' + S + '\n\n<textarea id="content" name="content"></textarea>\n<script>\n  Blockberg.init(document.getElementById(\'content\'));\n' + S,
+    form: '<link rel="stylesheet"\n    href="https://cdn.jsdelivr.net/npm/@blockberg/editor@1.3.0/dist/blockberg.css">\n<script\n    src="https://cdn.jsdelivr.net/npm/@blockberg/editor@1.3.0/dist/blockberg.min.js">' + S + '\n\n<textarea id="content" name="content"></textarea>\n<script>\n  Blockberg.init(document.getElementById(\'content\'));\n' + S,
     show: 'use Blockberg\\Core\\Blockberg;\n\necho Blockberg::render($post->content);' },
 ];
 const FILES = [
@@ -74,8 +78,8 @@ function scan(text, pattern, paint) {
   }
   return html + esc(text.slice(end));
 }
-const SHELL = /(?<cmd>^\w+)|(?<flag>--[\w-]+)|(?<str>(?<==)\S+|\b[\w-]+\/[\w-]+)|(?<fn>\b[\w-]+:[\w:-]+)/g;
-const PHP = /(?<shell>^(?:composer|php) .*$)|(?<com>\/\/.*)|(?<str>'[^'\n]*'|"[^"\n]*")|(?<var>\$\w+)|(?<key>\b(?:use|new|echo|require|fn|bool)\b(?!:)|<\?=|\?>)|(?<arg>\b[a-z]\w*(?=: ))|(?<fn>\b[a-z_]\w*(?=\())|(?<cls>\b[A-Z]\w*)/gm;
+const SHELL = /(?<cmd>^[\w/]+)|(?<flag>--[\w-]+)|(?<str>(?<==)\S+|\b[\w-]+\/[\w-]+)|(?<fn>\b[\w-]+:[\w:-]+)/g;
+const PHP = /(?<shell>^(?:composer|php|vendor\/bin\/dr) .*$)|(?<com>\/\/.*)|(?<str>'[^'\n]*'|"[^"\n]*")|(?<var>\$\w+)|(?<key>\b(?:use|new|echo|require|fn|bool)\b(?!:)|<\?=|\?>)|(?<arg>\b[a-z]\w*(?=: ))|(?<fn>\b[a-z_]\w*(?=\())|(?<cls>\b[A-Z]\w*)/gm;
 const HTML = /(?<open><script[^>]*>)(?<js>[^<]*)(?<close><\/script>)|(?<wp><!-- \/?wp:)(?<block>[\w-]+)(?<rest>.*?-->)|(?<tag><\/?[a-z][\w:-]*(?:"[^"]*"|[^">])*>)|(?<echo>\{\{.*?\}\})|(?<=^ *)(?<fn>@\w+)(?<args>\(.*?\))?/gm;
 const TAG = /(?<tag>^<\/?[\w:-]+|\/?>$)|(?<arg>:?[\w-]+(?==))|(?<str>"[^"]*")/g;
 const one = (groups) => { const [name, text] = Object.entries(groups).find(([, value]) => value); return span(name, text); };

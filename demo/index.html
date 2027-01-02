@@ -37,7 +37,7 @@ The demo of the editor: a page about Blockberg, opened in Blockberg. sw.js plays
 		.landing-logo + .landing-title + button { margin-left: auto; }
 
 		.blockberg { height: 100vh; height: 100dvh; display: flex; flex-direction: column; border: 0; }
-		.blockberg .blockberg__toolbar { box-sizing: border-box; flex: 0 0 56px; padding-left: 68px; }
+		.blockberg .blockberg__toolbar { box-sizing: border-box; flex: 0 0 56px; padding-left: 68px; padding-right: 320px; }
 		.blockberg .blockberg__body { flex: 1; min-height: 0; flex-direction: row; }
 		.blockberg .blockberg__canvas { min-height: 0; padding: 0; overflow: auto; font-size: 18px; line-height: 1.6; color: #0b2239; }
 		.blockberg .blockberg__canvas h1, .blockberg .blockberg__canvas h2 { letter-spacing: -.025em; text-wrap: balance; }
@@ -53,7 +53,8 @@ The demo of the editor: a page about Blockberg, opened in Blockberg. sw.js plays
 		.landing-html[hidden] { display: none; }
 
 		@media (max-width: 900px) { .landing-title { display: none; } }
-		@media (max-width: 600px) { .landing-bar button { padding: 0 9px; font-size: 0; gap: 0; } .show-settings .blockberg .blockberg__canvas { display: none; } .show-settings .blockberg .blockberg__sidebar { flex: 1; } }
+		@media (max-width: 600px) { .blockberg .blockberg__toolbar { padding-right: 148px; } .landing-bar button { padding: 0 9px; font-size: 0; gap: 0; } .show-settings .blockberg .blockberg__canvas { display: none; } .show-settings .blockberg .blockberg__sidebar { flex: 1; } }
+		@media (max-width: 359px) { .landing-bar { gap: 4px; padding-right: 4px; } .landing-bar button { padding: 0 5px; } .blockberg .blockberg__toolbar { padding-right: 102px; } }
 	</style>
 </head>
 <body>
@@ -159,7 +160,7 @@ echo Blockberg::render( $content );</code></pre>
 
 <!-- wp:column -->
 <div class="wp-block-column"><!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">Laravel, Symfony, Yii3</h3>
+<h3 class="wp-block-heading">Laravel, Symfony, Yii3, Drupal</h3>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
